@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d0f0c">
 <meta name="description" content="Делаю Dreadshot и рассказываю об этом в Telegram. Выбери свой канал: блог, новости игры или разборы геймдизайна.">
 <title>ZenDev — Telegram-каналы и Dreadshot</title>
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="logo.png" type="image/png">
 <link rel="canonical" href="https://zendevv.github.io/website/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZenDev">
@@ -24,7 +24,8 @@
 <meta name="twitter:image" content="https://zendevv.github.io/website/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d3fdce72-eb00-4d43-b7b1-dae3a6864382"></script>
 </head>
@@ -33,7 +34,7 @@
 
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="#top" aria-label="ZenDev, наверх"><img src="logo.svg" width="36" height="36" alt=""><span>ZenDev</span></a>
+    <a class="brand" href="#top" aria-label="ZenDev, наверх"><img src="logo.png" width="36" height="36" alt="" decoding="async"><span>ZenDev</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#channels">Каналы</a>
       <a href="#dreadshot">Dreadshot</a>
@@ -138,11 +139,11 @@
     <p class="shots-note"><b>Это кадры из версии до перезапуска.</b> Сейчас Dreadshot пересобирается с нуля, включая визуал, так что новая игра будет выглядеть иначе.</p>
     <div class="shots">
       <a class="shot shot-a" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam" data-umami-event-place="скриншот" target="_blank" rel="noopener" aria-label="Dreadshot в Steam">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg" width="1920" height="1080" alt="Кадр из Dreadshot: робот-противник в неоновой арене" loading="lazy"></a>
-      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/534b629acc518159e2a7b75cb2d82a50a6e4722b/ss_534b629acc518159e2a7b75cb2d82a50a6e4722b.600x338.jpg" width="600" height="338" alt="Взрыв в неоновой локации" loading="lazy"></div>
-      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/622758ea9ce0335e28f6ae826d713c53e947ff8a/ss_622758ea9ce0335e28f6ae826d713c53e947ff8a.600x338.jpg" width="600" height="338" alt="Бой с толпой противников на открытой карте" loading="lazy"></div>
-      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/adcaad3211aaea47661c9ee18044fbcf9fc64a0a/ss_adcaad3211aaea47661c9ee18044fbcf9fc64a0a.600x338.jpg" width="600" height="338" alt="Перчатка с неоновыми вставками на фоне арены" loading="lazy"></div>
-      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/cc4a3c7dca38b79a548c5c3f461f3f56ee923a6e/ss_cc4a3c7dca38b79a548c5c3f461f3f56ee923a6e.600x338.jpg" width="600" height="338" alt="Стрельба по противникам на тестовой арене" loading="lazy"></div>
+        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.600x338.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.600x338.jpg 600w, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg 1920w" sizes="(max-width:640px) 100vw, 50vw" width="1920" height="1080" alt="Кадр из Dreadshot: робот-противник в неоновой арене" loading="lazy" decoding="async"></a>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/534b629acc518159e2a7b75cb2d82a50a6e4722b/ss_534b629acc518159e2a7b75cb2d82a50a6e4722b.600x338.jpg" width="600" height="338" alt="Взрыв в неоновой локации" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/622758ea9ce0335e28f6ae826d713c53e947ff8a/ss_622758ea9ce0335e28f6ae826d713c53e947ff8a.600x338.jpg" width="600" height="338" alt="Бой с толпой противников на открытой карте" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/adcaad3211aaea47661c9ee18044fbcf9fc64a0a/ss_adcaad3211aaea47661c9ee18044fbcf9fc64a0a.600x338.jpg" width="600" height="338" alt="Перчатка с неоновыми вставками на фоне арены" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/cc4a3c7dca38b79a548c5c3f461f3f56ee923a6e/ss_cc4a3c7dca38b79a548c5c3f461f3f56ee923a6e.600x338.jpg" width="600" height="338" alt="Стрельба по противникам на тестовой арене" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -282,6 +283,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>
