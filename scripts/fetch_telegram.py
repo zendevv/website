@@ -20,6 +20,9 @@ POSTS_PER_CHANNEL = 3
 EXCERPT_LEN = 180
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "telegram.json")
 UA = "Mozilla/5.0 (compatible; zendev-site-bot/1.0; +https://zendev.site)"
+# Белый список адресов. Сайт проверяет то же самое, но лишнее лучше вообще не сохранять.
+POST_URL = re.compile(r"^https://t\.me/(zen_gd|dreadshot_game|zen_gmdv)/\d{1,9}$")
+IMG_URL = re.compile(r"^https://cdn\d{0,2}\.(telesco\.pe|telegram-cdn\.org)/file/[A-Za-z0-9_\-./]+$")
 
 
 def get(url):
@@ -80,11 +83,17 @@ def parse_posts(page, channel):
         date_m = re.search(r'<time datetime="([^"]+)"', block)
         if not text and not photo_m:
             continue  # служебные сообщения, опросы, стикеры
+        url = "https://t.me/" + post.group(1)
+        if not POST_URL.match(url) or not url.startswith(f"https://t.me/{channel}/"):
+            continue  # ссылка не на свой канал или странного вида
+        image = photo_m.group(1) if photo_m else None
+        if image and not IMG_URL.match(image):
+            image = None
         posts.append(
             {
-                "url": "https://t.me/" + post.group(1),
+                "url": url,
                 "text": excerpt(text),
-                "image": photo_m.group(1) if photo_m else None,
+                "image": image,
                 "date": date_m.group(1) if date_m else None,
             }
         )

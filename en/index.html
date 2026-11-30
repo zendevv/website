@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ru" href="https://zendev.site/">
 <link rel="alternate" hreflang="en" href="https://zendev.site/en/">
 <link rel="alternate" hreflang="x-default" href="https://zendev.site/">
-<script>(function(){try{if(/[?&]lang=/.test(location.search))return;var s=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();if(s?s==="ru":/^(ru|uk|be|kk)/.test(l))location.replace("../"+location.search+location.hash)}catch(e){}})();</script>
+<script>(function(){try{if(/[?&]lang=/.test(location.search)||/bot|crawl|spider|slurp|lighthouse|yandex|google|bing/i.test(navigator.userAgent))return;var s=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();if(s?s==="ru":/^(ru|uk|be|kk)/.test(l))location.replace("../"+location.search+location.hash)}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZenDev">
 <meta property="og:locale" content="en_US">
@@ -31,8 +31,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d3fdce72-eb00-4d43-b7b1-dae3a6864382"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zendev.site/#website",
+      "url": "https://zendev.site/en/",
+      "name": "ZenDev",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://zendev.site/#person"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zendev.site/#person",
+      "name": "ZenDev",
+      "alternateName": ["Zen Developer", "Vlad"],
+      "url": "https://zendev.site/",
+      "image": "https://zendev.site/logo.png",
+      "jobTitle": "Indie game developer and content creator",
+      "nationality": {"@type": "Country", "name": "Belarus"},
+      "sameAs": [
+        "https://t.me/zen_gd",
+        "https://t.me/dreadshot_game",
+        "https://t.me/zen_gmdv",
+        "https://www.youtube.com/@zengd",
+        "https://twitch.tv/zen_gamedev",
+        "https://tiktok.com/@zen.dev"
+      ]
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://zendev.site/#dreadshot",
+      "name": "Dreadshot",
+      "url": "https://store.steampowered.com/app/2782640/Dreadshot/",
+      "description": "A fast FPS built around movement, gunplay and the feeling of speed. In development since 2022 on Unreal Engine 5.",
+      "genre": ["First-person shooter", "Action", "Indie"],
+      "gamePlatform": "PC",
+      "applicationCategory": "Game",
+      "inLanguage": "en",
+      "author": {"@id": "https://zendev.site/#person"},
+      "publisher": {"@id": "https://zendev.site/#person"},
+      "sameAs": ["https://store.steampowered.com/app/2782640/Dreadshot/", "https://t.me/dreadshot_game"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main" data-umami-event="Пропустить навигацию">Skip to content</a>
@@ -319,6 +366,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../script.js?v=7" defer></script>
+<script src="../script.js?v=8" defer></script>
 </body>
 </html>
