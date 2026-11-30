@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f0c">
+<meta name="description" content="I'm making Dreadshot, a fast movement shooter, and posting about it on Telegram. Pick your channel: blog, game news or game design breakdowns.">
+<title>ZenDev — Dreadshot developer on Telegram</title>
+<link rel="icon" href="../logo.png" type="image/png">
+<link rel="canonical" href="https://zendev.site/en/">
+<link rel="alternate" hreflang="ru" href="https://zendev.site/">
+<link rel="alternate" hreflang="en" href="https://zendev.site/en/">
+<link rel="alternate" hreflang="x-default" href="https://zendev.site/">
+<script>(function(){try{if(/[?&]lang=/.test(location.search))return;var s=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();if(s?s==="ru":/^(ru|uk|be|kk)/.test(l))location.replace("../"+location.search+location.hash)}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZenDev">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://zendev.site/en/">
+<meta property="og:title" content="ZenDev — Dreadshot developer on Telegram">
+<meta property="og:description" content="I'm making Dreadshot, a fast movement shooter, and posting about it on Telegram. Pick your channel: blog, game news or game design breakdowns.">
+<meta property="og:image" content="https://zendev.site/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZenDev: making Dreadshot and posting about it on Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZenDev — Dreadshot developer on Telegram">
+<meta name="twitter:description" content="I'm making Dreadshot, a fast movement shooter, and posting about it on Telegram. Pick your channel: blog, game news or game design breakdowns.">
+<meta name="twitter:image" content="https://zendev.site/og-image-en.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d3fdce72-eb00-4d43-b7b1-dae3a6864382"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="ZenDev, back to top"><img src="../logo.png" width="36" height="36" alt="" decoding="async"><span>ZenDev</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#channels">Channels</a>
+      <a href="#dreadshot">Dreadshot</a>
+      <a href="#story">Story</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a class="lang" href="../?lang=ru" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия">RU</a>
+    <a class="header-cta" href="#eternal">ZenDev Eternal</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero screen" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title">ZenDev</h1>
+      <p class="hero-role">I'm making <a href="#dreadshot">Dreadshot</a> and posting about it on Telegram.</p>
+      <p class="hero-note">I run three channels, each for its own crowd. Tell me who you are and I'll point you to the right one. Heads up: they're in Russian, but Telegram's translate button does the job.</p>
+      <p class="hero-status"><span class="live-dot" aria-hidden="true"></span>Dreadshot is back in development since July 16, 2026</p>
+    </div>
+
+    <div class="picker" id="channels">
+      <div class="tt-note" id="ttNote" hidden>
+        <p><b>You're in the TikTok browser.</b> Telegram won't open from here. Tap <span class="kbd" aria-label="menu">⋯</span> in the top right corner and choose “Open in browser”.</p>
+        <a class="btn btn-green tt-open" id="ttOpen" data-umami-event="TikTok: открыть в браузере" data-umami-event-place="плашка" href="#" hidden>Open the site in a browser</a>
+      </div>
+
+      <p class="picker-q" id="pickerQ">Who are you?</p>
+      <div class="who" role="tablist" aria-labelledby="pickerQ">
+        <button class="who-btn" role="tab" id="tab-viewer" data-umami-event="Выбор типа" data-umami-event-type="зритель" aria-controls="ch-viewer" aria-selected="true" type="button"><b>Viewer</b><span>I watch the videos and streams</span></button>
+        <button class="who-btn" role="tab" id="tab-player" data-umami-event="Выбор типа" data-umami-event-type="игрок" aria-controls="ch-player" aria-selected="false" tabindex="-1" type="button"><b>Player</b><span>I'm waiting for Dreadshot</span></button>
+        <button class="who-btn" role="tab" id="tab-dev" data-umami-event="Выбор типа" data-umami-event-type="разработчик" aria-controls="ch-dev" aria-selected="false" tabindex="-1" type="button"><b>Developer</b><span>I make games too</span></button>
+      </div>
+
+      <div class="ch-panels">
+        <article class="ch-panel" role="tabpanel" id="ch-viewer" aria-labelledby="tab-viewer">
+          <h2 class="ch-name">ZenDev <em class="ch-tag">Main</em></h2>
+          <p class="ch-text">Personal blog, shitposts, news and my takes on them. This is where most of the community hangs out.</p>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gd" data-umami-event="Канал" data-umami-event-channel="zen_gd" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Join @zen_gd</a>
+        </article>
+        <article class="ch-panel" role="tabpanel" id="ch-player" aria-labelledby="tab-player" hidden>
+          <h2 class="ch-name">ZenDev Games</h2>
+          <p class="ch-text">Only my games: Dreadshot details with no off-topic (well, almost). Posts are rare but to the point.</p>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Join @dreadshot_game</a>
+          <a class="btn btn-ghost ch-sub" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam вишлист" data-umami-event-place="выбор" target="_blank" rel="noopener">Wishlist Dreadshot on Steam</a>
+        </article>
+        <article class="ch-panel" role="tabpanel" id="ch-dev" aria-labelledby="tab-dev" hidden>
+          <h2 class="ch-name">game.dev by zendev <em class="ch-tag">New</em></h2>
+          <p class="ch-text">Game design breakdowns using my own games and other people's. The channel is just starting, so join now to catch the first posts.</p>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gmdv" data-umami-event="Канал" data-umami-event-channel="zen_gmdv" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">Join @zen_gmdv</a>
+        </article>
+      </div>
+
+      <a class="folder" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" data-umami-event="Папка" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="the ZenDev folder">
+        <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg></span>
+        <span class="folder-main"><b>All of it at once</b><small>A folder with all three channels and the community chat</small></span>
+        <span class="ch-go" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#eternal"><span>Scroll down</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+</section>
+
+<section class="eternal screen" id="eternal" aria-labelledby="eternal-title">
+  <div class="wrap eternal-grid">
+    <div class="eternal-head">
+      <h2 class="eternal-title" id="eternal-title">ZenDev Eternal</h2>
+      <p class="eternal-lead">A subscription to the closed side of ZenDev: everything that doesn't make it into the public channels, and the people who keep Dreadshot alive.</p>
+      <p class="eternal-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.7 2.8 10.9c-.9.35-.88 1.04-.16 1.3l4.77 1.77 1.83 5.63c.23.66.12.92.81.92.54 0 .78-.25 1.07-.54l2.32-2.25 4.83 3.57c.89.49 1.54.24 1.76-.82l3.17-15.02c.33-1.3-.5-1.89-1.79-1.4Z"/></svg>It all lives inside Telegram: you subscribe through the Tribute bot in a couple of taps. Content is in Russian.</p>
+      <div class="eternal-actions">
+        <a class="btn btn-ink btn-big" href="https://t.me/tribute/app?startapp=s4Y3" data-umami-event="Tribute подписка" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="the Tribute subscription">Subscribe on Telegram</a>
+      </div>
+    </div>
+    <ul class="perks">
+      <li><b>Exclusive content</b><span>Posts that go out to subscribers only.</span></li>
+      <li><b>Dreadshot tech insights</b><span>How the game works under the hood and why it's built the way it is.</span></li>
+      <li><b>Every stream recording</b><span>Missed a stream? Watch it whenever you like.</span></li>
+      <li><b>Private community</b><span>A closed chat for subscribers.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="game screen" id="dreadshot" aria-labelledby="game-title">
+  <div class="wrap">
+    <div class="game-head">
+      <h2 class="game-title" id="game-title">Dreadshot</h2>
+      <div class="game-copy">
+        <p class="game-lead">A fast FPS built around movement, gunplay and the feeling of speed.</p>
+        <p>Its core ideas: a style system that matters more than in any other game with that mechanic, and as much movement freedom as possible. The reason we're all here :)</p>
+        <dl class="game-facts">
+          <div><dt>Status</dt><dd>In development</dd></div>
+          <div><dt>Platform</dt><dd>PC · Steam</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+          <div><dt>Wishlists</dt><dd>9,000+</dd></div>
+        </dl>
+        <div class="game-actions">
+          <a class="btn btn-ghost" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="dreadshot" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">ZenDev Games channel</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="wishlist" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam вишлист" data-umami-event-place="dreadshot" target="_blank" rel="noopener">
+      <span class="wishlist-main"><b>Wishlist Dreadshot on Steam</b><small>Wishlists help the game reach Steam recommendations, and you'll hear about the release first.</small></span>
+      <span class="wishlist-go" aria-hidden="true"></span>
+    </a>
+
+    <p class="shots-note"><b>These shots are from the version before the restart.</b> Dreadshot is being rebuilt from scratch, visuals included, so the new game will look different.</p>
+    <div class="shots">
+      <a class="shot shot-a" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam" data-umami-event-place="скриншот" target="_blank" rel="noopener" aria-label="Dreadshot on Steam">
+        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.600x338.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.600x338.jpg 600w, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg 1920w" sizes="(max-width:640px) 100vw, 50vw" width="1920" height="1080" alt="Dreadshot screenshot: a robot enemy in a neon arena" loading="lazy" decoding="async"></a>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/534b629acc518159e2a7b75cb2d82a50a6e4722b/ss_534b629acc518159e2a7b75cb2d82a50a6e4722b.600x338.jpg" width="600" height="338" alt="An explosion in a neon level" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/622758ea9ce0335e28f6ae826d713c53e947ff8a/ss_622758ea9ce0335e28f6ae826d713c53e947ff8a.600x338.jpg" width="600" height="338" alt="Fighting a crowd of enemies on an open map" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/adcaad3211aaea47661c9ee18044fbcf9fc64a0a/ss_adcaad3211aaea47661c9ee18044fbcf9fc64a0a.600x338.jpg" width="600" height="338" alt="A glove with neon inserts against the arena" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/cc4a3c7dca38b79a548c5c3f461f3f56ee923a6e/ss_cc4a3c7dca38b79a548c5c3f461f3f56ee923a6e.600x338.jpg" width="600" height="338" alt="Shooting enemies in the test arena" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="story screen" id="story" aria-labelledby="story-title">
+  <div class="wrap story-intro">
+    <h2 id="story-title">How I became the developer of Dreadshot</h2>
+    <div class="story-side">
+      <p class="story-lead">I came to game development out of love for games and computer graphics, and over time turned that hobby into a long-term independent project. Since 2022 I've been building Dreadshot, showing the process in public and slowly growing my own media around it.</p>
+      <button class="bio-toggle" id="bioToggle" type="button" aria-expanded="false" aria-controls="bioContent">
+        <span class="bio-toggle-label">Read the full story</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="bio" id="bioContent" hidden>
+        <p>My name is Vlad. I was born in 2004 and grew up in Belarus. Computers got to me early: our family got one when I was about three, and I've literally grown up with games ever since.</p>
+        <p>I've played a huge number of games, and the ones that shaped my taste the most are <em>Dishonored, The Witcher 3, Cyberpunk 2077</em> and <em>Titanfall 2</em> (honestly, there are many more). Over time games turned from a hobby into a wish to build worlds like that myself.</p>
+        <p>At 14 I tried learning C++ at a coding school, but the format didn't work for me. I spent the next two and a half years on computer graphics, and that's where I first met Unreal Engine 4. Around the same time a friend and I founded a small indie studio, Anter Studio. Our project Interbiction reached the quarterfinals of UEDC 2021, an early experience that gave me a lot of real development practice.</p>
+        <p>The studio eventually fell apart: we lacked teamwork experience, leadership skills and resources to keep going. But the urge to make games never left. I started making content as <b>ZenDev</b>, short for <i>Zen Developer</i>. At first I wanted to make a big RPG, but I quickly realised a fast shooter interested me more. That's how <b>Dreadshot</b> was born.</p>
+        <p>Since 2022 I've been developing Dreadshot and learning almost everything on the go. In 2024 the game got its Steam page, and I became its sole developer and publisher. That same year I took part in making <i>Dreadshot: Development Hell</i>, an album by the composer chlorofeat.</p>
+        <p>In late 2025 and early 2026 I decided to restart the project completely: the original codebase was in too poor a technical state. After several years of development that had become a heavy burden, so I stepped away from the game and content for a while and worked in other fields, including as a waiter. It was a tough stage, but it kept the project possible and let me rebuild my approach to development.</p>
+        <p>Now Dreadshot is actively in development again. It's still an indie game, but no longer fully solo: a programmer friend helps out as a volunteer. We're rebuilding the game with everything we've learned and modern Unreal Engine 5 practices.</p>
+        <p class="bio-end">For me ZenDev is a long road: making games, learning from my own mistakes, showing the process openly and steadily bringing Dreadshot to a genuinely strong result.</p>
+    </div>
+  </div>
+
+  <div class="log">
+    <div class="wrap log-bar">
+      <h3 class="log-title">Dreadshot timeline</h3>
+      <div class="log-nav">
+        <button class="log-btn" id="logPrev" type="button" aria-label="Earlier"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="log-btn" id="logNext" type="button" aria-label="Later"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="log-now" id="logNow" type="button">Jump to today</button>
+      </div>
+    </div>
+    <ol class="timeline" id="timeline" tabindex="0" aria-label="Dreadshot timeline, scrolls sideways">
+        <li class="major"><time datetime="2022-06-04">Jun 4, 2022</time><div><small>Start</small><h4>It began as Untitled Shooter Game</h4><p>The first shotgun model is made. This day counts as the start of development.</p></div></li>
+        <li><time datetime="2022-07-08">Jul 8, 2022</time><div><small>First release</small><h4>The game goes public</h4><p>Untitled Shooter Game becomes free to download on itch.io.</p></div></li>
+        <li><time datetime="2022-09-16">Sep 16, 2022</time><div><small>Audience</small><h4>The first video hits a million views</h4><p>The project gets real reach for the first time.</p></div></li>
+        <li class="major"><time datetime="2022-10-14">Oct 14, 2022</time><div><small>Identity</small><h4>The game is named Dreadshot</h4><p>The project gets the name it still carries today.</p></div></li>
+        <li><time datetime="2022-11-05">Nov 5, 2022</time><div><small>First scale</small><h4>Over 5,000 downloads</h4><p>The free version passes five thousand downloads.</p></div></li>
+        <li class="major"><time datetime="2022-12-10">Dec 10, 2022</time><div><small>Turning point</small><h4>The first big refactor</h4><p>A huge part of the game logic is rebuilt for a cleaner, more maintainable architecture.</p></div></li>
+        <li><time datetime="2023-01-22">Jan 22, 2023</time><div><small>Movement</small><h4>Wall running and dash arrive</h4><p>Dreadshot starts to take shape as a fast movement shooter.</p></div></li>
+        <li><time datetime="2023-02-11">Feb 11, 2023</time><div><small>Architecture</small><h4>The logic rewrite is done</h4><p>After months of work the game's foundation is much cleaner and clearer. Spoiler: two years later it turns out the logic is still bad and needs a fundamental overhaul.</p></div></li>
+        <li><time datetime="2023-03-05">Mar 5, 2023</time><div><small>Public development</small><h4>Dreadshot+ launches</h4><p>The game becomes available by subscription, and the dev story starts being logged regularly on Telegram.</p></div></li>
+        <li><time datetime="2023-07-09">Jul 9, 2023</time><div><small>Core gameplay</small><h4>Slam is added</h4><p>The movement system gets another key mechanic. Definitely not stolen from other movement shooters. Honest.</p></div></li>
+        <li class="major"><time datetime="2024-03-15">Mar 15, 2024</time><div><small>Steam</small><h4>Dreadshot opens Steam wishlists</h4><p>The game can now be added to Steam wishlists.</p></div></li>
+        <li class="major"><time datetime="2024-04-02">Apr 2, 2024</time><div><small>Music</small><h4>Dreadshot: Development Hell is released</h4><p>The first soundtrack album for the game, by the composer chlorofeat.</p></div></li>
+        <li><time datetime="2024-09-08">Sep 8, 2024</time><div><small>Enemies</small><h4>The first shooting enemy appears</h4><p>WMPv1 becomes the first enemy that can attack the player with firearms.</p></div></li>
+        <li><time datetime="2024-11-14">Nov 14, 2024</time><div><small>Weapons</small><h4>The BBHML rocket launcher is added</h4><p>The game gets its first heavy weapon.</p></div></li>
+        <li><time datetime="2025-02-23">Feb 23, 2025</time><div><small>New base</small><h4>Test level and UI fully redone</h4><p>The project gets a new sandbox level and a reworked UI visual language.</p></div></li>
+        <li class="major"><time datetime="2025-12-01">Dec 1, 2025</time><div><small>Restart</small><h4>The second, global technical restart</h4><p>After piling up problems, the old foundation is left behind and the game is rebuilt from scratch.</p></div></li>
+        <li><time datetime="2025-12-09">Dec 9, 2025</time><div><small>Team</small><h4>Development stops being fully solo</h4><p>A programmer friend joins the project as a volunteer.</p></div></li>
+        <li><time datetime="2026-03-12">Mar 12, 2026</time><div><small>Steam</small><h4>9,000 wishlists</h4><p>Dreadshot passes nine thousand wishlists.</p></div></li>
+        <li class="major paused"><time datetime="2026-04-10">Apr 10, 2026</time><div><small>Pause</small><h4>The project is frozen</h4><p>Work on the game is put on hold.</p></div></li>
+        <li class="major now"><time datetime="2026-07-16">Jul 16, 2026</time><div><small>You are here</small><h4>Dreadshot is back in active development</h4><p>The restarted version is unfrozen and development continues on top of Unreal Engine's architecture: the Gameplay Ability System lets the project grow to almost any scale, backed by the experience of the programmer who joined.</p></div></li>
+        <li class="future"><time>Q4 2026 / Q1 2027</time><div><small>Ambitions</small><h4>Dreadshot gets a prototype</h4><p>The prototype is a foundational alpha with the bare minimum that makes the game fun.</p></div></li>
+        <li class="future"><time>Distant future</time><div><small>Epilogue</small><h4>Release</h4><p>It will happen. Someday.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="support" id="support" aria-labelledby="support-title">
+  <div class="wrap">
+    <div class="support-head">
+      <h2 id="support-title">One-off support</h2>
+      <p>We don't make games for money. We make money to make games.</p>
+    </div>
+
+    <ul class="ways">
+      <li class="way"><a href="https://www.donationalerts.com/r/zen_gd" data-umami-event="Донат" data-umami-event-method="donationalerts" target="_blank" rel="noopener">
+        <span class="way-name">DonationAlerts</span>
+        <span class="way-text">A simple way to send a one-off donation.</span>
+        <span class="way-go">Open</span></a></li>
+      <li class="way"><a href="https://t.me/tribute/app?startapp=djPw" data-umami-event="Донат" data-umami-event-method="tribute" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=djPw" data-name="Tribute">
+        <span class="way-name">Tribute</span>
+        <span class="way-text">A one-off transfer right inside Telegram.</span>
+        <span class="way-go">Open</span></a></li>
+    </ul>
+
+    <div class="crypto">
+      <h3>Crypto</h3>
+      <dl class="crypto-list">
+        <div class="crypto-row"><dt>USDT / TON · GRAM / TON</dt><dd><code>UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6</code><button class="copy-btn" type="button" data-umami-event="Криптоадрес скопирован" data-copy="UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6">Copy</button></dd></div>
+        <div class="crypto-row"><dt>USDT · TRC20</dt><dd><code>TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s</code><button class="copy-btn" type="button" data-umami-event="Криптоадрес скопирован" data-copy="TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s">Copy</button></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="elsewhere" aria-labelledby="elsewhere-title">
+  <div class="wrap">
+    <h2 class="elsewhere-title" id="elsewhere-title">Also find me on</h2>
+    <ul class="socials">
+      <li><a href="https://www.youtube.com/@zengd" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.9C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3-5.2 3Z"/></svg>
+        <span><b>YouTube</b><small>@zengd</small></span></a></li>
+      <li><a href="https://twitch.tv/zen_gamedev" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 2 3 5.4v13.8h4.7V22h2.6l2.8-2.8h3.8L22 14.1V2H4.3Zm15.9 11.2-3 3h-4.7l-2.6 2.6v-2.6h-4V3.8h14.3v9.4ZM17.2 7v5.3h-1.8V7h1.8Zm-4.9 0v5.3h-1.8V7h1.8Z"/></svg>
+        <span><b>Twitch</b><small>@zen_gamedev</small></span></a></li>
+      <li><a href="https://tiktok.com/@zen.dev" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6Z"/></svg>
+        <span><b>TikTok</b><small>@zen.dev</small></span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <p class="footer-sign">ZenDev · From Belarus, with love &lt;3</p>
+    <nav class="footer-links" aria-label="Contacts">
+      <a href="https://t.me/zen_gd/9915" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd&amp;post=9915" data-name="game dev resources">Game dev resources</a>
+      <a href="https://t.me/zengd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zengd" data-name="my DMs for collaborations">Collaborations on Telegram</a>
+      <a href="mailto:greenzen.dev@gmail.com">greenzen.dev@gmail.com</a>
+    </nav>
+  </div>
+  <p class="wrap footer-privacy">This site collects anonymous visit and click statistics with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>. No cookies, no personal data.</p>
+</footer>
+
+<dialog class="sheet" id="tgSheet" aria-labelledby="sheetTitle">
+  <form method="dialog" class="sheet-close-form"><button class="sheet-close" aria-label="Close">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></form>
+  <h2 class="sheet-title" id="sheetTitle">Opening <span id="sheetName">the channel</span></h2>
+  <p class="sheet-text">The TikTok browser blocks Telegram. Pick any of these:</p>
+  <ol class="sheet-steps">
+    <li><b>Open the site in a normal browser.</b> Tap <span class="kbd" aria-label="menu">⋯</span> in the top right corner → “Open in browser”, then tap the channel again there.
+      <a class="btn btn-green sheet-btn" id="sheetBrowser" data-umami-event="TikTok: открыть в браузере" data-umami-event-place="окно" href="#" hidden>Open in browser</a></li>
+    <li><b>Try opening the app directly.</b>
+      <a class="btn btn-ghost sheet-btn" id="sheetApp" data-umami-event="TikTok: открыть tg://" href="#">Open Telegram</a></li>
+    <li><b>Or copy the link</b> and paste it into Telegram search.
+      <button class="btn btn-ghost sheet-btn" id="sheetCopy" data-umami-event="TikTok: скопировать ссылку" type="button">Copy link</button></li>
+  </ol>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../script.js" defer></script>
+</body>
+</html>

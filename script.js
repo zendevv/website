@@ -1,4 +1,14 @@
 (() => {
+  const EN = document.documentElement.lang === "en";
+  const T = EN
+    ? { copied: "Copied", addrCopied: "Address copied", linkCopied: "Link copied", bioOpen: "Read the full story", bioClose: "Hide the story" }
+    : { copied: "Скопировано", addrCopied: "Адрес скопирован", linkCopied: "Ссылка скопирована", bioOpen: "Читать полную историю", bioClose: "Свернуть историю" };
+
+  // переключатель языка запоминает выбор, чтобы автоопределение больше не мешало
+  document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.dataset.lang); } catch {}
+  }));
+
   const toast = document.getElementById('toast');
   let toastTimer;
   const showToast = (msg) => {
@@ -31,9 +41,9 @@
     btn.addEventListener('click', async () => {
       await copyText(btn.dataset.copy);
       const label = btn.textContent;
-      btn.textContent = 'Скопировано';
+      btn.textContent = T.copied;
       btn.classList.add('done');
-      showToast('Адрес скопирован');
+      showToast(T.addrCopied);
       setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600);
     });
   });
@@ -47,7 +57,7 @@
     bioToggle.setAttribute('aria-expanded', String(!open));
     bioContent.hidden = open;
     bioContent.classList.toggle('enter', !open);
-    bioLabel.textContent = open ? 'Читать полную историю' : 'Свернуть историю';
+    bioLabel.textContent = open ? T.bioOpen : T.bioClose;
   });
 
   /* ---------- Кто ты: зритель / игрок / разработчик ---------- */
@@ -180,7 +190,7 @@
   let currentLink = '';
   sheetCopy.addEventListener('click', async () => {
     const ok = await copyText(currentLink);
-    showToast(ok ? 'Ссылка скопирована' : currentLink);
+    showToast(ok ? T.linkCopied : currentLink);
   });
 
   document.querySelectorAll('a[data-tg]').forEach((link) => {

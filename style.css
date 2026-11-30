@@ -308,6 +308,21 @@ html{scrollbar-color:var(--line) var(--ink)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 
+/* ---------- Вишлист Steam ---------- */
+.wishlist{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;gap:20px;margin-top:clamp(28px,4vw,44px);padding:clamp(20px,2.4vw,28px) clamp(22px,3vw,36px);border-radius:16px;background:var(--green);color:var(--on-green);text-decoration:none;transition:background-color .2s,transform .2s var(--ease)}
+.wishlist:hover{background:#5dff5d}
+.wishlist:active{transform:scale(.99)}
+.wishlist b{display:block;font:900 clamp(1.3rem,2.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em}
+.wishlist small{display:block;margin-top:8px;font-weight:500;font-size:clamp(14px,1.2vw,16px);color:var(--on-green-muted)}
+.wishlist-go{width:56px;height:56px;border-radius:50%;background:var(--on-green);position:relative;transition:transform .3s var(--ease)}
+.wishlist-go::after{content:"";position:absolute;left:19px;top:21px;width:12px;height:12px;border-top:2.5px solid var(--green);border-right:2.5px solid var(--green);transform:rotate(45deg)}
+.wishlist:hover .wishlist-go{transform:translateX(4px)}
+.ch-sub{margin-top:10px;margin-left:8px}
+
+/* ---------- Переключатель языка ---------- */
+.lang{margin-left:4px;padding:8px 10px;border-radius:8px;font:600 13px/1 var(--mono);letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1.5px solid var(--line);transition:color .2s,border-color .2s}
+.lang:hover{color:var(--paper);border-color:var(--paper)}
+
 /* ---------- Появление первого экрана (один раз) ---------- */
 @media (prefers-reduced-motion:no-preference){
   .picker>*{animation:rise .6s var(--ease) both}
@@ -355,6 +370,14 @@ html{scrollbar-color:var(--line) var(--ink)}
   .ch-name{font-size:1.5rem}
   .ch-text{font-size:15px}
   .ch-cta{width:100%;justify-content:center;margin-top:18px;padding:0 16px;font-size:16px}
+  .ch-sub{width:100%;justify-content:center;margin-left:0}
+  .wishlist{grid-template-columns:minmax(0,1fr) 44px;gap:14px}
+  .wishlist-go{width:44px;height:44px}
+  .wishlist-go::after{left:14px;top:16px;width:10px;height:10px}
+  .lang{margin-left:auto}
+  .header-cta{white-space:nowrap}
+  .brand span{display:none}
+  .lang+.header-cta{margin-left:8px}
   .scroll-cue{margin:20px 0 12px}
   .eternal-actions .btn{width:100%;justify-content:center}
   .socials{grid-template-columns:1fr}
