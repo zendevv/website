@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d3fdce72-eb00-4d43-b7b1-dae3a6864382"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -42,35 +43,35 @@
     <div class="picker" id="channels">
       <div class="tt-note" id="ttNote" hidden>
         <p><b>Ты в браузере TikTok.</b> Отсюда Telegram не открывается. Нажми <span class="kbd" aria-label="меню">⋯</span> в правом верхнем углу и выбери «Открыть в браузере».</p>
-        <a class="btn btn-green tt-open" id="ttOpen" href="#" hidden>Открыть сайт в браузере</a>
+        <a class="btn btn-green tt-open" id="ttOpen" data-umami-event="TikTok: открыть в браузере" data-umami-event-place="плашка" href="#" hidden>Открыть сайт в браузере</a>
       </div>
 
       <p class="picker-q" id="pickerQ">Кто ты?</p>
       <div class="who" role="tablist" aria-labelledby="pickerQ">
-        <button class="who-btn" role="tab" id="tab-viewer" aria-controls="ch-viewer" aria-selected="true" type="button"><b>Зритель</b><span>смотрю ролики и стримы</span></button>
-        <button class="who-btn" role="tab" id="tab-player" aria-controls="ch-player" aria-selected="false" tabindex="-1" type="button"><b>Игрок</b><span>жду Dreadshot</span></button>
-        <button class="who-btn" role="tab" id="tab-dev" aria-controls="ch-dev" aria-selected="false" tabindex="-1" type="button"><b>Разработчик</b><span>сам делаю игры</span></button>
+        <button class="who-btn" role="tab" id="tab-viewer" data-umami-event="Выбор типа" data-umami-event-type="зритель" aria-controls="ch-viewer" aria-selected="true" type="button"><b>Зритель</b><span>смотрю ролики и стримы</span></button>
+        <button class="who-btn" role="tab" id="tab-player" data-umami-event="Выбор типа" data-umami-event-type="игрок" aria-controls="ch-player" aria-selected="false" tabindex="-1" type="button"><b>Игрок</b><span>жду Dreadshot</span></button>
+        <button class="who-btn" role="tab" id="tab-dev" data-umami-event="Выбор типа" data-umami-event-type="разработчик" aria-controls="ch-dev" aria-selected="false" tabindex="-1" type="button"><b>Разработчик</b><span>сам делаю игры</span></button>
       </div>
 
       <div class="ch-panels">
         <article class="ch-panel" role="tabpanel" id="ch-viewer" aria-labelledby="tab-viewer">
           <h2 class="ch-name">ZenDev <em class="ch-tag">Основной</em></h2>
           <p class="ch-text">Личный блог, щитпосты, новости и реакции на них. Здесь собирается основная часть аудитории.</p>
-          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Подписаться на @zen_gd</a>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gd" data-umami-event="Канал" data-umami-event-channel="zen_gd" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Подписаться на @zen_gd</a>
         </article>
         <article class="ch-panel" role="tabpanel" id="ch-player" aria-labelledby="tab-player" hidden>
           <h2 class="ch-name">ZenDev Games</h2>
           <p class="ch-text">Только про мои игры: подробности о Dreadshot без оффтопа (ну, почти). Выходит нечасто, зато по делу.</p>
-          <a class="btn btn-green btn-big ch-cta" href="https://t.me/dreadshot_game" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Подписаться на @dreadshot_game</a>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Подписаться на @dreadshot_game</a>
         </article>
         <article class="ch-panel" role="tabpanel" id="ch-dev" aria-labelledby="tab-dev" hidden>
           <h2 class="ch-name">game.dev by zendev <em class="ch-tag">Новый</em></h2>
           <p class="ch-text">Разборы геймдизайн-решений на примере моих и чужих игр. Канал только запускается — подпишись сейчас, чтобы не пропустить первые разборы.</p>
-          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gmdv" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">Подписаться на @zen_gmdv</a>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gmdv" data-umami-event="Канал" data-umami-event-channel="zen_gmdv" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">Подписаться на @zen_gmdv</a>
         </article>
       </div>
 
-      <a class="folder" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="папку ZenDev">
+      <a class="folder" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" data-umami-event="Папка" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="папку ZenDev">
         <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg></span>
         <span class="folder-main"><b>Всё и сразу</b><small>Папка: три канала и чат аудитории</small></span>
         <span class="ch-go" aria-hidden="true"></span>
@@ -87,7 +88,7 @@
       <p class="eternal-lead">Подписка на закрытую часть ZenDev: всё, что не попадает в открытые каналы, и люди, которые помогают Dreadshot выжить.</p>
       <p class="eternal-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.7 2.8 10.9c-.9.35-.88 1.04-.16 1.3l4.77 1.77 1.83 5.63c.23.66.12.92.81.92.54 0 .78-.25 1.07-.54l2.32-2.25 4.83 3.57c.89.49 1.54.24 1.76-.82l3.17-15.02c.33-1.3-.5-1.89-1.79-1.4Z"/></svg>Всё внутри Telegram: подписка оформляется через бота Tribute за пару нажатий.</p>
       <div class="eternal-actions">
-        <a class="btn btn-ink btn-big" href="https://t.me/tribute/app?startapp=s4Y3" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="подписку в Tribute">Подписаться в Telegram</a>
+        <a class="btn btn-ink btn-big" href="https://t.me/tribute/app?startapp=s4Y3" data-umami-event="Tribute подписка" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="подписку в Tribute">Подписаться в Telegram</a>
       </div>
     </div>
     <ul class="perks">
@@ -113,15 +114,15 @@
           <div><dt>Вишлисты</dt><dd>9 000+</dd></div>
         </dl>
         <div class="game-actions">
-          <a class="btn btn-green" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener">Добавить в вишлист Steam</a>
-          <a class="btn btn-ghost" href="https://t.me/dreadshot_game" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Канал ZenDev Games</a>
+          <a class="btn btn-green" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam" target="_blank" rel="noopener">Добавить в вишлист Steam</a>
+          <a class="btn btn-ghost" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="dreadshot" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Канал ZenDev Games</a>
         </div>
       </div>
     </div>
 
     <p class="shots-note"><b>Это кадры из версии до перезапуска.</b> Сейчас Dreadshot пересобирается с нуля, включая визуал, так что новая игра будет выглядеть иначе.</p>
     <div class="shots">
-      <a class="shot shot-a" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener" aria-label="Dreadshot в Steam">
+      <a class="shot shot-a" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam" data-umami-event-place="скриншот" target="_blank" rel="noopener" aria-label="Dreadshot в Steam">
         <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg" width="1920" height="1080" alt="Кадр из Dreadshot: робот-противник в неоновой арене" loading="lazy"></a>
       <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/534b629acc518159e2a7b75cb2d82a50a6e4722b/ss_534b629acc518159e2a7b75cb2d82a50a6e4722b.600x338.jpg" width="600" height="338" alt="Взрыв в неоновой локации" loading="lazy"></div>
       <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/622758ea9ce0335e28f6ae826d713c53e947ff8a/ss_622758ea9ce0335e28f6ae826d713c53e947ff8a.600x338.jpg" width="600" height="338" alt="Бой с толпой противников на открытой карте" loading="lazy"></div>
@@ -200,11 +201,11 @@
     </div>
 
     <ul class="ways">
-      <li class="way"><a href="https://www.donationalerts.com/r/zen_gd" target="_blank" rel="noopener">
+      <li class="way"><a href="https://www.donationalerts.com/r/zen_gd" data-umami-event="Донат" data-umami-event-method="donationalerts" target="_blank" rel="noopener">
         <span class="way-name">DonationAlerts</span>
         <span class="way-text">Простой способ отправить разовый донат.</span>
         <span class="way-go">Открыть</span></a></li>
-      <li class="way"><a href="https://t.me/tribute/app?startapp=djPw" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=djPw" data-name="Tribute">
+      <li class="way"><a href="https://t.me/tribute/app?startapp=djPw" data-umami-event="Донат" data-umami-event-method="tribute" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=djPw" data-name="Tribute">
         <span class="way-name">Tribute</span>
         <span class="way-text">Разовый перевод прямо через Telegram.</span>
         <span class="way-go">Открыть</span></a></li>
@@ -213,8 +214,8 @@
     <div class="crypto">
       <h3>Криптоперевод</h3>
       <dl class="crypto-list">
-        <div class="crypto-row"><dt>USDT / TON · GRAM / TON</dt><dd><code>UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6</code><button class="copy-btn" type="button" data-copy="UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6">Копировать</button></dd></div>
-        <div class="crypto-row"><dt>USDT · TRC20</dt><dd><code>TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s</code><button class="copy-btn" type="button" data-copy="TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s">Копировать</button></dd></div>
+        <div class="crypto-row"><dt>USDT / TON · GRAM / TON</dt><dd><code>UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6</code><button class="copy-btn" type="button" data-umami-event="Криптоадрес скопирован" data-copy="UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6">Копировать</button></dd></div>
+        <div class="crypto-row"><dt>USDT · TRC20</dt><dd><code>TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s</code><button class="copy-btn" type="button" data-umami-event="Криптоадрес скопирован" data-copy="TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s">Копировать</button></dd></div>
       </dl>
     </div>
   </div>
@@ -256,11 +257,11 @@
   <p class="sheet-text">Браузер TikTok не пускает в Telegram. Выбери любой способ:</p>
   <ol class="sheet-steps">
     <li><b>Открой сайт в обычном браузере.</b> Нажми <span class="kbd" aria-label="меню">⋯</span> в правом верхнем углу → «Открыть в браузере», и там нажми на канал ещё раз.
-      <a class="btn btn-green sheet-btn" id="sheetBrowser" href="#" hidden>Открыть в браузере</a></li>
+      <a class="btn btn-green sheet-btn" id="sheetBrowser" data-umami-event="TikTok: открыть в браузере" data-umami-event-place="окно" href="#" hidden>Открыть в браузере</a></li>
     <li><b>Попробуй открыть приложение напрямую.</b>
-      <a class="btn btn-ghost sheet-btn" id="sheetApp" href="#">Открыть Telegram</a></li>
+      <a class="btn btn-ghost sheet-btn" id="sheetApp" data-umami-event="TikTok: открыть tg://" href="#">Открыть Telegram</a></li>
     <li><b>Или скопируй ссылку</b> и вставь её в поиск Telegram.
-      <button class="btn btn-ghost sheet-btn" id="sheetCopy" type="button">Скопировать ссылку</button></li>
+      <button class="btn btn-ghost sheet-btn" id="sheetCopy" data-umami-event="TikTok: скопировать ссылку" type="button">Скопировать ссылку</button></li>
   </ol>
 </dialog>
 

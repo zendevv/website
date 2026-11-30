@@ -148,6 +148,16 @@
 
   const isAndroid = /Android/i.test(ua);
   document.documentElement.classList.add('in-tiktok');
+  // Umami грузится с defer, поэтому события отправляем, когда он появится
+  const trackEvent = (name, data) => {
+    let tries = 0;
+    const send = () => {
+      if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
+      else if (tries++ < 20) setTimeout(send, 250);
+    };
+    send();
+  };
+  trackEvent('TikTok: зашёл из приложения', { os: isAndroid ? 'android' : 'ios/другое' });
 
   // Android: intent-ссылка просит систему открыть страницу во внешнем браузере.
   const cleanUrl = location.href.replace(/([?&])tiktok=1&?/, '$1').replace(/[?&]$/, '');
@@ -180,6 +190,8 @@
       currentLink = link.href;
       sheetName.textContent = link.dataset.name || 'Telegram';
       sheetApp.href = link.dataset.tg;
+      [sheetBrowser, sheetApp, sheetCopy].forEach((b) => b.setAttribute('data-umami-event-target', link.dataset.name || ''));
+      trackEvent('TikTok: окно открыто', { target: link.dataset.name || '' });
       sheet.showModal();
     });
   });
