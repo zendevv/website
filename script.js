@@ -1,96 +1,210 @@
 (() => {
-  const boot = document.getElementById('bootScreen');
-  const bootBody = document.getElementById('bootBody');
-  const bootBar = document.getElementById('bootBar');
-  const bootProgress = document.getElementById('bootProgress');
-  const bootStatus = document.getElementById('bootStatus');
-  const bootLines = [
-    '[  OK  ] secure shell established',
-    '[  OK  ] validating runtime environment',
-    '[  OK  ] loading typography system',
-    '[  OK  ] loading interface modules',
-    '[  OK  ] initializing visual layer',
-    '[  OK  ] mounting ZEN workspace',
-    '[  OK  ] mounting DREADSHOT workspace',
-    '[  OK  ] syncing project state',
-    '[  OK  ] indexing public channels',
-    '[  OK  ] linking Telegram node',
-    '[  OK  ] linking media endpoints',
-    '[  OK  ] preparing content layer',
-    '[  OK  ] initializing background field',
-    '[  OK  ] calibrating grid motion',
-    '[  OK  ] calibrating particle field',
-    '[  OK  ] applying interface depth',
-    '[  OK  ] preparing mobile layout',
-    '[  OK  ] finalizing navigation',
-    '[  OK  ] checking interaction layer',
-    '[  OK  ] interface ready'
-  ];
-  const start = performance.now();
-  let bootFinished = false;
-  function runBoot(now){
-    const elapsed = now - start;
-    const progress = Math.min(100, Math.floor((elapsed / 900) * 100));
-    const lineCount = Math.min(bootLines.length, Math.max(1, Math.ceil((progress / 100) * bootLines.length)));
-    bootBody.innerHTML = bootLines.slice(0, lineCount).map((line,i)=>`<div>${line}</div>`).join('');
-    bootBar.style.width = progress + '%';
-    bootProgress.textContent = String(progress).padStart(2,'0') + '%';
-    bootStatus.textContent = progress < 100 ? ['initializing interface...','loading visual layer...','syncing project...','starting frontend...'][Math.min(3,Math.floor(progress/30))] : 'interface online';
-    if(progress < 100){ requestAnimationFrame(runBoot); } else if(!bootFinished){ bootFinished = true; setTimeout(()=>boot.classList.add('done'),120); }
-  }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ boot.classList.add('done'); } else { requestAnimationFrame(runBoot); }
+  const EN = document.documentElement.lang === "en";
+  const T = EN
+    ? { copied: "Copied", addrCopied: "Address copied", linkCopied: "Link copied", bioOpen: "Read the full story", bioClose: "Hide the story" }
+    : { copied: "Скопировано", addrCopied: "Адрес скопирован", linkCopied: "Ссылка скопирована", bioOpen: "Читать полную историю", bioClose: "Свернуть историю" };
 
-  const toast = document.getElementById('toast'); let toastTimer;
-  const showToast = (msg) => { toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),1800); };
-  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
-    const value=btn.dataset.copy;
-    try{await navigator.clipboard.writeText(value);}catch{const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
-    const old=btn.textContent; btn.textContent='Скопировано ✓'; showToast('Адрес скопирован'); setTimeout(()=>btn.textContent=old,1600);
+  // переключатель языка запоминает выбор, чтобы автоопределение больше не мешало
+  document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.dataset.lang); } catch {}
   }));
 
-  const bioToggle=document.getElementById('bioToggle'), bioContent=document.getElementById('bioContent');
-  bioToggle.addEventListener('click',()=>{const open=bioToggle.getAttribute('aria-expanded')==='true';bioToggle.setAttribute('aria-expanded',String(!open));bioContent.hidden=open;});
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  };
 
-  const revealItems=[...document.querySelectorAll('.reveal')];
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  revealItems.forEach(el=>observer.observe(el));
-
-  const progressEl=document.querySelector('#scrollProgress i');
-  const updateScroll=()=>{const doc=document.documentElement;const max=doc.scrollHeight-window.innerHeight;progressEl.style.width=(max>0?(window.scrollY/max)*100:0)+'%';};
-  window.addEventListener('scroll',updateScroll,{passive:true}); updateScroll();
-
-  const parallaxItems=[...document.querySelectorAll('.parallax')];
-  const canParallax=!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer:fine)').matches;
-  if(canParallax){
-    let tx=0,ty=0,cx=0,cy=0,raf=0;
-    window.addEventListener('mousemove',e=>{tx=(e.clientX/window.innerWidth-.5);ty=(e.clientY/window.innerHeight-.5);if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
-    function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;parallaxItems.forEach(el=>{const d=Number(el.dataset.depth||.05);el.style.setProperty('--mx',(cx*d*42).toFixed(2)+'px');el.style.setProperty('--my',(cy*d*34).toFixed(2)+'px');el.style.setProperty('--rx',(cy*d*5.2).toFixed(2)+'deg');el.style.setProperty('--ry',(-cx*d*6.4).toFixed(2)+'deg');});raf=requestAnimationFrame(loop);}
-  }
-
-  const grid=document.querySelector('.grid-bg');
-  if(grid && canParallax){let ticking=false;window.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{grid.style.setProperty('--scroll-shift',Math.min(window.scrollY*.018,16)+'px');ticking=false;});},{passive:true});}
-  const particleCanvas=document.getElementById('particleCanvas');
-  if(particleCanvas){
-    const pctx=particleCanvas.getContext('2d');
-    let particles=[],pw=0,ph=0,pdpr=1;
-    function resizeParticles(){
-      pdpr=Math.min(window.devicePixelRatio||1,1.5); pw=window.innerWidth; ph=window.innerHeight;
-      particleCanvas.width=Math.floor(pw*pdpr); particleCanvas.height=Math.floor(ph*pdpr); particleCanvas.style.width=pw+'px'; particleCanvas.style.height=ph+'px';
-      const count=Math.min(150,Math.floor(pw/10));
-      particles=Array.from({length:count},()=>({x:Math.random()*pw,y:Math.random()*ph,s:Math.random()*1.5+.25,v:Math.random()*.28+.045,a:Math.random()*.35+.08,p:Math.random()*Math.PI*2}));
+  const copyText = async (value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+      return ok;
     }
-    function drawParticles(){
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-      pctx.setTransform(pdpr,0,0,pdpr,0,0); pctx.clearRect(0,0,pw,ph);
-      const gx=pw*.52,gy=ph*.42;
-      for(const q of particles){q.y-=q.v; q.p+=.014; if(q.y<-4){q.y=ph+4;q.x=Math.random()*pw;}
-        q.x += Math.sin(q.p*0.7)*0.012; const pulse=(Math.sin(q.p)+1)/2; const grad=pctx.createRadialGradient(q.x,q.y,0,q.x,q.y,Math.max(5,q.s*5));
-        grad.addColorStop(0,`rgba(98,227,145,${(.20+pulse*.20)*q.a})`); grad.addColorStop(.5,`rgba(143,130,255,${(.06+pulse*.08)*q.a})`); grad.addColorStop(1,'rgba(0,0,0,0)');
-        pctx.fillStyle=grad;pctx.beginPath();pctx.arc(q.x,q.y,Math.max(4,q.s*5),0,Math.PI*2);pctx.fill();
+  };
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await copyText(btn.dataset.copy);
+      const label = btn.textContent;
+      btn.textContent = T.copied;
+      btn.classList.add('done');
+      showToast(T.addrCopied);
+      setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600);
+    });
+  });
+
+  /* ---------- Полная история ---------- */
+  const bioToggle = document.getElementById('bioToggle');
+  const bioContent = document.getElementById('bioContent');
+  const bioLabel = bioToggle.querySelector('.bio-toggle-label');
+  bioToggle.addEventListener('click', () => {
+    const open = bioToggle.getAttribute('aria-expanded') === 'true';
+    bioToggle.setAttribute('aria-expanded', String(!open));
+    bioContent.hidden = open;
+    bioContent.classList.toggle('enter', !open);
+    bioLabel.textContent = open ? T.bioOpen : T.bioClose;
+  });
+
+  /* ---------- Кто ты: зритель / игрок / разработчик ---------- */
+  const tabs = [...document.querySelectorAll('.who-btn')];
+  const selectTab = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (on && panel.hidden) {
+        panel.hidden = false;
+        panel.classList.remove('enter');
+        void panel.offsetWidth;
+        panel.classList.add('enter');
+      } else if (!on) {
+        panel.hidden = true;
       }
-      requestAnimationFrame(drawParticles);
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      selectTab(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* ---------- Хроника: горизонтальная лента ---------- */
+  const track = document.getElementById('timeline');
+  if (track) {
+    const items = [...track.children];
+    const nowItem = track.querySelector('.now');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prev = document.getElementById('logPrev');
+    const next = document.getElementById('logNext');
+    const toNow = document.getElementById('logNow');
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const stepSize = () => (items[0]?.offsetWidth || 280) * 2;
+    const scrollToItem = (el, smooth = true) =>
+      track.scrollTo({ left: el.offsetLeft - pad(), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+
+    const syncButtons = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: reduce ? 'auto' : 'smooth' }));
+    toNow.addEventListener('click', () => scrollToItem(nowItem));
+    track.addEventListener('scroll', syncButtons, { passive: true });
+    syncButtons();
+
+    // перетаскивание мышью
+    let dragX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragX = e.clientX; startLeft = track.scrollLeft; moved = false;
+      track.setPointerCapture(e.pointerId);
+      track.classList.add('dragging');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!track.classList.contains('dragging')) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startLeft - dx;
+    });
+    const endDrag = () => track.classList.remove('dragging');
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // появление: рельс прорисовывается слева направо, затем лента доезжает до «Вы тут»
+    if (!reduce && 'IntersectionObserver' in window) {
+      items.forEach((li, i) => li.style.setProperty('--i', Math.min(i, 8)));
+      track.classList.add('armed');
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        io.disconnect();
+        track.classList.add('in');
+        setTimeout(() => { track.classList.add('settled'); scrollToItem(nowItem); }, 1100);
+      }, { threshold: 0.35 });
+      io.observe(track);
     }
-    resizeParticles(); window.addEventListener('resize',resizeParticles,{passive:true}); requestAnimationFrame(drawParticles);
   }
 
+  /* ---------- Браузер TikTok не открывает t.me ----------
+     Внутри TikTok ссылки на Telegram не срабатывают, поэтому вместо перехода
+     показываем окно с тремя способами: открыть сайт в обычном браузере,
+     попробовать открыть приложение Telegram напрямую, скопировать ссылку.
+     Проверить без TikTok: добавьте ?tiktok=1 к адресу страницы. */
+  const ua = navigator.userAgent || '';
+  const params = new URLSearchParams(location.search);
+  const inTikTok = params.has('tiktok') || /musical_ly|BytedanceWebview|Bytedance|TikTok|trill_/i.test(ua);
+  if (!inTikTok) return;
+
+  const isAndroid = /Android/i.test(ua);
+  document.documentElement.classList.add('in-tiktok');
+  // Umami грузится с defer, поэтому события отправляем, когда он появится
+  const trackEvent = (name, data) => {
+    let tries = 0;
+    const send = () => {
+      if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
+      else if (tries++ < 20) setTimeout(send, 250);
+    };
+    send();
+  };
+  trackEvent('TikTok: зашёл из приложения', { os: isAndroid ? 'android' : 'ios/другое' });
+
+  // Android: intent-ссылка просит систему открыть страницу во внешнем браузере.
+  const cleanUrl = location.href.replace(/([?&])tiktok=1&?/, '$1').replace(/[?&]$/, '');
+  const browserHref = isAndroid && location.protocol.startsWith('http')
+    ? `intent://${cleanUrl.replace(/^https?:\/\//, '')}#Intent;scheme=${location.protocol.replace(':', '')};action=android.intent.action.VIEW;end`
+    : '';
+
+  const note = document.getElementById('ttNote');
+  const ttOpen = document.getElementById('ttOpen');
+  note.hidden = false;
+  if (browserHref) { ttOpen.href = browserHref; ttOpen.hidden = false; }
+
+  const sheet = document.getElementById('tgSheet');
+  const sheetName = document.getElementById('sheetName');
+  const sheetBrowser = document.getElementById('sheetBrowser');
+  const sheetApp = document.getElementById('sheetApp');
+  const sheetCopy = document.getElementById('sheetCopy');
+  if (browserHref) { sheetBrowser.href = browserHref; sheetBrowser.hidden = false; }
+
+  let currentLink = '';
+  sheetCopy.addEventListener('click', async () => {
+    const ok = await copyText(currentLink);
+    showToast(ok ? T.linkCopied : currentLink);
+  });
+
+  document.querySelectorAll('a[data-tg]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (typeof sheet.showModal !== 'function') return;
+      e.preventDefault();
+      currentLink = link.href;
+      sheetName.textContent = link.dataset.name || 'Telegram';
+      sheetApp.href = link.dataset.tg;
+      [sheetBrowser, sheetApp, sheetCopy].forEach((b) => b.setAttribute('data-umami-event-target', link.dataset.name || ''));
+      trackEvent('TikTok: окно открыто', { target: link.dataset.name || '' });
+      sheet.showModal();
+    });
+  });
+
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 })();
