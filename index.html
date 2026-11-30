@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#0d0f0c">
-<meta name="description" content="ZenDev — контент-мейкер и разработчик Dreadshot, скоростного шутера на Unreal Engine.">
-<title>ZenDev — разработчик Dreadshot</title>
+<meta name="description" content="ZenDev — разработчик Dreadshot. Telegram-каналы, подписка ZenDev Eternal и история разработки.">
+<title>ZenDev — Telegram-каналы и Dreadshot</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +19,12 @@
   <div class="wrap header-row">
     <a class="brand" href="#top" aria-label="ZenDev, наверх"><img src="logo.svg" width="36" height="36" alt=""><span>ZenDev</span></a>
     <nav class="nav" aria-label="Разделы">
+      <a href="#channels">Каналы</a>
       <a href="#dreadshot">Dreadshot</a>
       <a href="#story">История</a>
       <a href="#support">Поддержать</a>
     </nav>
-    <a class="header-cta" href="https://t.me/zen_gd" target="_blank" rel="noopener">Telegram</a>
+    <a class="header-cta" href="#eternal">ZenDev Eternal</a>
   </div>
 </header>
 
@@ -32,33 +33,69 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="hero-title">ZenDev</h1>
-      <p class="hero-role">Контент-мейкер и разработчик <a href="#dreadshot">Dreadshot</a>.</p>
-      <p class="hero-note">Показываю разработку, делюсь процессом и иногда выхожу в эфир.</p>
+      <p class="hero-role">Делаю <a href="#dreadshot">Dreadshot</a> и рассказываю об этом в Telegram.</p>
+      <p class="hero-note">Выбери канал, который тебе интересен, или забери всё одной папкой.</p>
       <p class="hero-status"><span class="live-dot" aria-hidden="true"></span>Dreadshot снова в разработке с 16 июля 2026</p>
-      <div class="hero-actions">
-        <a class="btn btn-green" href="https://t.me/zen_gd" target="_blank" rel="noopener">Читать в Telegram</a>
-        <a class="btn btn-ghost" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener">Dreadshot в Steam</a>
+    </div>
+
+    <div class="channels" id="channels">
+      <div class="tt-note" id="ttNote" hidden>
+        <p><b>Ты в браузере TikTok.</b> Отсюда Telegram не открывается. Нажми <span class="kbd" aria-label="меню">⋯</span> в правом верхнем углу и выбери «Открыть в браузере».</p>
+        <a class="btn btn-green tt-open" id="ttOpen" href="#" hidden>Открыть сайт в браузере</a>
+      </div>
+
+      <ol class="ch-list">
+        <li class="ch">
+          <a class="ch-link" href="https://t.me/zen_gd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">
+            <span class="ch-main"><span class="ch-name">ZenDev <em class="ch-tag">Основной</em></span>
+            <span class="ch-text">Личный блог, щитпосты, новости и реакции на них. Здесь вся основная тусовка.</span></span>
+            <span class="ch-handle">@zen_gd</span>
+            <span class="ch-go" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li class="ch">
+          <a class="ch-link" href="https://t.me/dreadshot_game" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">
+            <span class="ch-main"><span class="ch-name">ZenDev Games</span>
+            <span class="ch-text">Только мои игры: подробности о Dreadshot без оффтопа (ну, почти).</span></span>
+            <span class="ch-handle">@dreadshot_game</span>
+            <span class="ch-go" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li class="ch">
+          <a class="ch-link" href="https://t.me/zen_gmdv" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">
+            <span class="ch-main"><span class="ch-name">game.dev by zendev <em class="ch-tag ch-tag-new">Новый</em></span>
+            <span class="ch-text">Разборы геймдизайн-решений на примере моих и чужих игр.</span></span>
+            <span class="ch-handle">@zen_gmdv</span>
+            <span class="ch-go" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ol>
+
+      <a class="folder" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="папку ZenDev">
+        <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg></span>
+        <span class="folder-main"><b>Все каналы и чат одной папкой</b><small>Три канала и чат аудитории добавятся разом</small></span>
+        <span class="ch-go" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="eternal" id="eternal" aria-labelledby="eternal-title">
+  <div class="wrap eternal-grid">
+    <div class="eternal-head">
+      <h2 class="eternal-title" id="eternal-title">ZenDev Eternal</h2>
+      <p class="eternal-lead">Подписка в Tribute на закрытую часть ZenDev: всё, что не попадает в открытые каналы, и люди, которые помогают Dreadshot выжить.</p>
+      <div class="eternal-actions">
+        <a class="btn btn-ink btn-big" href="https://t.me/tribute/app?startapp=s4Y3" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="подписку в Tribute">Подписаться в Tribute</a>
       </div>
     </div>
-    <figure class="hero-shot">
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg" width="1920" height="1080" alt="Кадр из Dreadshot: робот-противник в неоновой арене" fetchpriority="high">
-    </figure>
+    <ul class="perks">
+      <li><b>Эксклюзивный контент</b><span>То, что выходит только для подписчиков.</span></li>
+      <li><b>Технические инсайты по Dreadshot</b><span>Как устроена игра изнутри и почему решения приняты именно так.</span></li>
+      <li><b>Все записи стримов</b><span>Пропустил эфир — пересматривай, когда удобно.</span></li>
+      <li><b>Закрытое сообщество</b><span>Приватный чат подписчиков.</span></li>
+    </ul>
   </div>
-
-  <ul class="wrap socials" aria-label="Где меня найти">
-    <li><a href="https://t.me/zen_gd" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.7 2.8 10.9c-.9.35-.88 1.04-.16 1.3l4.77 1.77 1.83 5.63c.23.66.12.92.81.92.54 0 .78-.25 1.07-.54l2.32-2.25 4.83 3.57c.89.49 1.54.24 1.76-.82l3.17-15.02c.33-1.3-.5-1.89-1.79-1.4ZM8.15 13.55l10.9-6.88c.54-.33 1.04-.15.63.21l-8.82 7.97-.34 3.58-1.65-4.88-1.1-.4c-.75-.27-.76-.63.38-.6Z"/></svg>
-      <span><b>Telegram</b><small>@zen_gd · основной</small></span></a></li>
-    <li><a href="https://www.youtube.com/@zengd" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.9C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3-5.2 3Z"/></svg>
-      <span><b>YouTube</b><small>@zengd</small></span></a></li>
-    <li><a href="https://twitch.tv/zen_gamedev" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 2 3 5.4v13.8h4.7V22h2.6l2.8-2.8h3.8L22 14.1V2H4.3Zm15.9 11.2-3 3h-4.7l-2.6 2.6v-2.6h-4V3.8h14.3v9.4ZM17.2 7v5.3h-1.8V7h1.8Zm-4.9 0v5.3h-1.8V7h1.8Z"/></svg>
-      <span><b>Twitch</b><small>@zen_gamedev</small></span></a></li>
-    <li><a href="https://tiktok.com/@zen.dev" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6Z"/></svg>
-      <span><b>TikTok</b><small>@zen.dev</small></span></a></li>
-  </ul>
 </section>
 
 <section class="game" id="dreadshot" aria-labelledby="game-title">
@@ -75,15 +112,15 @@
           <div><dt>Вишлисты</dt><dd>9 000+</dd></div>
         </dl>
         <div class="game-actions">
-          <a class="btn btn-ink" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener">Добавить в вишлист Steam</a>
-          <a class="btn btn-ink-ghost" href="https://t.me/dreadshot_game" target="_blank" rel="noopener">Telegram-канал игры</a>
+          <a class="btn btn-green" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener">Добавить в вишлист Steam</a>
+          <a class="btn btn-ghost" href="https://t.me/dreadshot_game" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Канал ZenDev Games</a>
         </div>
       </div>
     </div>
 
     <div class="shots">
       <a class="shot shot-a" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener" aria-label="Dreadshot в Steam">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/44d7b8cbaa4eed3792626a43ff0858da45010210/ss_44d7b8cbaa4eed3792626a43ff0858da45010210.1920x1080.jpg" width="1920" height="1080" alt="Главное меню Dreadshot" loading="lazy"></a>
+        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg" width="1920" height="1080" alt="Кадр из Dreadshot: робот-противник в неоновой арене" loading="lazy"></a>
       <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/534b629acc518159e2a7b75cb2d82a50a6e4722b/ss_534b629acc518159e2a7b75cb2d82a50a6e4722b.600x338.jpg" width="600" height="338" alt="Взрыв в неоновой локации" loading="lazy"></div>
       <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/622758ea9ce0335e28f6ae826d713c53e947ff8a/ss_622758ea9ce0335e28f6ae826d713c53e947ff8a.600x338.jpg" width="600" height="338" alt="Бой с толпой противников на открытой карте" loading="lazy"></div>
       <div class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/adcaad3211aaea47661c9ee18044fbcf9fc64a0a/ss_adcaad3211aaea47661c9ee18044fbcf9fc64a0a.600x338.jpg" width="600" height="338" alt="Перчатка с неоновыми вставками на фоне арены" loading="lazy"></div>
@@ -146,23 +183,16 @@
 <section class="support" id="support" aria-labelledby="support-title">
   <div class="wrap">
     <div class="support-head">
-      <h2 id="support-title">Поддержать</h2>
+      <h2 id="support-title">Поддержать разово</h2>
       <p>Мы не делаем игры ради денег. Мы зарабатываем деньги, чтобы делать игры.</p>
     </div>
 
     <ul class="ways">
-      <li class="way way-main"><a href="https://t.me/tribute/app?startapp=s4Y3" target="_blank" rel="noopener">
-        <span class="way-kind">Подписка</span>
-        <span class="way-name">ZenDev Eternal</span>
-        <span class="way-text">Приватный чат с эксклюзивным контентом, техническими инсайтами по Dreadshot, всеми записями стримов и закрытым сообществом.</span>
-        <span class="way-go">Подписаться</span></a></li>
       <li class="way"><a href="https://www.donationalerts.com/r/zen_gd" target="_blank" rel="noopener">
-        <span class="way-kind">Разово</span>
         <span class="way-name">DonationAlerts</span>
         <span class="way-text">Простой способ отправить разовый донат.</span>
         <span class="way-go">Открыть</span></a></li>
-      <li class="way"><a href="https://t.me/tribute/app?startapp=djPw" target="_blank" rel="noopener">
-        <span class="way-kind">Разово</span>
+      <li class="way"><a href="https://t.me/tribute/app?startapp=djPw" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=djPw" data-name="Tribute">
         <span class="way-name">Tribute</span>
         <span class="way-text">Разовый перевод прямо через Telegram.</span>
         <span class="way-go">Открыть</span></a></li>
@@ -177,18 +207,50 @@
     </div>
   </div>
 </section>
+
+<section class="elsewhere" aria-labelledby="elsewhere-title">
+  <div class="wrap">
+    <h2 class="elsewhere-title" id="elsewhere-title">Ещё я есть тут</h2>
+    <ul class="socials">
+      <li><a href="https://www.youtube.com/@zengd" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.9C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3-5.2 3Z"/></svg>
+        <span><b>YouTube</b><small>@zengd</small></span></a></li>
+      <li><a href="https://twitch.tv/zen_gamedev" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 2 3 5.4v13.8h4.7V22h2.6l2.8-2.8h3.8L22 14.1V2H4.3Zm15.9 11.2-3 3h-4.7l-2.6 2.6v-2.6h-4V3.8h14.3v9.4ZM17.2 7v5.3h-1.8V7h1.8Zm-4.9 0v5.3h-1.8V7h1.8Z"/></svg>
+        <span><b>Twitch</b><small>@zen_gamedev</small></span></a></li>
+      <li><a href="https://tiktok.com/@zen.dev" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6Z"/></svg>
+        <span><b>TikTok</b><small>@zen.dev</small></span></a></li>
+    </ul>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-row">
     <p class="footer-sign">ZenDev · From Belarus, with love &lt;3</p>
     <nav class="footer-links" aria-label="Контакты">
-      <a href="https://t.me/zen_gd/9915" target="_blank" rel="noopener">Материалы по геймдеву</a>
-      <a href="https://t.me/zengd" target="_blank" rel="noopener">Сотрудничество в Telegram</a>
+      <a href="https://t.me/zen_gd/9915" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd&amp;post=9915" data-name="материалы по геймдеву">Материалы по геймдеву</a>
+      <a href="https://t.me/zengd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zengd" data-name="личку для сотрудничества">Сотрудничество в Telegram</a>
       <a href="mailto:greenzen.dev@gmail.com">greenzen.dev@gmail.com</a>
     </nav>
   </div>
 </footer>
+
+<dialog class="sheet" id="tgSheet" aria-labelledby="sheetTitle">
+  <form method="dialog" class="sheet-close-form"><button class="sheet-close" aria-label="Закрыть">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></form>
+  <h2 class="sheet-title" id="sheetTitle">Открываем <span id="sheetName">канал</span></h2>
+  <p class="sheet-text">Браузер TikTok не пускает в Telegram. Выбери любой способ:</p>
+  <ol class="sheet-steps">
+    <li><b>Открой сайт в обычном браузере.</b> Нажми <span class="kbd" aria-label="меню">⋯</span> в правом верхнем углу → «Открыть в браузере», и там нажми на канал ещё раз.
+      <a class="btn btn-green sheet-btn" id="sheetBrowser" href="#" hidden>Открыть в браузере</a></li>
+    <li><b>Попробуй открыть приложение напрямую.</b>
+      <a class="btn btn-ghost sheet-btn" id="sheetApp" href="#">Открыть Telegram</a></li>
+    <li><b>Или скопируй ссылку</b> и вставь её в поиск Telegram.
+      <button class="btn btn-ghost sheet-btn" id="sheetCopy" type="button">Скопировать ссылку</button></li>
+  </ol>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
