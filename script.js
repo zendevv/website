@@ -46,8 +46,95 @@
     const open = bioToggle.getAttribute('aria-expanded') === 'true';
     bioToggle.setAttribute('aria-expanded', String(!open));
     bioContent.hidden = open;
+    bioContent.classList.toggle('enter', !open);
     bioLabel.textContent = open ? 'Читать полную историю' : 'Свернуть историю';
   });
+
+  /* ---------- Кто ты: зритель / игрок / разработчик ---------- */
+  const tabs = [...document.querySelectorAll('.who-btn')];
+  const selectTab = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (on && panel.hidden) {
+        panel.hidden = false;
+        panel.classList.remove('enter');
+        void panel.offsetWidth;
+        panel.classList.add('enter');
+      } else if (!on) {
+        panel.hidden = true;
+      }
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      selectTab(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* ---------- Хроника: горизонтальная лента ---------- */
+  const track = document.getElementById('timeline');
+  if (track) {
+    const items = [...track.children];
+    const nowItem = track.querySelector('.now');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prev = document.getElementById('logPrev');
+    const next = document.getElementById('logNext');
+    const toNow = document.getElementById('logNow');
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const stepSize = () => (items[0]?.offsetWidth || 280) * 2;
+    const scrollToItem = (el, smooth = true) =>
+      track.scrollTo({ left: el.offsetLeft - pad(), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+
+    const syncButtons = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: reduce ? 'auto' : 'smooth' }));
+    toNow.addEventListener('click', () => scrollToItem(nowItem));
+    track.addEventListener('scroll', syncButtons, { passive: true });
+    syncButtons();
+
+    // перетаскивание мышью
+    let dragX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragX = e.clientX; startLeft = track.scrollLeft; moved = false;
+      track.setPointerCapture(e.pointerId);
+      track.classList.add('dragging');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!track.classList.contains('dragging')) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startLeft - dx;
+    });
+    const endDrag = () => track.classList.remove('dragging');
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // появление: рельс прорисовывается слева направо, затем лента доезжает до «Вы тут»
+    if (!reduce && 'IntersectionObserver' in window) {
+      items.forEach((li, i) => li.style.setProperty('--i', Math.min(i, 8)));
+      track.classList.add('armed');
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        io.disconnect();
+        track.classList.add('in');
+        setTimeout(() => { track.classList.add('settled'); scrollToItem(nowItem); }, 1100);
+      }, { threshold: 0.35 });
+      io.observe(track);
+    }
+  }
 
   /* ---------- Браузер TikTok не открывает t.me ----------
      Внутри TikTok ссылки на Telegram не срабатывают, поэтому вместо перехода

@@ -28,65 +28,66 @@
   </div>
 </header>
 
+
 <main id="main">
-<section class="hero" id="top">
+<section class="hero screen" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="hero-title">ZenDev</h1>
       <p class="hero-role">Делаю <a href="#dreadshot">Dreadshot</a> и рассказываю об этом в Telegram.</p>
-      <p class="hero-note">Выбери канал, который тебе интересен, или забери всё одной папкой.</p>
+      <p class="hero-note">У меня три канала, и каждый для своих людей. Выбери, кто ты, и я покажу, где тебе будет интересно.</p>
       <p class="hero-status"><span class="live-dot" aria-hidden="true"></span>Dreadshot снова в разработке с 16 июля 2026</p>
     </div>
 
-    <div class="channels" id="channels">
+    <div class="picker" id="channels">
       <div class="tt-note" id="ttNote" hidden>
         <p><b>Ты в браузере TikTok.</b> Отсюда Telegram не открывается. Нажми <span class="kbd" aria-label="меню">⋯</span> в правом верхнем углу и выбери «Открыть в браузере».</p>
         <a class="btn btn-green tt-open" id="ttOpen" href="#" hidden>Открыть сайт в браузере</a>
       </div>
 
-      <ol class="ch-list">
-        <li class="ch">
-          <a class="ch-link" href="https://t.me/zen_gd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">
-            <span class="ch-main"><span class="ch-name">ZenDev <em class="ch-tag">Основной</em></span>
-            <span class="ch-text">Личный блог, щитпосты, новости и реакции на них. Здесь вся основная тусовка.</span></span>
-            <span class="ch-handle">@zen_gd</span>
-            <span class="ch-go" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li class="ch">
-          <a class="ch-link" href="https://t.me/dreadshot_game" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">
-            <span class="ch-main"><span class="ch-name">ZenDev Games</span>
-            <span class="ch-text">Только мои игры: подробности о Dreadshot без оффтопа (ну, почти).</span></span>
-            <span class="ch-handle">@dreadshot_game</span>
-            <span class="ch-go" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li class="ch">
-          <a class="ch-link" href="https://t.me/zen_gmdv" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">
-            <span class="ch-main"><span class="ch-name">game.dev by zendev <em class="ch-tag ch-tag-new">Новый</em></span>
-            <span class="ch-text">Разборы геймдизайн-решений на примере моих и чужих игр.</span></span>
-            <span class="ch-handle">@zen_gmdv</span>
-            <span class="ch-go" aria-hidden="true"></span>
-          </a>
-        </li>
-      </ol>
+      <p class="picker-q" id="pickerQ">Кто ты?</p>
+      <div class="who" role="tablist" aria-labelledby="pickerQ">
+        <button class="who-btn" role="tab" id="tab-viewer" aria-controls="ch-viewer" aria-selected="true" type="button"><b>Зритель</b><span>смотрю ролики и стримы</span></button>
+        <button class="who-btn" role="tab" id="tab-player" aria-controls="ch-player" aria-selected="false" tabindex="-1" type="button"><b>Игрок</b><span>жду Dreadshot</span></button>
+        <button class="who-btn" role="tab" id="tab-dev" aria-controls="ch-dev" aria-selected="false" tabindex="-1" type="button"><b>Разработчик</b><span>сам делаю игры</span></button>
+      </div>
+
+      <div class="ch-panels">
+        <article class="ch-panel" role="tabpanel" id="ch-viewer" aria-labelledby="tab-viewer">
+          <h2 class="ch-name">ZenDev <em class="ch-tag">Основной</em></h2>
+          <p class="ch-text">Личный блог, щитпосты, новости и реакции на них. Здесь собирается основная часть аудитории.</p>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Подписаться на @zen_gd</a>
+        </article>
+        <article class="ch-panel" role="tabpanel" id="ch-player" aria-labelledby="tab-player" hidden>
+          <h2 class="ch-name">ZenDev Games</h2>
+          <p class="ch-text">Только про мои игры: подробности о Dreadshot без оффтопа (ну, почти). Выходит нечасто, зато по делу.</p>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/dreadshot_game" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Подписаться на @dreadshot_game</a>
+        </article>
+        <article class="ch-panel" role="tabpanel" id="ch-dev" aria-labelledby="tab-dev" hidden>
+          <h2 class="ch-name">game.dev by zendev <em class="ch-tag">Новый</em></h2>
+          <p class="ch-text">Разборы геймдизайн-решений на примере моих и чужих игр. Канал только запускается — подпишись сейчас, чтобы не пропустить первые разборы.</p>
+          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gmdv" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">Подписаться на @zen_gmdv</a>
+        </article>
+      </div>
 
       <a class="folder" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="папку ZenDev">
         <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg></span>
-        <span class="folder-main"><b>Все каналы и чат одной папкой</b><small>Три канала и чат аудитории добавятся разом</small></span>
+        <span class="folder-main"><b>Всё и сразу</b><small>Папка: три канала и чат аудитории</small></span>
         <span class="ch-go" aria-hidden="true"></span>
       </a>
     </div>
   </div>
+  <a class="scroll-cue" href="#eternal"><span>Листай дальше</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </section>
 
-<section class="eternal" id="eternal" aria-labelledby="eternal-title">
+<section class="eternal screen" id="eternal" aria-labelledby="eternal-title">
   <div class="wrap eternal-grid">
     <div class="eternal-head">
       <h2 class="eternal-title" id="eternal-title">ZenDev Eternal</h2>
-      <p class="eternal-lead">Подписка в Tribute на закрытую часть ZenDev: всё, что не попадает в открытые каналы, и люди, которые помогают Dreadshot выжить.</p>
+      <p class="eternal-lead">Подписка на закрытую часть ZenDev: всё, что не попадает в открытые каналы, и люди, которые помогают Dreadshot выжить.</p>
+      <p class="eternal-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.7 2.8 10.9c-.9.35-.88 1.04-.16 1.3l4.77 1.77 1.83 5.63c.23.66.12.92.81.92.54 0 .78-.25 1.07-.54l2.32-2.25 4.83 3.57c.89.49 1.54.24 1.76-.82l3.17-15.02c.33-1.3-.5-1.89-1.79-1.4Z"/></svg>Всё внутри Telegram: подписка оформляется через бота Tribute за пару нажатий.</p>
       <div class="eternal-actions">
-        <a class="btn btn-ink btn-big" href="https://t.me/tribute/app?startapp=s4Y3" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="подписку в Tribute">Подписаться в Tribute</a>
+        <a class="btn btn-ink btn-big" href="https://t.me/tribute/app?startapp=s4Y3" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="подписку в Tribute">Подписаться в Telegram</a>
       </div>
     </div>
     <ul class="perks">
@@ -98,7 +99,7 @@
   </div>
 </section>
 
-<section class="game" id="dreadshot" aria-labelledby="game-title">
+<section class="game screen" id="dreadshot" aria-labelledby="game-title">
   <div class="wrap">
     <div class="game-head">
       <h2 class="game-title" id="game-title">Dreadshot</h2>
@@ -118,6 +119,7 @@
       </div>
     </div>
 
+    <p class="shots-note"><b>Это кадры из версии до перезапуска.</b> Сейчас Dreadshot пересобирается с нуля, включая визуал, так что новая игра будет выглядеть иначе.</p>
     <div class="shots">
       <a class="shot shot-a" href="https://store.steampowered.com/app/2782640/Dreadshot/" target="_blank" rel="noopener" aria-label="Dreadshot в Steam">
         <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2782640/9f5525931d862583bc8bd79546ebb3faf3a12b7d/ss_9f5525931d862583bc8bd79546ebb3faf3a12b7d.1920x1080.jpg" width="1920" height="1080" alt="Кадр из Dreadshot: робот-противник в неоновой арене" loading="lazy"></a>
@@ -129,16 +131,20 @@
   </div>
 </section>
 
-<section class="story" id="story" aria-labelledby="story-title">
-  <div class="wrap">
-    <div class="story-intro">
-      <h2 id="story-title">Как я стал разработчиком Dreadshot</h2>
+
+<section class="story screen" id="story" aria-labelledby="story-title">
+  <div class="wrap story-intro">
+    <h2 id="story-title">Как я стал разработчиком Dreadshot</h2>
+    <div class="story-side">
       <p class="story-lead">Я пришёл в геймдев из любви к играм и компьютерной графике, а со временем превратил это увлечение в долгосрочный независимый проект. С 2022 года развиваю Dreadshot, публично показываю процесс разработки и постепенно строю вокруг проекта собственную медиа-площадку.</p>
       <button class="bio-toggle" id="bioToggle" type="button" aria-expanded="false" aria-controls="bioContent">
         <span class="bio-toggle-label">Читать полную историю</span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </button>
-      <div class="bio" id="bioContent" hidden>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="bio" id="bioContent" hidden>
         <p>Меня зовут Влад, я родился в 2004 году и вырос в Беларуси. Интерес к компьютерам начался очень рано: примерно в три года в нашей семье появился компьютер, и с тех пор я буквально вырос вместе с играми.</p>
         <p>С детства я прошёл огромное количество игр, а среди тех, которые особенно повлияли на мои вкусы, — <em>Dishonored, The Witcher 3, Cyberpunk 2077</em> и <em>Titanfall 2</em> (на самом деле их сильно больше). Именно игры постепенно превратились из увлечения в желание самому создавать такие миры.</p>
         <p>В 14 лет я попробовал изучать C++ в IT-школе, но формат обучения мне не подошёл. Следующие два с половиной года я посвятил компьютерной графике и там впервые познакомился с Unreal Engine 4. Примерно тогда же мы с другом основали небольшую инди-студию Anter Studio. Наш проект Interbiction дошёл до четвертьфинала UEDC 2021 — ранний опыт, который дал мне много практики в реальной разработке.</p>
@@ -147,12 +153,19 @@
         <p>В конце 2025 — начале 2026 года я принял решение полностью перезапустить проект: исходная кодовая база находилась в слишком плохом техническом состоянии. После нескольких лет разработки это стало серьёзной нагрузкой, поэтому я на некоторое время отошёл от игры и контента и работал в других сферах, в том числе официантом. Это был непростой этап, но он позволил сохранить возможность продолжать проект и заново выстроить подход к разработке.</p>
         <p>Сейчас Dreadshot снова активно развивается. Проект остаётся инди-игрой, но перестал быть полностью соло: в разработке на добровольной основе мне помогает друг-программист. Мы заново строим игру с учётом накопленного опыта и современных подходов Unreal Engine 5.</p>
         <p class="bio-end">Для меня ZenDev — это долгосрочный путь: делать игры, учиться на собственных ошибках, показывать процесс открыто и постепенно доводить Dreadshot до действительно сильного результата.</p>
+    </div>
+  </div>
+
+  <div class="log">
+    <div class="wrap log-bar">
+      <h3 class="log-title">Хроника Dreadshot</h3>
+      <div class="log-nav">
+        <button class="log-btn" id="logPrev" type="button" aria-label="Раньше"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="log-btn" id="logNext" type="button" aria-label="Позже"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="log-now" id="logNow" type="button">К сегодняшнему дню</button>
       </div>
     </div>
-
-    <div class="log">
-      <h3 class="log-title">Хроника Dreadshot</h3>
-      <ol class="timeline">
+    <ol class="timeline" id="timeline" tabindex="0" aria-label="Хроника Dreadshot, листается вбок">
         <li class="major"><time datetime="2022-06-04">04.06.2022</time><div><small>Старт</small><h4>Сначала был Untitled Shooter Game</h4><p>Сделана первая модель дробовика. Этот день принято считать началом разработки.</p></div></li>
         <li><time datetime="2022-07-08">08.07.2022</time><div><small>Первый релиз</small><h4>Игра вышла в открытое распространение</h4><p>Untitled Shooter Game начала бесплатно распространяться через itch.io.</p></div></li>
         <li><time datetime="2022-09-16">16.09.2022</time><div><small>Аудитория</small><h4>Первое видео собирает миллион просмотров</h4><p>Проект впервые получает заметный массовый охват.</p></div></li>
@@ -175,8 +188,7 @@
         <li class="major now"><time datetime="2026-07-16">16.07.2026</time><div><small>Вы тут</small><h4>Dreadshot снова в активной разработке</h4><p>Перезапущенная версия проекта размораживается, и разработка продолжается с опорой на архитектурные решения Unreal Engine: Gameplay Ability System позволяет развивать проект практически до любого масштаба, а помогает в этом опыт присоединившегося программиста.</p></div></li>
         <li class="future"><time>Q4 2026 / Q1 2027</time><div><small>Амбиции</small><h4>Dreadshot получает прототип</h4><p>Прототип — это фундаментальная альфа-версия, содержащая в себе базовый минимум, который делает игру весёлой.</p></div></li>
         <li class="future"><time>Далёкое будущее</time><div><small>Эпилог</small><h4>Релиз</h4><p>Он точно будет. Однажды.</p></div></li>
-      </ol>
-    </div>
+    </ol>
   </div>
 </section>
 
