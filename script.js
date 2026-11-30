@@ -157,48 +157,88 @@
     if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'подписчика';
     return 'подписчиков';
   };
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   document.querySelectorAll('[data-days-since]').forEach((el) => {
     const days = Math.floor((Date.now() - new Date(el.dataset.daysSince + 'T00:00:00Z')) / 864e5);
     if (days > 0) el.textContent = nf.format(days);
   });
 
+  /* Всё из telegram.json считается недоверенными данными:
+     текст попадает на страницу только через textContent, а ссылки и картинки
+     проходят белый список (только https, только t.me и CDN Telegram). */
   const CH_ORDER = ['zen_gd', 'dreadshot_game', 'zen_gmdv'];
+  const POST_URL = /^https:\/\/t\.me\/(zen_gd|dreadshot_game|zen_gmdv)\/(\d{1,9})$/;
+  const IMG_URL = /^https:\/\/cdn\d{0,2}\.(telesco\.pe|telegram-cdn\.org)\/file\/[A-Za-z0-9_\-./]+$/;
+  const count = (v) => (Number.isInteger(v) && v >= 0 && v < 1e9 ? v : 0);
+  const validDate = (s) => { const d = new Date(s); return typeof s === 'string' && !isNaN(d) ? d : null; };
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
   fetch((EN ? '../' : '') + 'data/telegram.json')
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((data) => {
-      const chans = data.channels || {};
+      const chans = (data && typeof data.channels === 'object' && data.channels) || {};
       let total = 0;
-      CH_ORDER.forEach((u) => { total += (chans[u] && chans[u].subscribers) || 0; });
-      document.querySelectorAll('[data-subs]').forEach((el) => {
-        const n = chans[el.dataset.subs] && chans[el.dataset.subs].subscribers;
-        if (n) el.textContent = el.dataset.fmt.replace('{n}', nf.format(n) + ' ' + plural(n));
+      CH_ORDER.forEach((u) => { total += count(chans[u] && chans[u].subscribers); });
+      document.querySelectorAll('[data-subs]').forEach((node) => {
+        const n = count(chans[node.dataset.subs] && chans[node.dataset.subs].subscribers);
+        if (n) node.textContent = node.dataset.fmt.replace('{n}', nf.format(n) + ' ' + plural(n));
       });
-      if (total) document.querySelectorAll('[data-total-subs]').forEach((el) => { el.textContent = nf.format(total); });
+      if (total) document.querySelectorAll('[data-total-subs]').forEach((node) => { node.textContent = nf.format(total); });
 
       const grid = document.getElementById('freshGrid');
       const section = document.getElementById('fresh');
       if (!grid || !section) return;
       const dateFmt = new Intl.DateTimeFormat(EN ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long' });
-      const cards = CH_ORDER.map((u) => {
+      const cards = [];
+      CH_ORDER.forEach((u) => {
         const ch = chans[u];
-        const post = ch && ch.posts && ch.posts[0];
-        if (!post) return '';
-        const img = post.image
-          ? `<span class="post-img"><img src="${esc(post.image)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>`
-          : '';
-        const when = post.date ? dateFmt.format(new Date(post.date)) : '';
-        return `<a class="post" href="${esc(post.url)}" target="_blank" rel="noopener" data-tg="tg://resolve?domain=${esc(u)}&post=${esc(post.url.split('/').pop())}" data-name="${esc(ch.title || u)}" data-umami-event="Свежий пост" data-umami-event-channel="${esc(u)}">${img}<span class="post-body"><span class="post-ch"><b>${esc(ch.title || '@' + u)}</b><span>${esc(when)}</span></span><span class="post-text">${esc(post.text || '')}</span><span class="post-go">${EN ? 'Read on Telegram →' : 'Читать в Telegram →'}</span></span></a>`;
-      }).join('');
-      if (!cards) return;
-      grid.innerHTML = cards;
+        const post = ch && Array.isArray(ch.posts) ? ch.posts[0] : null;
+        const m = post && typeof post.url === 'string' && post.url.match(POST_URL);
+        if (!m || m[1] !== u) return; // ссылка не на свой канал: пропускаем карточку
+        const title = typeof ch.title === 'string' && ch.title.trim() ? ch.title.trim().slice(0, 60) : '@' + u;
+
+        const a = el('a', 'post');
+        a.href = post.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.dataset.tg = `tg://resolve?domain=${u}&post=${m[2]}`;
+        a.dataset.name = title;
+        a.setAttribute('data-umami-event', 'Свежий пост');
+        a.setAttribute('data-umami-event-channel', u);
+
+        if (typeof post.image === 'string' && IMG_URL.test(post.image)) {
+          const wrap = el('span', 'post-img');
+          const img = el('img');
+          img.src = post.image;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => wrap.remove());
+          wrap.append(img);
+          a.append(wrap);
+        }
+        const body = el('span', 'post-body');
+        const head = el('span', 'post-ch');
+        const d = validDate(post.date);
+        head.append(el('b', null, title), el('span', null, d ? dateFmt.format(d) : ''));
+        body.append(head, el('span', 'post-text', typeof post.text === 'string' ? post.text.slice(0, 300) : ''), el('span', 'post-go', EN ? 'Read on Telegram →' : 'Читать в Telegram →'));
+        a.append(body);
+        cards.push(a);
+      });
+      if (!cards.length) return;
+      grid.replaceChildren(...cards);
       section.hidden = false;
       const cue = document.querySelector('.scroll-cue');
       if (cue) cue.setAttribute('href', '#fresh');
       const upd = document.querySelector('[data-updated]');
-      if (upd && data.updated) {
-        const t = new Intl.DateTimeFormat(EN ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(data.updated));
+      const ud = validDate(data.updated);
+      if (upd && ud) {
+        const t = new Intl.DateTimeFormat(EN ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(ud);
         upd.textContent = (EN ? 'updated ' : 'обновлено ') + t;
       }
     })
