@@ -1,0 +1,52 @@
+# Раз в час забирает подписчиков и свежие посты из публичных Telegram-каналов
+# и кладёт их в data/telegram.json, который читает сайт.
+name: Telegram data
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: telegram-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Telegram data
+        run: python scripts/fetch_telegram.py
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- data/telegram.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/telegram.json
+          git commit -m "Update Telegram data"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # коммиты от GITHUB_TOKEN не всегда сами запускают пересборку Pages, поэтому просим её явно
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

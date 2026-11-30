@@ -146,6 +146,75 @@
     }
   }
 
+  /* ---------- Цифры и свежие посты из data/telegram.json ----------
+     Файл раз в час обновляет GitHub Action (.github/workflows/telegram.yml).
+     В HTML уже стоят запасные значения, так что без файла страница тоже выглядит целой. */
+  const nf = new Intl.NumberFormat(EN ? 'en-US' : 'ru-RU');
+  const plural = (n) => {
+    if (EN) return n === 1 ? 'subscriber' : 'subscribers';
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return 'подписчик';
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'подписчика';
+    return 'подписчиков';
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  document.querySelectorAll('[data-days-since]').forEach((el) => {
+    const days = Math.floor((Date.now() - new Date(el.dataset.daysSince + 'T00:00:00Z')) / 864e5);
+    if (days > 0) el.textContent = nf.format(days);
+  });
+
+  const CH_ORDER = ['zen_gd', 'dreadshot_game', 'zen_gmdv'];
+  fetch((EN ? '../' : '') + 'data/telegram.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((data) => {
+      const chans = data.channels || {};
+      let total = 0;
+      CH_ORDER.forEach((u) => { total += (chans[u] && chans[u].subscribers) || 0; });
+      document.querySelectorAll('[data-subs]').forEach((el) => {
+        const n = chans[el.dataset.subs] && chans[el.dataset.subs].subscribers;
+        if (n) el.textContent = el.dataset.fmt.replace('{n}', nf.format(n) + ' ' + plural(n));
+      });
+      if (total) document.querySelectorAll('[data-total-subs]').forEach((el) => { el.textContent = nf.format(total); });
+
+      const grid = document.getElementById('freshGrid');
+      const section = document.getElementById('fresh');
+      if (!grid || !section) return;
+      const dateFmt = new Intl.DateTimeFormat(EN ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long' });
+      const cards = CH_ORDER.map((u) => {
+        const ch = chans[u];
+        const post = ch && ch.posts && ch.posts[0];
+        if (!post) return '';
+        const img = post.image
+          ? `<span class="post-img"><img src="${esc(post.image)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>`
+          : '';
+        const when = post.date ? dateFmt.format(new Date(post.date)) : '';
+        return `<a class="post" href="${esc(post.url)}" target="_blank" rel="noopener" data-tg="tg://resolve?domain=${esc(u)}&post=${esc(post.url.split('/').pop())}" data-name="${esc(ch.title || u)}" data-umami-event="Свежий пост" data-umami-event-channel="${esc(u)}">${img}<span class="post-body"><span class="post-ch"><b>${esc(ch.title || '@' + u)}</b><span>${esc(when)}</span></span><span class="post-text">${esc(post.text || '')}</span><span class="post-go">${EN ? 'Read on Telegram →' : 'Читать в Telegram →'}</span></span></a>`;
+      }).join('');
+      if (!cards) return;
+      grid.innerHTML = cards;
+      section.hidden = false;
+      const cue = document.querySelector('.scroll-cue');
+      if (cue) cue.setAttribute('href', '#fresh');
+      const upd = document.querySelector('[data-updated]');
+      if (upd && data.updated) {
+        const t = new Intl.DateTimeFormat(EN ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(data.updated));
+        upd.textContent = (EN ? 'updated ' : 'обновлено ') + t;
+      }
+    })
+    .catch(() => {});
+
+  /* ---------- Umami: всё, что кликается, отправляет событие ----------
+     Важные кнопки размечены вручную в HTML. Всё, что забыли разметить,
+     получает событие «Клик» с текстом элемента и разделом страницы. */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest && e.target.closest('a, button');
+    if (!el || el.hasAttribute('data-umami-event')) return;
+    const label = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('href') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    const place = (el.closest('section, header, footer, dialog') || {}).id || '';
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track('Клик', { label, place });
+  }, true);
+
   /* ---------- Браузер TikTok не открывает t.me ----------
      Внутри TikTok ссылки на Telegram не срабатывают, поэтому вместо перехода
      показываем окно с тремя способами: открыть сайт в обычном браузере,
@@ -193,8 +262,11 @@
     showToast(ok ? T.linkCopied : currentLink);
   });
 
-  document.querySelectorAll('a[data-tg]').forEach((link) => {
-    link.addEventListener('click', (e) => {
+  // делегирование: работает и для карточек постов, которые дорисовываются из data/telegram.json
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[data-tg]');
+    if (!link) return;
+    {
       if (typeof sheet.showModal !== 'function') return;
       e.preventDefault();
       currentLink = link.href;
@@ -203,7 +275,7 @@
       [sheetBrowser, sheetApp, sheetCopy].forEach((b) => b.setAttribute('data-umami-event-target', link.dataset.name || ''));
       trackEvent('TikTok: окно открыто', { target: link.dataset.name || '' });
       sheet.showModal();
-    });
+    }
   });
 
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });

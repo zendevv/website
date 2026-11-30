@@ -31,23 +31,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&amp;family=Onest:wght@400..600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d3fdce72-eb00-4d43-b7b1-dae3a6864382"></script>
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main" data-umami-event="Пропустить навигацию">К содержанию</a>
 
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="#top" aria-label="ZenDev, наверх"><img src="logo.png" width="36" height="36" alt="" decoding="async"><span>ZenDev</span></a>
+    <a class="brand" href="#top" data-umami-event="Шапка: логотип" aria-label="ZenDev, наверх"><img src="logo.png" width="36" height="36" alt="" decoding="async"><span>ZenDev</span></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#channels">Каналы</a>
-      <a href="#dreadshot">Dreadshot</a>
-      <a href="#story">История</a>
-      <a href="#support">Поддержать</a>
+      <a href="#channels" data-umami-event="Шапка: меню" data-umami-event-target="channels">Каналы</a>
+      <a href="#dreadshot" data-umami-event="Шапка: меню" data-umami-event-target="dreadshot">Dreadshot</a>
+      <a href="#story" data-umami-event="Шапка: меню" data-umami-event-target="story">История</a>
+      <a href="#support" data-umami-event="Шапка: меню" data-umami-event-target="support">Поддержать</a>
     </nav>
-    <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
-    <a class="header-cta" href="#eternal">ZenDev Eternal</a>
+    <a class="lang" href="en/" hreflang="en" data-umami-event="Язык" data-umami-event-to="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+    <a class="header-cta" href="#eternal" data-umami-event="Шапка: Eternal">ZenDev Eternal</a>
   </div>
 </header>
 
@@ -57,52 +57,78 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="hero-title">ZenDev</h1>
-      <p class="hero-role">Делаю <a href="#dreadshot">Dreadshot</a> и рассказываю об этом в Telegram.</p>
-      <p class="hero-note">У меня три канала, и каждый для своих людей. Выбери, кто ты, и я покажу, где тебе будет интересно.</p>
-      <p class="hero-status"><span class="live-dot" aria-hidden="true"></span>Dreadshot снова в разработке с 16 июля 2026</p>
-    </div>
-
-    <div class="picker" id="channels">
+      <p class="hero-role">Делаю <a href="#dreadshot" data-umami-event="Заголовок: ссылка Dreadshot">Dreadshot</a> и рассказываю об этом в Telegram.</p>
       <div class="tt-note" id="ttNote" hidden>
         <p><b>Ты в браузере TikTok.</b> Отсюда Telegram не открывается. Нажми <span class="kbd" aria-label="меню">⋯</span> в правом верхнем углу и выбери «Открыть в браузере».</p>
         <a class="btn btn-green tt-open" id="ttOpen" data-umami-event="TikTok: открыть в браузере" data-umami-event-place="плашка" href="#" hidden>Открыть сайт в браузере</a>
       </div>
+      <a class="btn btn-green btn-main" href="https://t.me/zen_gd" data-umami-event="Главная кнопка" data-umami-event-channel="zen_gd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Подписаться в Telegram</a>
+      <p class="main-sub">Основной канал <b>@zen_gd</b><span data-subs="zen_gd" data-fmt=" · {n}"> · 2 048 подписчиков</span></p>
 
-      <p class="picker-q" id="pickerQ">Кто ты?</p>
-      <div class="who" role="tablist" aria-labelledby="pickerQ">
-        <button class="who-btn" role="tab" id="tab-viewer" data-umami-event="Выбор типа" data-umami-event-type="зритель" aria-controls="ch-viewer" aria-selected="true" type="button"><b>Зритель</b><span>смотрю ролики и стримы</span></button>
-        <button class="who-btn" role="tab" id="tab-player" data-umami-event="Выбор типа" data-umami-event-type="игрок" aria-controls="ch-player" aria-selected="false" tabindex="-1" type="button"><b>Игрок</b><span>жду Dreadshot</span></button>
-        <button class="who-btn" role="tab" id="tab-dev" data-umami-event="Выбор типа" data-umami-event-type="разработчик" aria-controls="ch-dev" aria-selected="false" tabindex="-1" type="button"><b>Разработчик</b><span>сам делаю игры</span></button>
+      <dl class="stats">
+        <div><dt>подписчиков в Telegram</dt><dd data-total-subs>2 890</dd></div>
+        <div><dt>вишлистов Dreadshot в Steam</dt><dd>6 300+</dd></div>
+        <div><dt>дней в разработке</dt><dd data-days-since="2022-06-04">1 640</dd></div>
+      </dl>
+    </div>
+
+    <div class="picker" id="channels">
+      <div class="who-line">
+        <p class="picker-q" id="pickerQ">Кто ты?</p>
+        <div class="who" role="tablist" aria-labelledby="pickerQ">
+          <button class="who-btn" role="tab" id="tab-viewer" data-umami-event="Выбор типа" data-umami-event-type="зритель" aria-controls="ch-viewer" aria-selected="true" type="button">Зритель</button>
+          <button class="who-btn" role="tab" id="tab-player" data-umami-event="Выбор типа" data-umami-event-type="игрок" aria-controls="ch-player" aria-selected="false" tabindex="-1" type="button">Игрок</button>
+          <button class="who-btn" role="tab" id="tab-dev" data-umami-event="Выбор типа" data-umami-event-type="разработчик" aria-controls="ch-dev" aria-selected="false" tabindex="-1" type="button">Разработчик</button>
+        </div>
       </div>
 
       <div class="ch-panels">
         <article class="ch-panel" role="tabpanel" id="ch-viewer" aria-labelledby="tab-viewer">
           <h2 class="ch-name">ZenDev <em class="ch-tag">Основной</em></h2>
-          <p class="ch-text">Личный блог, щитпосты, новости и реакции на них. Здесь собирается основная часть аудитории.</p>
-          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gd" data-umami-event="Канал" data-umami-event-channel="zen_gd" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Подписаться на @zen_gd</a>
+          <p class="ch-meta">@zen_gd<span data-subs="zen_gd" data-fmt=" · {n}"> · 2 048 подписчиков</span></p>
+          <p class="ch-text">Смотришь ролики и стримы? Тебе сюда: личный блог, щитпосты, новости и реакции на них. Здесь собирается основная часть аудитории.</p>
+          <a class="btn btn-ghost ch-cta" href="https://t.me/zen_gd" data-umami-event="Канал" data-umami-event-channel="zen_gd" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd" data-name="ZenDev">Открыть @zen_gd</a>
         </article>
         <article class="ch-panel" role="tabpanel" id="ch-player" aria-labelledby="tab-player" hidden>
           <h2 class="ch-name">ZenDev Games</h2>
-          <p class="ch-text">Только про мои игры: подробности о Dreadshot без оффтопа (ну, почти). Выходит нечасто, зато по делу.</p>
-          <a class="btn btn-green btn-big ch-cta" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Подписаться на @dreadshot_game</a>
-          <a class="btn btn-ghost ch-sub" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam вишлист" data-umami-event-place="выбор" target="_blank" rel="noopener">Добавить Dreadshot в вишлист Steam</a>
+          <p class="ch-meta">@dreadshot_game<span data-subs="dreadshot_game" data-fmt=" · {n}"> · 841 подписчик</span></p>
+          <p class="ch-text">Ждёшь Dreadshot? Тут только мои игры: подробности о разработке без оффтопа (ну, почти). Выходит нечасто, зато по делу.</p>
+          <a class="btn btn-ghost ch-cta" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Открыть @dreadshot_game</a>
+          <a class="btn btn-ghost ch-sub" href="https://store.steampowered.com/app/2782640/Dreadshot/" data-umami-event="Steam вишлист" data-umami-event-place="выбор" target="_blank" rel="noopener">В вишлист Steam</a>
         </article>
         <article class="ch-panel" role="tabpanel" id="ch-dev" aria-labelledby="tab-dev" hidden>
           <h2 class="ch-name">game.dev by zendev <em class="ch-tag">Новый</em></h2>
-          <p class="ch-text">Разборы геймдизайн-решений на примере моих и чужих игр. Канал только запускается — подпишись сейчас, чтобы не пропустить первые разборы.</p>
-          <a class="btn btn-green btn-big ch-cta" href="https://t.me/zen_gmdv" data-umami-event="Канал" data-umami-event-channel="zen_gmdv" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">Подписаться на @zen_gmdv</a>
+          <p class="ch-meta">@zen_gmdv<span data-subs="zen_gmdv" data-fmt=" · {n}"></span></p>
+          <p class="ch-text">Сам делаешь игры? Здесь будут разборы геймдизайн-решений на примере моих и чужих игр. Канал только запускается — подпишись, чтобы не пропустить первые разборы.</p>
+          <a class="btn btn-ghost ch-cta" href="https://t.me/zen_gmdv" data-umami-event="Канал" data-umami-event-channel="zen_gmdv" data-umami-event-place="выбор" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gmdv" data-name="game.dev by zendev">Открыть @zen_gmdv</a>
         </article>
       </div>
 
-      <a class="folder" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" data-umami-event="Папка" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="папку ZenDev">
-        <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg></span>
-        <span class="folder-main"><b>Всё и сразу</b><small>Папка: три канала и чат аудитории</small></span>
+      <a class="row-link row-club" href="https://t.me/tribute/app?startapp=s4Y3" data-umami-event="Eternal: строка у каналов" target="_blank" rel="noopener" data-tg="tg://resolve?domain=tribute&amp;appname=app&amp;startapp=s4Y3" data-name="ZenDev Eternal">
+        <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 14.6 8l6 .7-4.5 4.1 1.2 5.9L12 15.8l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7L12 2.5Z"/></svg></span>
+        <span class="row-main"><b>ZenDev Eternal</b><small>Закрытый клуб в Telegram: эксклюзив, записи стримов, приватный чат</small></span>
+        <span class="ch-go" aria-hidden="true"></span>
+      </a>
+      <a class="row-link" href="https://t.me/addlist/JPGz1GdnmAA5NDI6" data-umami-event="Папка" target="_blank" rel="noopener" data-tg="tg://addlist?slug=JPGz1GdnmAA5NDI6" data-name="папку ZenDev">
+        <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg></span>
+        <span class="row-main"><b>Всё и сразу</b><small>Папка: три канала и чат аудитории</small></span>
         <span class="ch-go" aria-hidden="true"></span>
       </a>
     </div>
   </div>
-  <a class="scroll-cue" href="#eternal"><span>Листай дальше</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+  <a class="scroll-cue" href="#eternal" data-umami-event="Листай дальше"><span>Листай дальше</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </section>
+
+<section class="fresh" id="fresh" aria-labelledby="fresh-title" hidden>
+  <div class="wrap">
+    <div class="fresh-head">
+      <h2 id="fresh-title">Свежее в каналах</h2>
+      <p class="fresh-updated" data-updated></p>
+    </div>
+    <div class="fresh-grid" id="freshGrid"></div>
+  </div>
+</section>
+
 
 <section class="eternal screen" id="eternal" aria-labelledby="eternal-title">
   <div class="wrap eternal-grid">
@@ -134,7 +160,7 @@
           <div><dt>Статус</dt><dd>В разработке</dd></div>
           <div><dt>Платформа</dt><dd>PC · Steam</dd></div>
           <div><dt>Движок</dt><dd>Unreal Engine 5</dd></div>
-          <div><dt>Вишлисты</dt><dd>9 000+</dd></div>
+          <div><dt>Вишлисты</dt><dd>6 300+</dd></div>
         </dl>
         <div class="game-actions">
           <a class="btn btn-ghost" href="https://t.me/dreadshot_game" data-umami-event="Канал" data-umami-event-channel="dreadshot_game" data-umami-event-place="dreadshot" target="_blank" rel="noopener" data-tg="tg://resolve?domain=dreadshot_game" data-name="ZenDev Games">Канал ZenDev Games</a>
@@ -165,7 +191,7 @@
     <h2 id="story-title">Как я стал разработчиком Dreadshot</h2>
     <div class="story-side">
       <p class="story-lead">Я пришёл в геймдев из любви к играм и компьютерной графике, а со временем превратил это увлечение в долгосрочный независимый проект. С 2022 года развиваю Dreadshot, публично показываю процесс разработки и постепенно строю вокруг проекта собственную медиа-площадку.</p>
-      <button class="bio-toggle" id="bioToggle" type="button" aria-expanded="false" aria-controls="bioContent">
+      <button class="bio-toggle" id="bioToggle" data-umami-event="История: полная версия" type="button" aria-expanded="false" aria-controls="bioContent">
         <span class="bio-toggle-label">Читать полную историю</span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </button>
@@ -188,9 +214,9 @@
     <div class="wrap log-bar">
       <h3 class="log-title">Хроника Dreadshot</h3>
       <div class="log-nav">
-        <button class="log-btn" id="logPrev" type="button" aria-label="Раньше"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-        <button class="log-btn" id="logNext" type="button" aria-label="Позже"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-        <button class="log-now" id="logNow" type="button">К сегодняшнему дню</button>
+        <button class="log-btn" id="logPrev" data-umami-event="Хроника: назад" type="button" aria-label="Раньше"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="log-btn" id="logNext" data-umami-event="Хроника: вперёд" type="button" aria-label="Позже"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="log-now" id="logNow" data-umami-event="Хроника: к сегодня" type="button">К сегодняшнему дню</button>
       </div>
     </div>
     <ol class="timeline" id="timeline" tabindex="0" aria-label="Хроника Dreadshot, листается вбок">
@@ -252,13 +278,13 @@
   <div class="wrap">
     <h2 class="elsewhere-title" id="elsewhere-title">Ещё я есть тут</h2>
     <ul class="socials">
-      <li><a href="https://www.youtube.com/@zengd" target="_blank" rel="noopener">
+      <li><a href="https://www.youtube.com/@zengd" data-umami-event="Соцсеть" data-umami-event-network="youtube" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.9C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3-5.2 3Z"/></svg>
         <span><b>YouTube</b><small>@zengd</small></span></a></li>
-      <li><a href="https://twitch.tv/zen_gamedev" target="_blank" rel="noopener">
+      <li><a href="https://twitch.tv/zen_gamedev" data-umami-event="Соцсеть" data-umami-event-network="twitch" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 2 3 5.4v13.8h4.7V22h2.6l2.8-2.8h3.8L22 14.1V2H4.3Zm15.9 11.2-3 3h-4.7l-2.6 2.6v-2.6h-4V3.8h14.3v9.4ZM17.2 7v5.3h-1.8V7h1.8Zm-4.9 0v5.3h-1.8V7h1.8Z"/></svg>
         <span><b>Twitch</b><small>@zen_gamedev</small></span></a></li>
-      <li><a href="https://tiktok.com/@zen.dev" target="_blank" rel="noopener">
+      <li><a href="https://tiktok.com/@zen.dev" data-umami-event="Соцсеть" data-umami-event-network="tiktok" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6Z"/></svg>
         <span><b>TikTok</b><small>@zen.dev</small></span></a></li>
     </ul>
@@ -270,16 +296,16 @@
   <div class="wrap footer-row">
     <p class="footer-sign">ZenDev · From Belarus, with love &lt;3</p>
     <nav class="footer-links" aria-label="Контакты">
-      <a href="https://t.me/zen_gd/9915" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd&amp;post=9915" data-name="материалы по геймдеву">Материалы по геймдеву</a>
-      <a href="https://t.me/zengd" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zengd" data-name="личку для сотрудничества">Сотрудничество в Telegram</a>
-      <a href="mailto:greenzen.dev@gmail.com">greenzen.dev@gmail.com</a>
+      <a href="https://t.me/zen_gd/9915" data-umami-event="Подвал: материалы по геймдеву" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zen_gd&amp;post=9915" data-name="материалы по геймдеву">Материалы по геймдеву</a>
+      <a href="https://t.me/zengd" data-umami-event="Подвал: сотрудничество" target="_blank" rel="noopener" data-tg="tg://resolve?domain=zengd" data-name="личку для сотрудничества">Сотрудничество в Telegram</a>
+      <a data-umami-event="Подвал: почта" href="mailto:greenzen.dev@gmail.com">greenzen.dev@gmail.com</a>
     </nav>
   </div>
-  <p class="wrap footer-privacy">Сайт собирает анонимную статистику посещений и нажатий через <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>. Без cookies и без личных данных.</p>
+  <p class="wrap footer-privacy">Сайт собирает анонимную статистику посещений и нажатий через <a href="https://umami.is" data-umami-event="Подвал: Umami" target="_blank" rel="noopener">Umami</a>. Без cookies и без личных данных.</p>
 </footer>
 
 <dialog class="sheet" id="tgSheet" aria-labelledby="sheetTitle">
-  <form method="dialog" class="sheet-close-form"><button class="sheet-close" aria-label="Закрыть">
+  <form method="dialog" class="sheet-close-form"><button class="sheet-close" data-umami-event="TikTok: закрыть окно" aria-label="Закрыть">
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></form>
   <h2 class="sheet-title" id="sheetTitle">Открываем <span id="sheetName">канал</span></h2>
   <p class="sheet-text">Браузер TikTok не пускает в Telegram. Выбери любой способ:</p>
@@ -294,6 +320,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js" defer></script>
+<script src="script.js?v=4" defer></script>
 </body>
 </html>
