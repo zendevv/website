@@ -117,6 +117,8 @@ html{scrollbar-color:var(--line) var(--ink)}
 
 .ch-panels{margin-top:12px;display:grid}
 .ch-panel{grid-area:1/1;padding:clamp(20px,2.4vw,28px);border-radius:16px;border:1px solid var(--line);background:var(--ink-2)}
+/* при переключении вкладок высота блока плавно перетекает (см. script.js), а не прыгает */
+.ch-panels.resizing{overflow:hidden;transition:height .4s var(--ease)}
 .ch-panel.enter{animation:panel-in .45s var(--ease)}
 @keyframes panel-in{from{opacity:0;transform:translateY(10px)}}
 .ch-name{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:900 clamp(1.5rem,2.6vw,2.1rem)/1.05 var(--display);letter-spacing:-.03em}
