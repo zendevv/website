@@ -62,7 +62,12 @@
 
   /* ---------- Кто ты: зритель / игрок / разработчик ---------- */
   const tabs = [...document.querySelectorAll('.who-btn')];
+  const panels = document.querySelector('.ch-panels');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let resizeEnd;
   const selectTab = (tab, focus) => {
+    if (tab.getAttribute('aria-selected') === 'true') { if (focus) tab.focus(); return; }
+    const from = panels.getBoundingClientRect().height;
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -77,6 +82,18 @@
         panel.hidden = true;
       }
     });
+    // высота блока плавно перетекает от старой вкладки к новой, а не прыгает
+    clearTimeout(resizeEnd);
+    panels.classList.remove('resizing');
+    panels.style.height = '';
+    const to = panels.getBoundingClientRect().height;
+    if (!calm.matches && Math.abs(to - from) > 1) {
+      panels.style.height = from + 'px';
+      void panels.offsetHeight;
+      panels.classList.add('resizing');
+      panels.style.height = to + 'px';
+      resizeEnd = setTimeout(() => { panels.classList.remove('resizing'); panels.style.height = ''; }, 420);
+    }
     if (focus) tab.focus();
   };
   tabs.forEach((tab, i) => {
