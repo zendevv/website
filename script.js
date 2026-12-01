@@ -60,13 +60,234 @@
     bioLabel.textContent = open ? T.bioOpen : T.bioClose;
   });
 
+  /* ---------- Liquid Glass: преломление ----------
+     Для каждого размера стекла рисуется карта смещений (canvas): у кромки фон
+     «загибается» внутрь, как в толстой линзе, а у линзы-переключателя ещё и
+     увеличивается к центру. Карта подаётся в SVG-фильтр: feDisplacementMap
+     трижды, с разной силой для каналов R, G и B, — отсюда цветная дисперсия
+     на кромке. SVG-фильтры в backdrop-filter умеет только Chromium; остальные
+     браузеры получают обычное размытое стекло из style.css. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const SPRING = (window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)'))
+    ? getComputedStyle(document.documentElement).getPropertyValue('--spring').trim()
+    : 'cubic-bezier(.34,1.3,.5,1)';
+  document.documentElement.classList.add('lg-js');
+
+  const LG = (() => {
+    const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    const ok = brands.some((b) => /Chromium/i.test(b.brand))
+      && !matchMedia('(prefers-reduced-transparency: reduce)').matches
+      && 'ResizeObserver' in window;
+    if (!ok) return { attach() {} };
+    document.documentElement.classList.add('lg-refract');
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+    const defs = document.createElementNS(NS, 'defs');
+    svg.append(defs);
+    document.body.append(svg);
+    const made = new Map();
+    let n = 0;
+
+    // mode 'edge' — загиб у кромки (здесь же расслаивается цвет), 'zoom' — увеличение линзы
+    // к центру (одинаково для всех каналов, поэтому в центре цвета не расходятся)
+    const drawMap = (w, h, o, mode) => {
+      const s = 0.5, W = Math.max(2, Math.round(w * s)), H = Math.max(2, Math.round(h * s));
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(W, H), d = img.data;
+      const hw = w / 2, hh = h / 2, R = Math.min(o.r, hw, hh), bez = o.bezel, z = o.zoom || 0;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const px = (x + 0.5) / s - hw, py = (y + 0.5) / s - hh;
+          const qx = Math.abs(px) - (hw - R), qy = Math.abs(py) - (hh - R);
+          let dist, nx, ny;
+          if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; dist = R - l; nx = qx / l; ny = qy / l; }
+          else if (qx > qy) { dist = R - qx; nx = 1; ny = 0; }
+          else { dist = R - qy; nx = 0; ny = 1; }
+          if (px < 0) nx = -nx;
+          if (py < 0) ny = -ny;
+          let dx = 0, dy = 0;
+          if (mode === 'edge' && dist < bez) { const t = 1 - Math.max(dist, 0) / bez, m = t * t * (3 - 2 * t) * t; dx -= nx * m; dy -= ny * m; }
+          if (mode === 'zoom') { dx -= (px / hw) * z; dy -= (py / hh) * z; }
+          dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
+          const i = (y * W + x) * 4;
+          d[i] = 128 + dx * 127; d[i + 1] = 128 + dy * 127; d[i + 2] = 128; d[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL();
+    };
+
+    const filterFor = (w, h, o) => {
+      const key = [w, h, o.r, o.bezel, o.max, o.zoom || 0].join('x');
+      if (made.has(key)) return made.get(key);
+      const id = 'lg' + (++n);
+      const S = o.max * 2;
+      const src = o.zoom ? 'z' : 'SourceGraphic';
+      const chan = (sc, row, res) =>
+        `<feDisplacementMap in="${src}" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${res}"/>` +
+        `<feColorMatrix in="d${res}" type="matrix" values="${row}" result="${res}"/>`;
+      const img = (mode, res) =>
+        `<feImage href="${drawMap(w, h, o, mode)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="${res}0"/>` +
+        `<feComposite in="${res}0" in2="n" operator="over" result="${res}"/>`;
+      defs.insertAdjacentHTML('beforeend',
+        `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
+        `<feFlood flood-color="rgb(128,128,128)" result="n"/>` +
+        (o.zoom ? img('zoom', 'zm') + `<feDisplacementMap in="SourceGraphic" in2="zm" scale="${S}" xChannelSelector="R" yChannelSelector="G" result="z"/>` : '') +
+        img('edge', 'm') +
+        chan(S, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0', 'r') +
+        chan(S * 0.94, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0', 'g') +
+        chan(S * 0.88, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0', 'b') +
+        `<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter>`);
+      made.set(key, id);
+      return id;
+    };
+
+    // el получает --lg-bf: лёгкое размытие → преломление → насыщенность
+    const attach = (el, o) => {
+      if (!el) return;
+      let t, last = '';
+      const update = () => {
+        const w = Math.round(el.offsetWidth / 2) * 2, h = Math.round(el.offsetHeight / 2) * 2;
+        if (w < 8 || h < 8) return;
+        const r = o.pill ? h / 2 : o.r;
+        const opts = { r, bezel: o.bezel || Math.min(h * 0.42, 24), max: o.max, zoom: o.zoom };
+        const key = w + 'x' + h;
+        if (key === last) return;
+        last = key;
+        el.style.setProperty('--lg-bf', `blur(${o.blur}px) url(#${filterFor(w, h, opts)}) saturate(${o.sat || 1.7}) brightness(1.06)`);
+      };
+      new ResizeObserver(() => { clearTimeout(t); t = setTimeout(update, last ? 140 : 0); }).observe(el);
+    };
+    return { attach };
+  })();
+
+  LG.attach(document.querySelector('.header-row'), { pill: true, max: 16, blur: 2.5 });
+  LG.attach(document.getElementById('toast'), { pill: true, max: 12, blur: 3 });
+  LG.attach(document.getElementById('tgSheet'), { r: 32, bezel: 28, max: 26, blur: 6, sat: 1.5 });
+
+  /* ---------- Liquid Glass: отклик на касание ----------
+     Под курсором по стеклу ходит свет. При нажатии кнопка вспухает, светлеет
+     и тянется за пальцем с резиновым сопротивлением; отпустил — пружинит обратно. */
+  const GLASS = '.btn, .log-btn, .log-now, .copy-btn, .sheet-close, .row-link, .way a, .wishlist, .header-cta, .nav a, .lang, .brand';
+  const light = (el, e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+  };
+  const LIT = GLASS + ', .timeline li > div';
+  if (matchMedia('(hover: hover)').matches) {
+    let pending = null;
+    // при входе свет сразу ставится под курсор (в том же кадре, что и :hover)
+    // и плавно разгорается, а не выпрыгивает из угла с опозданием
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = e.target.closest && e.target.closest(LIT);
+      if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) light(el, e);
+    });
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = e.target.closest && e.target.closest(LIT);
+      if (!el) return;
+      if (!pending) requestAnimationFrame(() => { light(pending.el, pending.e); pending = null; });
+      pending = { el, e };
+    }, { passive: true });
+  }
+  const rubber = (v, c) => (c * v) / (Math.abs(v) + c);
+  let held = null;
+  const onMove = (e) => {
+    if (!held || e.pointerId !== held.id) return;
+    held.e = e;
+    if (held.raf) return;
+    held.raf = requestAnimationFrame(() => {
+      if (!held) return;
+      const { el, x, y, w, h, s } = held, ev = held.e;
+      held.raf = 0;
+      light(el, ev);
+      const tx = rubber((ev.clientX - x) * 0.6, 9), ty = rubber((ev.clientY - y) * 0.6, 7);
+      const kx = Math.abs(tx) / w, ky = Math.abs(ty) / h;
+      el.style.translate = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+      el.style.scale = `${(s * (1 + kx * 1.4 - ky * 0.5)).toFixed(4)} ${(s * (1 + ky * 1.1 - kx * 0.7)).toFixed(4)}`;
+    });
+  };
+  const release = (e) => {
+    if (!held || (e && e.pointerId !== held.id)) return;
+    const { el, raf } = held;
+    if (raf) cancelAnimationFrame(raf);
+    held = null;
+    el.classList.remove('lg-held');
+    el.style.translate = '';
+    el.style.scale = '';
+    removeEventListener('pointermove', onMove);
+  };
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || held) return;
+    const el = e.target.closest && e.target.closest(GLASS);
+    if (!el || el.disabled) return;
+    const r = el.getBoundingClientRect();
+    light(el, e);
+    el.classList.add('lg-held');
+    if (calm.matches) { held = { el, id: e.pointerId }; return; }
+    // маленькие кнопки вспухают заметнее, крупные плиты — едва-едва
+    const s = Math.min(1.12, Math.max(1.015, (r.width + 14) / r.width));
+    held = { el, id: e.pointerId, x: e.clientX, y: e.clientY, w: r.width, h: r.height, s };
+    el.style.scale = `${s} ${Math.min(1.14, s + 4 / r.height)}`;
+    addEventListener('pointermove', onMove, { passive: true });
+  });
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  addEventListener('blur', () => release());
+
   /* ---------- Кто ты: зритель / игрок / разработчик ---------- */
   const tabs = [...document.querySelectorAll('.who-btn')];
   const panels = document.querySelector('.ch-panels');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let resizeEnd;
-  const selectTab = (tab, focus) => {
+  let resizeEnd, lensEnd;
+
+  /* Стеклянная капля под выбранной вкладкой. При переключении она становится
+     линзой: всплывает над надписями, преломляет их и тянется в движении.
+     Её можно перетащить пальцем — отпустил, и она прилипает к ближайшей вкладке.
+     Без JS работает обычная подсветка выбранной кнопки. */
+  const who = document.querySelector('.who');
+  const thumb = document.createElement('span');
+  thumb.className = 'who-thumb';
+  thumb.setAttribute('aria-hidden', 'true');
+  who.prepend(thumb);
+  let thumbX = 0, thumbW = 0;
+  const current = () => tabs.find((x) => x.getAttribute('aria-selected') === 'true') || tabs[0];
+  const placeThumb = () => {
+    const t = current();
+    thumbX = t.offsetLeft; thumbW = t.offsetWidth;
+    who.style.setProperty('--tx', thumbX + 'px');
+    who.style.setProperty('--tw', thumbW + 'px');
+  };
+  who.classList.add('has-thumb');
+  placeThumb();
+  requestAnimationFrame(() => requestAnimationFrame(() => who.classList.add('ready')));
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (!who.classList.contains('dragging')) placeThumb(); }).observe(who);
+  LG.attach(thumb, { pill: true, max: 10, zoom: 0.2, blur: 0.4, sat: 1.4 });
+
+  const lensOff = (ms) => { clearTimeout(lensEnd); lensEnd = setTimeout(() => who.classList.remove('lens'), ms); };
+  const morphThumb = (dir) => {
+    if (calm.matches) return;
+    who.classList.add('lens');
+    // капля вытягивается в сторону движения и сжимается по высоте, потом собирается
+    if (thumb.animate) {
+      thumb.animate([
+        { scale: '1.05 1.12' },
+        { scale: '1.28 1.02', offset: 0.32 },
+        { scale: '0.99 1.16', offset: 0.62 },
+        { scale: '1.05 1.12' }
+      ], { duration: 360, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    }
+    lensOff(300);
+  };
+
+  const selectTab = (tab, focus, fromDrag) => {
     if (tab.getAttribute('aria-selected') === 'true') { if (focus) tab.focus(); return; }
+    const dir = tabs.indexOf(tab) - tabs.indexOf(current());
     const from = panels.getBoundingClientRect().height;
     tabs.forEach((t) => {
       const on = t === tab;
@@ -82,6 +303,8 @@
         panel.hidden = true;
       }
     });
+    placeThumb();
+    if (fromDrag) lensOff(0); else morphThumb(dir);
     // высота блока плавно перетекает от старой вкладки к новой, а не прыгает
     clearTimeout(resizeEnd);
     panels.classList.remove('resizing');
@@ -96,6 +319,57 @@
     }
     if (focus) tab.focus();
   };
+
+  let drag = null, noClickUntil = 0;
+  who.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || calm.matches) return;
+    const t = e.target.closest('.who-btn');
+    if (!t || t.getAttribute('aria-selected') !== 'true') return;
+    drag = { id: e.pointerId, x0: e.clientX, x: thumbX, lx: e.clientX, lt: e.timeStamp, moved: false, cx: 0 };
+    // прикосновение к выбранной вкладке уже превращает каплю в линзу
+    clearTimeout(lensEnd);
+    who.classList.add('lens');
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true;
+      who.classList.add('dragging');
+    }
+    const min = 4, max = who.clientWidth - 4 - thumbW;
+    let nx = drag.x + dx;
+    if (nx < min) nx = min - rubber(min - nx, 14);
+    if (nx > max) nx = max + rubber(nx - max, 14);
+    who.style.setProperty('--tx', nx + 'px');
+    const v = (e.clientX - drag.lx) / Math.max(8, e.timeStamp - drag.lt);
+    drag.lx = e.clientX; drag.lt = e.timeStamp;
+    const st = Math.min(0.24, Math.abs(v) * 0.12);
+    thumb.style.scale = `${(1.05 + st).toFixed(3)} ${(1.12 - st * 0.4).toFixed(3)}`;
+    drag.cx = nx + thumbW / 2;
+  }, { passive: true });
+  const dragEnd = (e) => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag;
+    drag = null;
+    thumb.style.scale = '';
+    if (!d.moved) { lensOff(0); return; }
+    noClickUntil = performance.now() + 400;
+    who.classList.remove('dragging');
+    let best = tabs[0], bd = Infinity;
+    tabs.forEach((t) => {
+      const dd = Math.abs(t.offsetLeft + t.offsetWidth / 2 - d.cx);
+      if (dd < bd) { bd = dd; best = t; }
+    });
+    if (best === current()) { placeThumb(); lensOff(0); } else selectTab(best, false, true);
+  };
+  addEventListener('pointerup', dragEnd);
+  addEventListener('pointercancel', dragEnd);
+  who.addEventListener('click', (e) => {
+    if (performance.now() < noClickUntil) { e.preventDefault(); e.stopPropagation(); noClickUntil = 0; }
+  }, true);
+
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', (e) => {
@@ -319,6 +593,30 @@
     showToast(ok ? T.linkCopied : currentLink);
   });
 
+  /* Окно вырастает из нажатой кнопки и в неё же схлопывается, как стекло в iOS. */
+  let fromRect = null, closing = false;
+  const morph = (back) => {
+    if (calm.matches || !fromRect || !sheet.animate) return null;
+    const to = sheet.getBoundingClientRect();
+    if (!to.width) return null;
+    const dx = fromRect.left + fromRect.width / 2 - (to.left + to.width / 2);
+    const dy = fromRect.top + fromRect.height / 2 - (to.top + to.height / 2);
+    const small = { translate: `${dx}px ${dy}px`, scale: `${Math.max(0.12, fromRect.width / to.width)} ${Math.max(0.06, fromRect.height / to.height)}`, opacity: 0 };
+    const big = { translate: '0px 0px', scale: '1 1', opacity: 1 };
+    return back
+      ? sheet.animate([big, { opacity: 1, offset: 0.55 }, small], { duration: 340, easing: 'cubic-bezier(.5,0,.75,0)' })
+      : sheet.animate([small, { opacity: 1, offset: 0.3 }, big], { duration: 640, easing: SPRING });
+  };
+  const closeSheet = () => {
+    if (!sheet.open || closing) return;
+    const a = morph(true);
+    if (!a) { sheet.close(); return; }
+    closing = true;
+    a.onfinish = a.oncancel = () => { closing = false; sheet.close(); };
+  };
+  sheet.addEventListener('cancel', (e) => { e.preventDefault(); closeSheet(); });
+  sheet.querySelector('.sheet-close-form').addEventListener('submit', (e) => { e.preventDefault(); closeSheet(); });
+
   // делегирование: работает и для карточек постов, которые дорисовываются из data/telegram.json
   document.addEventListener('click', (e) => {
     const link = e.target.closest && e.target.closest('a[data-tg]');
@@ -331,9 +629,11 @@
       sheetApp.href = link.dataset.tg;
       [sheetBrowser, sheetApp, sheetCopy].forEach((b) => b.setAttribute('data-umami-event-target', link.dataset.name || ''));
       trackEvent('TikTok: окно открыто', { target: link.dataset.name || '' });
+      fromRect = link.getBoundingClientRect();
       sheet.showModal();
+      morph(false);
     }
   });
 
-  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
 })();
