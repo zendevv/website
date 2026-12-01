@@ -124,6 +124,17 @@ html{scrollbar-color:var(--line) var(--ink)}
 .ch-meta{margin-top:8px;font:500 13px/1.4 var(--mono);color:var(--dim)}
 .ch-text{margin-top:10px;color:var(--muted);max-width:50ch}
 .ch-cta{margin-top:20px}
+
+/* ZenTest: тизер будущего сервиса во вкладке «Разработчик», в цветах ZenTest.
+   Шрифт Tektur грузится только когда вкладка открыта. */
+@font-face{font-family:"ZT Tektur";font-weight:400 900;font-display:swap;src:url("fonts/tektur-cyr.woff2") format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"ZT Tektur";font-weight:400 900;font-display:swap;src:url("fonts/tektur-lat.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+.zt{margin-top:22px;padding:16px 18px;border-radius:12px;background:#111111;border:1px solid rgba(215,222,220,.14);color:#D7DEDC}
+.zt-head{display:flex;align-items:center;gap:10px}
+.zt-logo{flex:none;width:28px;height:28px}
+.zt-name{font:700 1.2rem/1 "ZT Tektur",var(--display);letter-spacing:.01em}
+.zt-soon{margin-left:auto;font:600 11px/1 "ZT Tektur",var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 9px;border-radius:6px;color:#F86624;box-shadow:inset 0 0 0 1.5px rgba(248,102,36,.55)}
+.zt-text{margin-top:10px;font-size:14.5px;line-height:1.5;color:#a3aaa8;max-width:56ch}
 .btn-big{min-height:58px;padding:0 30px;font-size:17px}
 
 .row-link{display:grid;grid-template-columns:40px minmax(0,1fr) 28px;align-items:center;gap:14px;margin-top:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}

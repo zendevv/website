@@ -4,7 +4,7 @@ name: Telegram data
 
 on:
   schedule:
-    - cron: "43 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
