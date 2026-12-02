@@ -126,6 +126,10 @@ html{scrollbar-color:var(--line) var(--ink)}
 .btn-main::after{width:10px;height:10px}
 .main-sub{margin-top:12px;font-size:14.5px;color:var(--muted);max-width:44ch}
 .main-sub b{color:var(--paper);font-weight:600}
+/* предупреждение: Telegram прячет новые подписки в «Новости» */
+.join-tip{position:relative;margin-top:16px;padding:11px 16px 11px 36px;border-radius:18px;background:rgba(112,224,0,.05);box-shadow:inset 0 0 0 1px rgba(112,224,0,.16);font-size:14px;line-height:1.45;color:var(--muted);max-width:46ch}
+.join-tip::before{content:"";position:absolute;left:16px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(112,224,0,.15)}
+.join-tip b{color:var(--paper);font-weight:600}
 .stats{display:flex;flex-wrap:wrap;gap:20px 36px;margin:36px 0 0;padding-top:22px;border-top:1px solid var(--line)}
 .stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .stats dd{margin:0;font:900 clamp(1.6rem,2.6vw,2.2rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -574,6 +578,7 @@ html.lg-refract .sheet{background:rgba(20,23,18,.62);-webkit-backdrop-filter:var
   .hero-status{display:none}
   .who-line{flex-direction:column;align-items:stretch;gap:8px}
   .main-sub{display:none}
+  .join-tip{margin-top:14px;max-width:none;font-size:13.5px}
   .picker-q{font:500 13px/1.2 var(--text);color:var(--dim);letter-spacing:.01em}
   .who-btn{font:600 14px/1 var(--text);letter-spacing:0;padding:0 2px;min-height:38px}
   .btn-main{width:100%;justify-content:center;margin-top:28px;min-height:58px;font-size:17px}
