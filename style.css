@@ -618,3 +618,25 @@ html.lg-refract .sheet{background:rgba(20,23,18,.62);-webkit-backdrop-filter:var
   .crypto-row dd{flex-direction:column;align-items:stretch}
 }
 #sheetCopy::after{display:none}
+
+/* ---------- EN: X как главный канал, Telegram вторым планом ---------- */
+.x-ico{width:18px;height:18px;flex:none;fill:currentColor}
+.btn-main .x-ico{width:20px;height:20px}
+.x-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.x-list li{position:relative;padding-left:22px}
+.x-list li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.x-list b{display:block;font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.x-list span{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
+.x-tg .row-icon svg{fill:var(--muted)}
+.tg{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+.tg-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:start}
+.tg-head h2{font:700 clamp(1.6rem,3vw,2.4rem)/1.1 var(--display);letter-spacing:-.03em}
+.tg-lead{margin-top:14px;color:var(--muted);max-width:44ch}
+@media (max-width:980px){
+  .tg-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .x-list b{font-size:15px}
+  .x-list span{font-size:14.5px}
+  .tg-lead{font-size:15px}
+}
