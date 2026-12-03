@@ -14,4 +14,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zendev.site/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zendev.site/"/>
   </url>
+  <url>
+    <loc>https://zendev.site/zentest/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zendev.site/zentest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zendev.site/zentest/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zendev.site/zentest/"/>
+  </url>
+  <url>
+    <loc>https://zendev.site/zentest/en/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zendev.site/zentest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zendev.site/zentest/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zendev.site/zentest/"/>
+  </url>
 </urlset>

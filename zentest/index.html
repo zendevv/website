@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZenTest — плейтест инди-игр в Telegram</title>
+<meta name="description" content="Игроки бесплатно получают ключи к новым инди-играм за честный отзыв. Разработчики получают структурированные отзывы от игроков своего жанра. Всё внутри Telegram: @playtest_app.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://zendev.site/zentest/">
+<link rel="alternate" hreflang="ru" href="https://zendev.site/zentest/">
+<link rel="alternate" hreflang="x-default" href="https://zendev.site/zentest/">
+<link rel="alternate" hreflang="en" href="https://zendev.site/zentest/en/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZenTest — плейтест инди-игр в Telegram">
+<meta property="og:description" content="Ключ к игре за честный отзыв. Подборка по жанрам, анонимные тестеры, отзывы по вашей анкете.">
+<meta property="og:image" content="https://zendev.site/zentest/assets/og.jpg">
+<meta property="og:url" content="https://zendev.site/zentest/">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/tektur-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,r=null;try{var q=new URLSearchParams(location.search).get('role');r=(q==='dev'||q==='player')?q:localStorage.getItem('zt-role');if(q===r)localStorage.setItem('zt-role',r)}catch(e){}d.setAttribute('data-role',r==='dev'?'dev':'player')})()</script>
+<link rel="stylesheet" href="assets/site.css?v=5">
+</head>
+<body>
+<!-- icons:start -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" width="0" height="0" aria-hidden="true">
+<defs>
+<symbol id="i-tg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11.2l6 2.3M21 4l-3.5 15.5-6.7-5M21 4 9 13.5v5.5l3-3.2"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3M16 7l3 3M13.5 9.5l2 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5c3-1 6-1 9 1 3-2 6-2 9-1-.3 5.2-3 8.5-6 8.5-1.6 0-2.3-1.6-3-1.6S10.6 17 9 17c-3 0-5.7-3.3-6-8.5z"/><path d="M7 11.5h2.5M14.5 11.5H17"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.2-.9z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-mid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12M9.5 20V5M15 20v-6M20.5 20V9"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7.5a3 3 0 0 1 6 0M12 11v9M3 13h4M17 13h4M4 7.5l3 2M20 7.5l-3 2M4 19l3-2M20 19l-3-2"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7.5h10a4 4 0 0 1 4 4.3l-.4 4a2.6 2.6 0 0 1-4.6 1.4L14.5 15.5h-5L8 17.2a2.6 2.6 0 0 1-4.6-1.4L3 11.8a4 4 0 0 1 4-4.3z"/><path d="M8 10.5v3M6.5 12h3M15 11h.01M17 13h.01"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l-3-3c1.6-4.6 5.6-8.6 15-9-.4 9.4-4.4 13.4-9 15z"/><path d="M6 12H3l2.5-3.5H9M12 18v3l3.5-2.5V15M5 16c-1.5 1.3-2 3.3-2 5 1.7 0 3.7-.5 5-2"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.6-7-6.6 0-3.6 3-5.4 3.6-9.4 2.6 1.6 4 4 4 6 1-1 1.6-2.4 1.6-3.6 2.4 1.6 3.8 4.2 3.8 7 0 4-3 6.6-6 6.6z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9C10 5 6.5 5.5 7 8c.3 1 2.5 1 5 1zm0 0c2-4 5.5-3.5 5-1-.3 1-2.5 1-5 1z"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4l11 5V5zM17 9a4 4 0 0 1 0 6M6 15l1.5 5h3l-1-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-9 8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .6 3.2 2.5 3.5 5.4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-logo" viewBox="0 0 32 32"><path fill="#F86624" d="M7 3h18a4 4 0 0 1 4 4v6a3 3 0 0 0 0 6v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6a3 3 0 0 0 0-6V7a4 4 0 0 1 4-4z"/><path fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M11 10.5h10l-10 11h10"/></symbol>
+</defs>
+</svg>
+<!-- icons:end -->
+<a class="skip" href="#main">К содержанию</a>
+<p class="vh" id="role-live" aria-live="polite" data-player="Показана версия для игроков" data-dev="Показана версия для разработчиков"></p>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ZenTest, наверх"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="logo-word">ZenTest</span> <span class="beta">бета</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#main-features">Возможности</a>
+      <a href="#fit">Кому подходит</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="header-tools">
+      <div class="role" role="group" aria-label="Для кого показать сайт">
+        <button type="button" data-set-role="player" aria-pressed="true"><svg aria-hidden="true"><use href="#i-pad"/></svg>Играю</button>
+        <button type="button" data-set-role="dev" aria-pressed="false"><svg aria-hidden="true"><use href="#i-code"/></svg>Делаю игры</button>
+      </div>
+      <a class="lang" href="en/" hreflang="en" lang="en" data-lang-link aria-label="English version">EN</a>
+      <a class="btn btn--sm" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg>Открыть бота</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ ГЕРОЙ ============ -->
+  <section class="hero" id="top" data-enter>
+    <div class="wrap hero-grid">
+      <div>
+        <div data-only="player">
+          <h1>Новые инди-игры бесплатно. <span class="hl">За честный отзыв.</span></h1>
+          <p class="lede">ZenTest подбирает ранние билды под твои жанры и присылает ключ itch.io прямо в Telegram. Ты играешь и отвечаешь на вопросы разработчика. Чем полезнее отзывы, тем выше ранг и тем больше игр в подборке.</p>
+          <ul class="hero-facts">
+            <li class="fact"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно для игроков</li>
+            <li class="fact"><svg aria-hidden="true"><use href="#i-key"/></svg>Ключ itch.io в чат</li>
+            <li class="fact"><svg aria-hidden="true"><use href="#i-mask"/></svg>Разработчик видит только анонимный ID</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg>Найти игру в боте<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#how">Как это устроено</a>
+          </div>
+          <p class="hero-switch">Делаете свою игру? <button type="button" class="btn btn--ghost btn--sm" data-set-role="dev" data-scroll-top><svg aria-hidden="true"><use href="#i-code"/></svg>Версия для разработчиков</button></p>
+        </div>
+        <div data-only="dev">
+          <h1>Тестеры, отзывы и вишлисты <span class="hl">до релиза</span></h1>
+          <p class="lede">Загрузите ключи itch.io один раз. ZenTest сам раздаст их игрокам вашего жанра, соберёт отзывы и баг-репорты по вашей анкете, а те, кому игра понравилась, будут ждать релиза в списке «Хочу поиграть».</p>
+          <ul class="hero-facts">
+            <li class="fact"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно для разработчиков</li>
+            <li class="fact"><svg aria-hidden="true"><use href="#i-key"/></svg>Ключи раздаются сами</li>
+            <li class="fact"><svg aria-hidden="true"><use href="#i-bug"/></svg>Баг-репорты со статусами</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg>Запустить кампанию в боте<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#compare">Сравнить с другими способами</a>
+          </div>
+          <p class="hero-switch">Хотите играть сами? <button type="button" class="btn btn--ghost btn--sm" data-set-role="player" data-scroll-top><svg aria-hidden="true"><use href="#i-pad"/></svg>Версия для игроков</button></p>
+        </div>
+      </div>
+
+      <!-- Чат с ботом: игрок -->
+      <figure class="chat" data-only="player" aria-label="Пример диалога игрока с ботом ZenTest">
+        <div class="chat-head">
+          <span class="chat-ava"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+          <div><div class="chat-name">ZenTest</div><div class="chat-sub">бот · @playtest_app</div></div>
+        </div>
+        <button class="replay" type="button" aria-label="Показать диалог заново"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+        <div class="chat-body">
+          <div class="msg msg--me">Найти игру</div>
+          <div class="msg msg-card">
+            <div class="cover" aria-hidden="true">
+              <svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F86624"/><stop offset="1" stop-color="#3a1a0c"/></linearGradient></defs><rect width="320" height="92" fill="url(#sky)"/><circle cx="236" cy="40" r="22" fill="#ffd2b8" opacity=".85"/><path fill="#33658A" d="M0 62h20v-8h16v-10h18v14h14v-6h22v12h18V50h20v8h16v-14h22v16h14v-8h20v12h16V54h22v10h18v-6h20v14h24v20H0z"/><path fill="#111" d="M0 76h28v-6h26v8h30v-10h24v8h34v-6h28v10h26v-8h32v6h30v-10h22v8h40v12H0z"/></svg>
+            </div>
+            <div class="meta">
+              <b>Moss &amp; Rust</b>
+              <div class="tags"><span>Метроидвания</span><span>Пиксель-арт</span><span>Исследование</span></div>
+              <small>PC · RU, EN · срок на отзыв 3 дня</small>
+            </div>
+          </div>
+          <div class="kb"><span class="go">Беру</span><span>Пропустить</span></div>
+          <div class="msg msg--me">Беру</div>
+          <div class="msg">Ключ для <b>Moss &amp; Rust</b>
+            <div class="key-line"><svg aria-hidden="true"><use href="#i-lock"/></svg>itch.io/get-••••••••••</div>
+            <small>Форма отзыва откроется через 60 минут.</small>
+          </div>
+          <div class="msg">Отзыв принят. Разработчик оценил его на <b>9 из 10</b> и отметил: «понятные шаги воспроизведения».
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <small>До ранга «Опытный тестер» осталось немного</small>
+          </div>
+          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </figure>
+
+      <!-- Чат с ботом: разработчик -->
+      <figure class="chat" data-only="dev" aria-label="Пример диалога разработчика с ботом ZenTest">
+        <div class="chat-head">
+          <span class="chat-ava"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+          <div><div class="chat-name">ZenTest</div><div class="chat-sub">бот · @playtest_app</div></div>
+        </div>
+        <button class="replay" type="button" aria-label="Показать диалог заново"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+        <div class="chat-body">
+          <div class="msg"><b>Moss &amp; Rust · билд 0.4.2</b>
+            <div class="stats num"><div><b>38</b><span>ключей выдано</span></div><div><b>29</b><span>отзывов</span></div><div><b>41</b><span>хотят поиграть</span></div></div>
+          </div>
+          <div class="msg">Новый отзыв от <b>T-7KQ4MZ2P</b>
+            <div class="qa">
+              <div><span>Докуда вы дошли?</span>Середина</div>
+              <div><span>Где застряли?</span>Босс второй зоны: не понял, что нужен двойной прыжок</div>
+            </div>
+          </div>
+          <div class="kb"><span class="go">Оценить 1–10</span><span>Баг-репорты</span></div>
+          <div class="msg msg--me">8 · полезно</div>
+          <div class="msg"><span class="sev">Вылет</span>Вылет при смене разрешения в меню
+            <small>Баг-репорт от T-3HW9QX4D · статус: просмотрен</small>
+          </div>
+          <div class="msg msg--me">Выгрузить CSV</div>
+          <div class="msg"><div class="file"><i><svg aria-hidden="true"><use href="#i-file"/></svg></i><div><b>moss-rust-reviews.csv</b><small>29 отзывов в одном формате</small></div></div></div>
+          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+<section class="section killer" id="main-features" aria-labelledby="kf-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="kf-h"><span data-only="dev">Главное: игроки, ключи и баги</span><span data-only="player">Главное для игрока</span></h2>
+        <p data-only="dev">Три вещи, ради которых разработчики приходят в ZenTest. Ниже то, что делает их удобными.</p><p data-only="player">Три причины тестировать игры здесь. Ниже приятные мелочи.</p>
+      </div>
+      <div class="kf-grid" data-only="dev">
+        <article class="kf kf--lead">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h3>Комьюнити и вишлисты до релиза</h3>
+          <p>Каждый тест знакомит игру с людьми, которые любят ваш жанр. Кому понравилось, нажимают «Хочу поиграть» или подписываются на студию, и к релизу у вас уже есть те, кто его ждёт.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>«Хочу поиграть» на карточке игры и подписка на студию</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Объявление релиза одной кнопкой: ссылки на платформы уходят всем, кто ждёт</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Пост-мортем после теста: расскажите подписчикам, что поменяли</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>До 20 ссылок-приглашений на кампанию со сроком, лимитом и статистикой переходов</span></li></ul>
+          <div class="kf-mock" aria-hidden="true"><div class="wl num"><b>41</b><span>ждут релиза</span></div><div class="msg">Вышла <b>Moss &amp; Rust</b>!<div class="tags"><span>Steam</span><span>itch.io</span></div><small>Ушло всем, кто ждал</small></div></div>
+        </article>
+        <article class="kf">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-key"/></svg></span>
+          <h3>Ключи раздаются сами, а первые отзывы под присмотром</h3>
+          <p>Загрузите ключи один раз. Бот выдаёт их по одному подходящим тестерам, следит за сроком и напоминает. Если за 14 дней у кампании меньше 3 честных отзывов, сервис бесплатно поднимает её в подборке на неделю.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Ключ получает тестер, которому подходят жанр, платформа и язык</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Срок на отзыв от 24 часов до 14 дней, напоминания и страйки за просрочку</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Гарантия первых отзывов: это помощь, а не обещание</span></li></ul>
+          <div class="kf-mock" aria-hidden="true"><div class="funnel num"><div class="funnel-row"><span>Выдано</span><i class="" data-w="100"><b>38</b></i></div><div class="funnel-row"><span>Отзывов</span><i class="" data-w="76"><b>29</b></i></div><div class="funnel-row"><span>В работе</span><i class="mid" data-w="16"><b>6</b></i></div><div class="funnel-row"><span>Просрочено</span><i class="bad" data-w="8"><b>3</b></i></div></div></div>
+        </article>
+        <article class="kf">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-bug"/></svg></span>
+          <h3>Баги и разговор с тестером</h3>
+          <p>Баг-репорты отдельно от отзыва и по форме. На отзыв можно ответить, а исправленное отметить, и тестер узнает, что его услышали.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Шаги, ожидание, результат, серьёзность и ссылки на скриншот или видео</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Статусы «просмотрен», «исправлен», «не будем исправлять»</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Ответ на отзыв и отметка «исправили по твоему отзыву» с благодарностью</span></li></ul>
+          <div class="kf-mock" aria-hidden="true"><div class="msg"><span class="sev">Вылет</span>Вылет при смене разрешения в меню<small>Видео: youtu.be/… · шаги приложены</small></div><div class="st-chips"><span>Просмотрен</span><span class="on">Исправлен</span><span>Не будем</span></div></div>
+        </article>
+      </div>
+      <div class="kf-more" data-only="dev">
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-form"/></svg></span><div><h3>19 шаблонов анкет</h3><p>7 общих и 12 по жанрам: хоррор, рогалик, RPG, ритм и другие. Показываются только подходящие вашей игре.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><h3>Чеклист перед запуском</h3><p>Перед отправкой бот проверяет кампанию и ведёт кнопкой «Исправить» прямо к нужному месту.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-download"/></svg></span><div><h3>Экспорт в CSV, Markdown и Excel</h3><p>Все отзывы с ответами и отметками одним файлом в чат, плюс PDF-отчёт.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><h3>Аналитика кампании</h3><p>Воронка от ключа до отзыва, оценки, скорость, баги и остаток ключей.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Галочки доверия</h3><p>Серая ставится сама за честные отзывы без нарушений, синюю даёт администрация.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Закрытый тест</h3><p>Режим «только по приглашению»: кампания не попадает в подборку, ключи только по вашим ссылкам.</p></div></div>
+      </div>
+      <div class="kf-grid" data-only="player">
+        <article class="kf kf--lead">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-cards"/></svg></span>
+          <h3>Игры по твоему вкусу до релиза</h3>
+          <p>Ранние билды инди-игр в твоих жанрах, ключ itch.io прямо в чат. Подборка учится на том, что ты берёшь и пропускаешь.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Подборка по жанрам, платформам и языкам</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Исключённые жанры и контент не появляются никогда</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Профиль вкусов по истории, его можно выключить</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Подборка пуста? Бот честно скажет почему и напишет, когда появится игра</span></li></ul>
+          <div class="kf-mock" aria-hidden="true"><div class="msg"><b>Moss &amp; Rust</b><div class="tags"><span>Метроидвания</span><span>Пиксель-арт</span></div><small>PC · RU, EN · срок на отзыв 3 дня</small></div><div class="kb"><span class="go">Беру</span><span>Пропустить</span></div></div>
+        </article>
+        <article class="kf">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-bug"/></svg></span>
+          <h3>Тебя слышат</h3>
+          <p>Разработчик оценивает отзыв, может ответить лично тебе и отметить, что исправил игру по твоим словам. Баги со статусами: видно, когда их починили.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Ответ разработчика видишь только ты</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>«Исправили по твоему отзыву» и благодарность</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Баг-репорт со ссылкой на скриншот или видео</span></li></ul>
+          <div class="kf-mock" aria-hidden="true"><div class="msg">Разработчик отметил: <b>исправлено по твоему отзыву</b><small>«Спасибо, двойной прыжок теперь объясняется»</small></div></div>
+        </article>
+        <article class="kf">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <h3>Растёшь и собираешь портфолио</h3>
+          <p>За полезные отзывы растёт ранг, а с ним подборка. Принятые отзывы, баги и благодарности собираются в портфолио: пригодится, если хочешь в геймдев или QA.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>6 рангов и 41 ачивка</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Недельный стрик с заморозкой, если подходящих игр не было</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Публичная страница и портфолио только по твоему желанию</span></li></ul>
+          <div class="kf-mock" aria-hidden="true"><div class="msg">До ранга «Опытный тестер» осталось немного<div class="bar"><i></i></div></div></div>
+        </article>
+      </div>
+      <div class="kf-more" data-only="player">
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><h3>«Хочу поиграть» и подписки</h3><p>Отмечай игры и студии, и бот напишет о релизе и пост-мортеме.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><div><h3>Мягкие фильтры ИИ</h3><p>Можно скрыть игры, где ИИ — основа арта, текстов или звука. По желанию.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-mask"/></svg></span><div><h3>Анонимность</h3><p>Разработчик видит случайный ID, а не твой ник.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><div><h3>Центр уведомлений</h3><p>Все сообщения бота в одном месте, похожие склеиваются. Любой вид отключается.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-flame"/></svg></span><div><h3>Задания недели</h3><p>Задания дают бонусные обновления подборки.</p></div></div>
+        <div class="kf-tile"><span class="kf-tile-ico"><svg aria-hidden="true"><use href="#i-link"/></svg></span><div><h3>Зови друзей</h3><p>Личная ссылка: ачивки и бонусные обновления, когда друг напишет первый отзыв. Без денег.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fit-sec" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fit-h"><span data-only="dev">Для каких задач подходит</span><span data-only="player">Кому понравится</span></h2>
+        <p data-only="dev">ZenTest сильнее всего там, где нужен живой взгляд игроков вашего жанра, а не профессиональный QA.</p><p data-only="player">Если любишь инди и тебе есть что сказать об игре, тебе сюда.</p>
+      </div>
+      <ul class="fit-grid" data-only="dev">
+        <li class="fit"><svg aria-hidden="true"><use href="#i-pad"/></svg><div><h3>Первый играбельный билд</h3><p>Понять, цепляет ли игра незнакомых людей, пока менять ещё дёшево.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-trophy"/></svg><div><h3>Игра после джема</h3><p>Решить, стоит ли развивать прототип дальше, по ответам игроков, а не по лайкам.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-form"/></svg><div><h3>Онбординг, сложность, управление</h3><p>Точечные вопросы готовыми шаблонами и сравнение между версиями билда.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-mega"/></svg><div><h3>Подготовка к релизу или демо</h3><p>Последние баги перед показом и список игроков, которые ждут выхода.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-users"/></svg><div><h3>Закрытый тест для своих</h3><p>Discord, подписчики, издатель: ключи только по вашим ссылкам, без штрафов для гостей.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-code"/></svg><div><h3>Соло и маленькие команды</h3><p>Когда нет бюджета на QA-студию и времени раздавать ключи вручную.</p></div></li>
+      </ul>
+      <ul class="fit-grid" data-only="player">
+        <li class="fit"><svg aria-hidden="true"><use href="#i-pad"/></svg><div><h3>Любишь инди</h3><p>И хочешь играть в новое раньше релиза, бесплатно.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-bug"/></svg><div><h3>Замечаешь баги</h3><p>Тебе нравится разбирать, что сломано и почему, и видеть, как это чинят.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-trophy"/></svg><div><h3>Хочешь в геймдев или QA</h3><p>Портфолио отзывов, багов и благодарностей разработчиков пригодится в резюме.</p></div></li>
+        <li class="fit"><svg aria-hidden="true"><use href="#i-heart"/></svg><div><h3>Хочешь влиять на игры</h3><p>Твой отзыв читает тот, кто делает игру, и иногда меняет её по твоим словам.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h"><span data-only="dev">Четыре шага от ключей до отчёта</span><span data-only="player">Четыре шага от подборки до ранга</span></h2>
+        <p data-only="dev">Всё в чате с ботом или в мини-приложении внутри Telegram. Встраивать в игру ничего не нужно.</p><p data-only="player">Всё в чате с ботом или в мини-приложении внутри Telegram. Регистрация на сайте не нужна.</p>
+      </div>
+      <ol class="track" data-only="dev">
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-pad"/></svg></span><div><h3>Карточка игры</h3><p>До 10 жанров и тегов, скриншоты, ссылки, декларация ИИ и подтверждение минимальных требований. Перед публикацией её смотрит модератор.</p></div></li>
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-form"/></svg></span><div><h3>Кампания и анкета</h3><p>Версия билда, срок на отзыв, когда открыть форму, лимит тестеров. Шаблон по жанру или до 30 своих вопросов.</p></div></li>
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-key"/></svg></span><div><h3>Ключи и ссылки</h3><p>Загрузите ключи списком или файлом. Бот раздаст их подборкой, а своих людей зовите ссылками-приглашениями.</p></div></li>
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><h3>Отзывы и релиз</h3><p>Оценивайте отзывы, отвечайте, отмечайте исправленное, выгружайте файлы. В конце объявите релиз тем, кто ждёт.</p></div></li>
+      </ol>
+      <ol class="track" data-only="player">
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-user"/></svg></span><div><h3>Профиль за минуту</h3><p>Платформы, языки, любимые жанры, исключения и по желанию фильтры ИИ.</p></div></li>
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-cards"/></svg></span><div><h3>Подборка и «Беру»</h3><p>Бот показывает игры под твой вкус. Нажимаешь «Беру», и ключ itch.io приходит в чат.</p></div></li>
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-form"/></svg></span><div><h3>Игра и отзыв</h3><p>Форма открывается через время, которое задал разработчик. Черновик сохраняется сам, баги можно отправить отдельно.</p></div></li>
+        <li class="step"><span class="step-dot"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><div><h3>Оценка и ранг</h3><p>Разработчик оценивает отзыв от 1 до 10. Растут ранг, подборка и портфолио.</p></div></li>
+      </ol>
+      <div class="rules">
+        <div class="rule"><h3><svg aria-hidden="true"><use href="#i-clock"/></svg>Отзыв обязателен</h3><p>Просрочка даёт страйк, при трёх активных страйках блокировка от 24 часов. Отказаться можно честно, пауза короткая.</p></div>
+        <div class="rule"><h3><svg aria-hidden="true"><use href="#i-mask"/></svg>Тестер анонимен</h3><p>Разработчик видит случайный ID вида T-7KQ4MZ2P вместо ника, в том числе в выгрузках.</p></div>
+        <div class="rule"><h3><svg aria-hidden="true"><use href="#i-scale"/></svg>Решения можно обжаловать</h3><p>Отклонение, бан или страйк можно обжаловать в течение 14 дней. Апелляцию смотрит другой модератор.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section solves" id="solves" aria-labelledby="sol-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sol-h">Что ZenTest решает, а что нет</h2>
+        <p>Честно, чтобы вы не ждали от сервиса того, чего он не делает.</p>
+      </div>
+      <div class="sol-grid" data-only="dev">
+        <div class="sol sol--yes"><h3><svg aria-hidden="true"><use href="#i-check"/></svg>Решает</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Отзывы не от друзей, а от игроков вашего жанра, по вашим вопросам</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Рутину с ключами: выдача, сроки, напоминания</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Баги в личке и чатах: всё в одном формате и со статусами</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Пустоту до релиза: игроки, которые ждут игру, и способ им написать</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>«Всё супер, 10 из 10»: отзыв обязателен, а тестеры растут за полезность</span></li>
+        </ul></div>
+        <div class="sol sol--no"><h3><svg aria-hidden="true"><use href="#i-x"/></svg>Не решает</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Не заменяет QA-студию: нет сертификации, тест-планов и проверки на десятках устройств</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Не маркетинг и не обещает продаж. «Хочу поиграть» живёт внутри ZenTest, это не вишлист Steam</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Не гарантирует число отзывов: гарантия первых отзывов поднимает игру в подборке, но заставить играть нельзя</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Пока только ключи itch.io</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Сервис в бете, сообщество тестеров только растёт</span></li>
+        </ul></div>
+      </div>
+      <div class="sol-grid" data-only="player">
+        <div class="sol sol--yes"><h3><svg aria-hidden="true"><use href="#i-check"/></svg>Решает</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Где брать новые инди-игры под свой вкус, бесплатно</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Как сделать так, чтобы мнение дошло до разработчика</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Как показать опыт тестирования: ранг, ачивки, портфолио</span></li>
+        </ul></div>
+        <div class="sol sol--no"><h3><svg aria-hidden="true"><use href="#i-x"/></svg>Не решает</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Это не раздача: взял ключ, значит, пишешь отзыв в срок или честно отказываешься</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Ранние билды бывают сырыми: баги здесь норма, о них и спрашивают</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Это не работа: за тесты не платят</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Пока только ключи itch.io, игр в бете немного</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ai-sec" id="ai" aria-labelledby="ai-h">
+    <div class="wrap ai-grid">
+      <div>
+        <h2 id="ai-h">ИИ в играх: честно и без стигмы</h2>
+        <p class="ai-lede">Использовать ИИ в разумных пределах нормально. Единственное правило: честно об этом сказать.</p>
+      </div>
+      <ul class="ai-list">
+        <li><svg aria-hidden="true"><use href="#i-form"/></svg><div><h3>Декларация по частям игры</h3><p>Разработчик отмечает код, арт, тексты, музыку и озвучку: ИИ не использовался, был помощником или стал основой.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Нейтральный значок и мягкий фильтр</h3><p>Игрок видит на карточке, где ИИ, и при желании скрывает игры, где он основа арта, текстов или звука. Код игроку неважен, по нему фильтра нет.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#i-chart"/></svg><div><h3>Обратная связь, а не наказание</h3><p>В отзыве есть короткий вопрос, ощущается ли игра как недоработанный ИИ-контент. Разработчик видит только анонимную сводку от 5 ответов и подсказку, что поправить.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#i-scale"/></svg><div><h3>Решает человек</h3><p>Автодетектора нет. Если ответы расходятся с декларацией, игру смотрит модератор. За неправду сначала предупреждение.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section features" id="features" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="feat-h"><span data-only="dev">И ещё много полезного</span><span data-only="player">И ещё много полезного</span></h2>
+        <p>Всё, что уже есть в боте, бесплатно. Метка «Скоро» отмечает то, что ещё в работе.</p>
+      </div>
+      <div class="filter-row">
+        <div class="filter" role="group" aria-label="Фильтр функций">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="free" aria-pressed="false">Уже работает</button>
+          <button type="button" data-filter="soon" aria-pressed="false">Скоро</button>
+        </div>
+        <output aria-live="polite">Показано: <span id="filter-count" class="num">—</span></output>
+      </div>
+      <div class="fgroups fgroups--3" data-only="dev">
+        <div class="fgroup" data-only="dev">
+          <h3><svg aria-hidden="true"><use href="#i-pad"/></svg>Игра и кампания</h3>
+          <ul class="flist"><li data-tier="free"><b>Карточка игры</b><p>До 10 жанров и тегов из ~115, платформы, языки, время на тест, предупреждения о контенте, ссылки на соцсети.</p></li><li data-tier="free"><b>Скриншоты</b><p>Несколько скриншотов, сервер сам их сжимает.</p></li><li data-tier="free"><b>Модерация</b><p>Игру и кампанию перед запуском смотрит модератор.</p></li><li data-tier="free"><b>Настройка кампании</b><p>Версия билда, срок от 24 часов до 14 дней, задержка формы, лимит тестеров.</p></li><li data-tier="free"><b>Жалоба на ключ</b><p>Если ключ не сработал, модератор продлевает тестеру срок.</p></li><li data-tier="soon"><b>Ключи Steam</b><p>Сейчас только itch.io.</p><span class="tier tier--soon">Скоро</span></li><li data-tier="soon"><b>Трейлер в карточке</b><p>Видео рядом со скриншотами.</p><span class="tier tier--soon">Скоро</span></li></ul>
+        </div>
+        <div class="fgroup" data-only="dev">
+          <h3><svg aria-hidden="true"><use href="#i-form"/></svg>Анкета и отзывы</h3>
+          <ul class="flist"><li data-tier="free"><b>Конструктор анкеты</b><p>До 30 вопросов восьми типов: текст, шкала, оценка, выбор, да или нет, список.</p></li><li data-tier="free"><b>Оценка отзыва</b><p>От 1 до 10 с отметками полезности. Оценки из мести гасятся автопроверками и мнением опытных тестеров.</p></li><li data-tier="free"><b>Жалоба на отзыв</b><p>Если тестер не выполнил работу, это разбирает модератор.</p></li><li data-tier="free"><b>Сводка про сырой ИИ</b><p>Анонимные доли ответов от 5 тестеров и подсказка, что доработать.</p></li><li data-tier="soon"><b>Дайджест уведомлений</b><p>Сводка вместо отдельных сообщений.</p><span class="tier tier--soon">Скоро</span></li></ul>
+        </div>
+        <div class="fgroup" data-only="dev">
+          <h3><svg aria-hidden="true"><use href="#i-mega"/></svg>Студия и сообщество</h3>
+          <ul class="flist"><li data-tier="free"><b>Страница студии</b><p>Публичная по умолчанию, с подпиской игроков. Студия видит число подписчиков.</p></li><li data-tier="free"><b>Правила сообщений игрокам</b><p>Писать подписчикам можно только о своей игре. Это бережёт доверие к вашим рассылкам.</p></li><li data-tier="free"><b>Отзыв о сервисе</b><p>Предложение или ошибка прямо в боте, со статусом и ответом команды.</p></li></ul>
+        </div>
+      </div>
+      <div class="fgroups fgroups--3" data-only="player">
+        <div class="fgroup" data-only="player">
+          <h3><svg aria-hidden="true"><use href="#i-cards"/></svg>Подборка</h3>
+          <ul class="flist"><li data-tier="free"><b>Профиль вкуса</b><p>Жанры, исключения, теги контента, платформы, языки, 18+.</p></li><li data-tier="free"><b>Подборка по рангу</b><p>Чем выше ранг, тем больше игр и обновлений в сутки.</p></li><li data-tier="free"><b>Сначала любимое</b><p>Сверху любимые жанры, ниже остальное с пометкой. Пропущенное больше не предлагается.</p></li><li data-tier="free"><b>Тест по приглашению</b><p>Разработчик может позвать ссылкой, такой тест без штрафов и не влияет на ранг.</p></li></ul>
+        </div>
+        <div class="fgroup" data-only="player">
+          <h3><svg aria-hidden="true"><use href="#i-form"/></svg>Тест и отзыв</h3>
+          <ul class="flist"><li data-tier="free"><b>Форма одной страницей</b><p>В мини-приложении анкета на одном экране, черновик сохраняется сам.</p></li><li data-tier="free"><b>Мои тесты</b><p>Сроки, напоминания и честный отказ, если игра не пошла.</p></li><li data-tier="free"><b>Отзывы коллег</b><p>С ранга «Мастер» можно оценивать чужие отзывы на игры, которые прошёл сам.</p></li></ul>
+        </div>
+        <div class="fgroup" data-only="player">
+          <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Приватность и удобство</h3>
+          <ul class="flist"><li data-tier="free"><b>Бот и мини-приложение</b><p>Одни функции в чате и в приложении, на русском и английском.</p></li><li data-tier="free"><b>Рейтинг по желанию</b><p>Под псевдонимом, а не под ником.</p></li><li data-tier="free"><b>Отзыв о сервисе</b><p>Предложение или ошибка прямо в боте, со статусом и ответом.</p></li><li data-tier="free"><b>Удаление данных</b><p>Команда /delete_me удаляет профиль сразу.</p></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СРАВНЕНИЕ ============ -->
+  <section class="section compare" id="compare" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cmp-h"><span data-only="dev">ZenTest рядом с другими способами тестировать игру</span><span data-only="player">Где ещё играть в инди до релиза</span></h2>
+        <p data-only="dev">У каждого способа своя сила. Мы сравнили то, что обычно важно инди-команде на раннем билде. Ячейки описывают типичный случай, а не каждый сервис.</p>
+        <p data-only="player">Новые игры можно найти и без нас. Разница в том, подбирают ли их под тебя и слышит ли кто-то твоё мнение.</p>
+      </div>
+      <p class="scroll-hint">Таблицу можно прокрутить вбок.</p>
+
+      <div class="table-scroll" role="region" aria-labelledby="cmp-h" tabindex="0" data-only="dev">
+        <table class="ctable">
+          <thead><tr><th scope="col">Способ</th><th scope="col">Цена</th><th scope="col">Отзыв обязателен</th><th scope="col">Формат отзыва</th><th scope="col">Игроки вашего жанра</th><th scope="col">Раздача ключей</th><th scope="col">Честность мнения</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ключи друзьям и знакомым</th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Нет, по доброй воле</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Как получится, в переписке</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Ваш круг, а не ваша аудитория</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Раздаёте вручную</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Знакомым неловко критиковать</span></td></tr>
+            <tr><th scope="row">Discord, Reddit, форумы</th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Нет</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Разрозненные комментарии</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Зависит от сообщества</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Вручную, в личку или публично</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Под ником, на виду у всех</span></td></tr>
+            <tr><th scope="row">Плейтест в Steam</th>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Бесплатно, но нужна страница игры в Steam</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Нет</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Сбор отзывов настраиваете сами</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Те, кто нашёл страницу</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Доступ выдаёт Steam</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Зависит от формы сбора</span></td></tr>
+            <tr><th scope="row">Платформы с платными тестерами</th>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Обычно оплата за тестера или подписка</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Да, тестеру платят</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Анкеты, часто видео</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Отбор по профилю</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Обычно берёт на себя сервис</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Платный тестер, а не ваш игрок</span></td></tr>
+            <tr><th scope="row">QA-студия</th>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>По договору, заметный бюджет</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Да, по договору</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Тест-планы и баг-репорты</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Профессионалы, не аудитория</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>По договору, часто под NDA</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Да, это их работа</span></td></tr>
+            <tr class="us"><th scope="row"><span class="us-logo"><svg aria-hidden="true"><use href="#i-logo"/></svg>ZenTest</span></th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Да: срок, напоминания, страйки</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Ваша анкета, баг-репорты, CSV и PDF</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Подборка по жанрам, платформам, языкам</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Сама: по одному, со сроком и напоминаниями</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Анонимный тестер, оценка без мести</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll" role="region" aria-labelledby="cmp-h" tabindex="0" data-only="player">
+        <table class="ctable ctable--sm">
+          <thead><tr><th scope="col">Где</th><th scope="col">Цена</th><th scope="col">Под твой вкус</th><th scope="col">Мнение доходит до разработчика</th><th scope="col">Что получаешь кроме игры</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Раздачи ключей</th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Что раздают, то и берёшь</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Обычно никто не спрашивает</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Ничего</span></td></tr>
+            <tr><th scope="row">Демо и плейтесты в Steam</th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Рекомендации магазина</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Через обсуждения и формы студии</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Обычно ничего</span></td></tr>
+            <tr><th scope="row">Discord-серверы студий</th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-no"><svg aria-hidden="true"><use href="#i-x"/></svg>Один сервер, одна студия</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Да, если студия читает</span></td>
+              <td><span class="mark m-mid"><svg aria-hidden="true"><use href="#i-mid"/></svg>Иногда роль на сервере</span></td></tr>
+            <tr class="us"><th scope="row"><span class="us-logo"><svg aria-hidden="true"><use href="#i-logo"/></svg>ZenTest</span></th>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Бесплатно</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Жанры, исключения, платформы, языки</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Да, по анкете разработчика и с оценкой</span></td>
+              <td><span class="mark m-yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Ранг, ачивки, больше игр в подборке</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ БЕСПЛАТНО ============ -->
+  <section class="section" id="free" aria-labelledby="free-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="free-h">Сейчас ZenTest бесплатный</h2>
+        <p>На старте нет ни подписок, ни платных функций. Всё, что описано выше, доступно бесплатно и игрокам, и разработчикам.</p>
+      </div>
+      <div class="limits">
+        <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Лимиты, чтобы бот работал быстро у всех</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-only="player">Число игр в подборке и обновлений в сутки зависит от ранга.</span><span data-only="dev">Число активных кампаний и ключей в кампании ограничено.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-only="player">Баг-репорт можно отправить не чаще раза в 10 минут.</span><span data-only="dev">Скриншотов у игры немного, а размер файла ограничен.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Частые одинаковые действия бот на время притормаживает и пишет, через сколько минут можно повторить.</span></li>
+        </ul>
+        <a class="btn" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg><span data-only="player">Найти игру в боте</span><span data-only="dev">Добавить игру в боте</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ ПОДДЕРЖКА ============ -->
+  <section class="section donate" id="support" aria-labelledby="sup-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sup-h">Поддержать ZenTest</h2>
+        <p>Сервис бесплатный, а сервер и разработку оплачивает автор. Если ZenTest вам помог, поддержите проект любым удобным способом.</p>
+      </div>
+      <div class="don-grid">
+        <article class="don don--stars">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <h3>Stars прямо в боте</h3>
+          <p>Кнопка «Поддержать» в боте и мини-приложении. Донат ничего не открывает и не влияет на подборку, это просто спасибо.</p>
+          <div class="don-amounts num"><span>25 ⭐</span><span>50 ⭐</span><span>100 ⭐</span><span>250 ⭐</span></div>
+          <a class="btn" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg>Поддержать в боте</a>
+        </article>
+        <article class="don">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <h3>DonationAlerts</h3>
+          <p>Простой разовый донат.</p>
+          <a class="btn btn--ghost" href="https://www.donationalerts.com/r/zen_gd">Открыть<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="don">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-tg"/></svg></span>
+          <h3>Tribute</h3>
+          <p>Разовый перевод прямо в Telegram.</p>
+          <a class="btn btn--ghost" href="https://t.me/tribute/app?startapp=djPw">Открыть<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="don">
+          <span class="kf-ico"><svg aria-hidden="true"><use href="#i-key"/></svg></span>
+          <h3>Криптоперевод</h3>
+          <p>Проверьте сеть перед отправкой.</p>
+          <div class="addrs">
+            <div class="addr"><span>USDT / TON</span><code>UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6</code><button type="button" class="copy" data-copy="UQAOXfnm7w6K2qPjWPVDUIy_Ux7si_9Roukzqd7AhaMFZ9_6" data-done="Скопировано">Копировать</button></div>
+            <div class="addr"><span>USDT · TRC20</span><code>TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s</code><button type="button" class="copy" data-copy="TYjeh2K3WhSwh362cdFHZdHHArVZaiJF3s" data-done="Скопировано">Копировать</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ВОПРОСЫ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <h2 id="faq-h">Частые вопросы</h2>
+        <p class="faq-note">Подробная справка есть в боте: команда /wiki.</p>
+      </div>
+      <div>
+        <div data-only="player">
+          <details><summary>Это правда бесплатно?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Да. Игры бесплатны, а платишь ты временем и честным отзывом. Платных функций в ZenTest сейчас нет.</p></div></details>
+          <details><summary>Что будет, если не успею написать отзыв?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Бот напомнит до конца срока. Если игра не пошла, лучше отказаться: после отказа брать новые игры нельзя от 1 часа, при частых отказах дольше, до 24 часов. Счётчик отказов сбрасывается через 30 дней.</p><p>Просрочка даёт страйк. Страйки сгорают через 90 дней, а при трёх активных включается блокировка: 24 часа, потом 48 часов, потом 7 дней.</p></div></details>
+          <details><summary>Разработчик увидит мой ник?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Нет. Он видит только случайный ID вида T-7KQ4MZ2P, который не выводится из твоего Telegram ID. В выгрузке CSV тоже только этот ID.</p></div></details>
+          <details><summary>На чём играть?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Ключи сейчас выдаются для itch.io. Платформы игры указаны в её карточке, а в профиле ты отмечаешь свои, и подборка их учитывает.</p></div></details>
+          <details><summary>Можно и играть, и делать игры?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Да. Второй кабинет заводится в настройках бота. Свои игры в твою подборку не попадают.</p></div></details>
+          <details><summary>Как удалить свои данные?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Команда /delete_me удаляет профиль сразу. На 30 дней остаётся только хеш Telegram ID, чтобы нельзя было сбросить штрафы пересозданием аккаунта.</p></div></details>
+        </div>
+        <div data-only="dev">
+          <details><summary>Сколько это стоит?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Нисколько. Платных функций на старте нет. Чтобы бот работал быстро у всех, число активных кампаний, ключей и скриншотов ограничено.</p></div></details>
+          <details><summary>Это настоящий вишлист?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>«Хочу поиграть» и подписка на студию живут внутри ZenTest. Это не вишлист Steam, но это люди, которые попробовали игру и ждут её. В день релиза они получат ваши ссылки, в том числе на страницу в Steam.</p></div></details>
+          <details><summary>Что такое гарантия первых отзывов?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Если открытая кампания за 14 дней не собрала 3 честных отзыва, сервис бесплатно поднимает её в подборке на 7 дней. Это помощь, а не обещание: заставить людей играть нельзя. Если гарантия не положена, бот напишет причину и что исправить.</p></div></details>
+          <details><summary>Можно ли использовать ИИ в игре?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Да. Нужно только честно отметить, где он использован. Игроки видят нейтральный значок и при желании скрывают игры, где ИИ основа арта, текстов или звука. За ложную декларацию сначала предупреждение.</p></div></details>
+          <details><summary>Какие ключи принимаются?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Ключи itch.io: ссылки вида https://itch.io/get-… и ссылки на скачивание игры. Ключи Steam в планах.</p></div></details>
+          <details><summary>Как проверяют, что игра моя?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Чтобы добавить игру, бот попросит персональный API-ключ itch.io. Перед запуском игру и кампанию смотрит модератор.</p></div></details>
+          <details><summary>А если тестер сольёт ключ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Каждый ключ выдаётся одному тестеру, и он отвечает за него сроком и страйками. Если тестер отказался, ключ на itch.io отзываете вы сами: автоматического отзыва через itch.io нет.</p></div></details>
+          <details><summary>Можно позвать своих тестеров?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Да, ссылкой-приглашением. Регистрация по ней быстрая, без анкеты, а просрочка такого теста не даёт штрафа и не влияет на ранги.</p></div></details>
+          <details><summary>Не будет ли «всё супер, 10 из 10»?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Вопросы задаёте вы, а шаблоны спрашивают про конкретный опыт, а не «нравится ли». Тестеры растут в ранге за полезные отзывы, которые оцениваете вы, а не за похвалу.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ФИНАЛ ============ -->
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap">
+      <div class="final-card">
+        <div>
+          <h2 id="final-h"><span data-only="player">Первая игра ждёт в боте</span><span data-only="dev">Первые отзывы через пару дней</span></h2>
+          <p data-only="player">Профиль за минуту, подборка сразу после него. Нужен только Telegram.</p>
+          <p data-only="dev">Добавьте игру, загрузите ключи и выберите шаблон анкеты. Дальше ключи раздаются сами, а отзывы и баг-репорты приходят в чат.</p>
+        </div>
+        <div class="final-cta">
+          <a class="btn" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg><span data-only="player">Найти игру</span><span data-only="dev">Запустить кампанию</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <span class="handle">@playtest_app в Telegram</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <a class="logo" href="#top" aria-label="ZenTest, наверх"><svg aria-hidden="true"><use href="#i-logo"/></svg>ZenTest</a>
+      <nav class="footer-links" aria-label="Ссылки">
+        <a href="https://t.me/playtest_app">Бот @playtest_app</a>
+        <a href="https://t.me/zentest_news">Новости</a>
+        <a href="https://t.me/zentest_news?direct">Поддержка</a>
+        <a href="#support">Поддержать проект</a>
+        <a href="terms.html">Пользовательское соглашение</a>
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="en/" hreflang="en" lang="en" data-lang-link>English</a>
+      </nav>
+    </div>
+    <p class="footer-note">© 2026 ZenTest, бета. Игры, ID и цифры в примерах интерфейса вымышлены. Шрифты Tektur и Onest распространяются по лицензии SIL OFL.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn--block" href="https://t.me/playtest_app"><svg aria-hidden="true"><use href="#i-tg"/></svg><span data-only="player">Найти игру в боте</span><span data-only="dev">Запустить кампанию в боте</span></a>
+</div>
+
+<script src="assets/site.js?v=5" defer></script>
+</body>
+</html>
