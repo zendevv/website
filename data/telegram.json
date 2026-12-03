@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-03T21:30:47+00:00",
+  "updated": "2026-12-03T22:00:54+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2035,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13561",
+          "text": "Если Dreadshot заработает 1000$ в первый месяц- я потрачу их все на подписку на ClaudeCode, и буду нейрослопить плейсы в роблоксе между сменами в McDonalds. Если Dreadshot…",
+          "image": "https://cdn4.telesco.pe/file/o6Sw-dE6zjHDVz6UC9dexP8Gn-X5AYAOhOnCqFTK18MQagEErIX0Zkz1tThEOcJhaPDj6G7HBdZnnlD9_5_EAztXRikVmF_uv8N5WqhhnTcNPvhhFUtvRIQtq6XnkbTQ01iVaEUt1y58nPOw_HXUwOjm7AKuhxqS3INycG1qu0pedaxRKi8HWZRmsU35Bx9AEXb-dcaP4kOTK9WrZ0lPr_LtnTA7k_kgPHz3W1JRMGl44mpAV3Lq54TQbUTx7hLDy04CkGP8N9EgK3BrdTFHxQx3Ba4jm9JdMNTP4IUgmyKEg51UKz9SC9Az95vVdlLtG9TEQXoL6ejOM6VwWdbvbA.jpg",
+          "date": "2026-12-03T21:40:52+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13560",
           "text": "Take-Two в DMCA-жалобах на GitHub пишет про перекомпиляцию слитых консольных билдов GTA VI в рабочий ПК-билд «до коммерческого выпуска». Про официальный анонс ПК там ни слова, но…",
@@ -17,12 +23,6 @@
           "text": "Несмотря на то, что я как могу укрываюсь от спойлеров по GTA 6, я думаю, если бы там были диалоги вроде этих, то я бы их увидел в любом случае. Но пока я не видел НИ ОДНОЙ…",
           "image": "https://cdn4.telesco.pe/file/s6rLJMnoiAvteBPBgFtyax56v1E9nj8j1wz5ewnvQETJSJ8e9jpFAZcKZG3CdPlv_YGoQ7XEmpC5gohoVYtmA5OeMIAfEOCfu7qU7MklMYrp35n-eYHUZgsJTYDmJ_dZXWJwShmO3I98T2mjNrSFZnXnPZI-f_zjoqvVuXy6Vu1UfEfY1o9weLgAvMuRUd2mpAxie4Ib6audWQuO4n6uBKMqwNKXeSIblcqos_rfP4UbQnMBmgmH7QkBzlzJLUVXz3QeuGsmbPtwRbXJC2y96aPkqYOieXbLsUpinf8fjv_da0GUcB58KmMrbbHx7K_81VoRUQkqKh3dZBnaSqag1g",
           "date": "2026-12-03T15:36:34+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13558",
-          "text": "itch.io решила занять место Steam Next Fest и проведёт свой фестиваль новинок и демок в конце февраля 2027. Подаваться можно с новым проектом или крупным апдейтом (релиз 1.0…",
-          "image": "https://cdn4.telesco.pe/file/TBpez9UYfLgdObNbD5BhUKrC0WTF51FeF_zPMPLsfnCwWDcz34WHuyT0TUvixY-VOJsDXYTwyafULIHIR6rSTY4_FMzVqBem8rD4pvEirzt4go8o5UUsarsE2M86fc0-M8CGCouF84-iB2IIcwpMWxU8636d80Fdx5tyEpL2btLFtx_M1kLpaHNN82TLnv-pqV2TYLGN1Bpzt4dGu68ZWCY_5IoXmMyusitYbW3KV2RKbywmVHNaUk2rkIvtYA9VoREQHKU4KXBlYfolTavDv4FU4Vlq4FLLADJZXcX0-chpYhv3TDz81kMH7MP5BjOxto_B77bR9k5jEydKKY72gQ.jpg",
-          "date": "2026-12-03T14:40:27+00:00"
         }
       ]
     },
