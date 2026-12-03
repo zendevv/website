@@ -640,3 +640,6 @@ html.lg-refract .sheet{background:rgba(20,23,18,.62);-webkit-backdrop-filter:var
   .x-list span{font-size:14.5px}
   .tg-lead{font-size:15px}
 }
+.club-note{margin:8px 4px 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.club-note a{color:var(--muted);text-underline-offset:3px}
+.club-note a:hover{color:var(--green)}
