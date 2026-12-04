@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-04T06:30:48+00:00",
+  "updated": "2026-12-04T07:30:46+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2034,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13563",
+          "text": "В Dreadshot мы играем за ногу. И точка.",
+          "image": "https://cdn4.telesco.pe/file/VSVp8krGLcylHCLq-xoGq53ZQdw_Mt93m7xpy9MJ02R3pssWYjhz9FN4pAuRH2dZKm-plL-suVYZLxFSs5yD_23i3BWa0AV-UrU11zGQVt_gCwsdfiMSOSpL9TNqN1tz-xTHnIW88nVTyfpuLsyQm5WjwU0HRYPWiUVnfqh-x9AWKUeGCmSlnGvJMv7YxzrBUzHlKpDgBAvv76mRVvxbKfRE5pePZKlZpSBVuw-KEoBKOpT4jmx4Q9qeZ_txUhqak4AhrZ6YnOryNI8IKMygM2FQT6clIB6Vi6t7V-z8V1xjymgdptdIq45oACztqAYL4XsExb49Aq-Q0TJQ4hf1YQ.jpg",
+          "date": "2026-12-04T07:19:43+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13562",
           "text": "Ой, да завали ты свое еб@ло... Я вот за что твиттер не люблю - так это за то, что появляются в ленте такие грифтеры с синими галочками и раздувают из мухи слона. Бесит, ужас.",
@@ -17,20 +23,20 @@
           "text": "Если Dreadshot заработает 1000$ в первый месяц- я потрачу их все на подписку на ClaudeCode, и буду нейрослопить плейсы в роблоксе между сменами в McDonalds. Если Dreadshot…",
           "image": "https://cdn4.telesco.pe/file/o6Sw-dE6zjHDVz6UC9dexP8Gn-X5AYAOhOnCqFTK18MQagEErIX0Zkz1tThEOcJhaPDj6G7HBdZnnlD9_5_EAztXRikVmF_uv8N5WqhhnTcNPvhhFUtvRIQtq6XnkbTQ01iVaEUt1y58nPOw_HXUwOjm7AKuhxqS3INycG1qu0pedaxRKi8HWZRmsU35Bx9AEXb-dcaP4kOTK9WrZ0lPr_LtnTA7k_kgPHz3W1JRMGl44mpAV3Lq54TQbUTx7hLDy04CkGP8N9EgK3BrdTFHxQx3Ba4jm9JdMNTP4IUgmyKEg51UKz9SC9Az95vVdlLtG9TEQXoL6ejOM6VwWdbvbA.jpg",
           "date": "2026-12-03T21:40:52+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13560",
-          "text": "Take-Two в DMCA-жалобах на GitHub пишет про перекомпиляцию слитых консольных билдов GTA VI в рабочий ПК-билд «до коммерческого выпуска». Про официальный анонс ПК там ни слова, но…",
-          "image": "https://cdn4.telesco.pe/file/kboUCj-P2ZR5KNqMjj9d_ma-O3MgJ-aPelDn6g-JDMrdZGDaqKkmm59JzrAb34ASSPjNmmZOVmVD-pzSXJABw0QbxhIw4poHnRJX0vNYn7ZEZD009A2QFJbfITxdupII3ct992nqSt4pTlsSVa--b63q5AYbNpy6l8snIIt4y4sTZrTaBdOBielxwKfcb6qsb-aRvwk1AzZsyhlHZl8GtkZVGprr8rjPsm-IAWq8arSDwDAUY18g3iaSuWIt3ytx4BfiWzXaaxHYDtgDIw-RopNnjk9WBQ-ynahEaTOvL-sdGaIvWSkQTGMhJhE-JlX661rLPZ6l2QAy5mvfrSqm5w.jpg",
-          "date": "2026-12-03T19:10:37+00:00"
         }
       ]
     },
     "dreadshot_game": {
       "username": "dreadshot_game",
       "title": "ZenDev Games",
-      "subscribers": 837,
+      "subscribers": 836,
       "posts": [
+        {
+          "url": "https://t.me/dreadshot_game/395",
+          "text": "В Dreadshot мы играем за ногу. И точка.",
+          "image": "https://cdn4.telesco.pe/file/V50GsSkeUFNgQB8Ur60wl4X7nYdiD_8z3HQRTfB7LJVd85JqjG8QtDFP_Gi07gbyAIzzqUm4K8XEd6SFvGQoytNIHF4gOlxuZ-Z7EJw3CStMiQxzY6X5qMvB0JSoFX09ayABJ0SzLXVC3q9aVgVJdJhxGZb_ZB7dSuxt8jfYwl8W-tYuF8rKdoHzslKci5SSd8_O2rCPTyfP2XjTs_J9i3VbhpOR7MYawenii8juufRfqnlknPQrNHDQ6N0sqxx9J0WTxiRw-dW1PaRZURRRY3s_-oSD0DNcvhC9Nt_nskfxm2DS2lFp8NNTEzPKyvnUxdzSa-I28l86xh3LTBLZIQ.jpg",
+          "date": "2026-12-04T07:20:38+00:00"
+        },
         {
           "url": "https://t.me/dreadshot_game/393",
           "text": "Ведём работу сейчас над технической частью, параллельно с документацией. До сих пор делаем системы для игры, параллельно разбираем геймдизайн игры и продумываем механики…",
@@ -42,12 +48,6 @@
           "text": "Работа тем временем продолжается. Последний месяц я почти каждый день что-то делал по Dreadshot. Иногда это были сессии по 10-12 часов, иногда это были небольшие правки…",
           "image": "https://cdn4.telesco.pe/file/A7tRq5AztyoaS2_l12M9TqrZOjr0csQG9zUnvIK1Xf84SvRVB1vGkh0R0jzKBMe7V-tZcOnAqXCazzUI3Z8_tFmLJvrtAtDx-t99r7pYZ0mOUoGa3dVUTulELyqkKS4MQi367dt8YXCbWhe_q8BqUqXHX9y2qME2PxCHjl2-6WY8oGllktkImQzTU4iiYdYijqP3HPNKhHftgpDB8Tw3-RRtoqqt1IhgKHlrv_kwvseSTnR67Ns0tW-yU-Op0yaNELjCId0Sgb9mpwOHhw9UbDYdzxRJ39dkCT8hh8VbaAU5pA7Orj216srS2lR4v8PHpeGSKn_YWZ1ohkd3M2lrqw.jpg",
           "date": "2026-11-15T19:18:51+00:00"
-        },
-        {
-          "url": "https://t.me/dreadshot_game/391",
-          "text": "Полосочки здоровья и стамины. На них я потратил около 8 часов своей жизни, и сделал максимально настраиваемыми для меня, как разработчика, и, возможно, они будут кастомизируемы…",
-          "image": "https://cdn4.telesco.pe/file/qiKmzpBwOPxWYYQCUIJw8kUwhr1ErzPUyoxh-lLEU5gGRCv76EAllx5uKm3_FDwAUoWyQfcxB9BBC06Mvp4LPOD9AtGvSKodFDabTGJz1Xndgo-y3GYcAtQ6dudhfgAIc7GPGS4T0E4n1CfVHJyZME55jjEik75olOKHoJHxuyru141LVM6NC3VocQYqOVns-2QJXlb0xfPg2HQ1nS7VRszNoCEGXbADyZJCGeHZJJU4clCQiQqnyHmoULVVfHW2nvnJ14F1jHEV7XefIpZsraEv_38tVURLRv9UQj0a7RUCRW5Jg_rHvGbBpX62z1LvwzHnYKuJsqaaMdKvT0F-kA",
-          "date": "2026-11-13T13:13:36+00:00"
         }
       ]
     },
