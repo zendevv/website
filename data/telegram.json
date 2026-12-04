@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-04T08:30:50+00:00",
+  "updated": "2026-12-04T09:00:55+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2034,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13567",
+          "text": "Ну я за движком также сижу",
+          "image": "https://cdn4.telesco.pe/file/N1mtcJRe66o5wxBSY3tdhPzi5xCMW7IG3qfHF2sQL2K1GDE8GFwLbPfMaUD8dSCdLYmbXBZdm-nKccmnB-qrb6afYF4Zh-ADD-jcAVStmFS203qlqHk-XeP6pfvcjbOCBze5NAKzP0m5_uACF5fOfLYH2jnB8F8n9HJVKk2-PQRJIL-lc0ElC4Qma91ecvcK9t7I8qAsK_9h4zQtY3tyRSCTZbPlH9t-7GJSfvEx2mgMKXDiMhcT703iuROye2cn_qmQt5U8trmf2leTmD_Earv1X9qro3dGaeIhHFnneaGHFOcbAHtFo99ygG-EfibX-Ir24XWC9ZgCKgfuXVQMZA.jpg",
+          "date": "2026-12-04T08:54:32+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13566",
           "text": "Ну и конечно же у этого поста будет больше реакций, чем на скрин с Dreadshot Вы уже даже не скрываете, что вам пох*й на игру...",
@@ -17,19 +23,13 @@
           "text": "Бл*ть......",
           "image": "https://cdn4.telesco.pe/file/n9aUaYCqar5zGNpKRo_WDoUESeGvOT4evlyLp3OWmF1w1ZlvAjwhZcZFhm8kntbCUA9ESBt699WvlDodGR5sqAW8iJ3WguWfIsBUC-NsE381sj_9NeTFcsCamw84mFNTRvtwdcRLQNXze4LOc7ScBQevRNOUKxOUA__w7NylqD0O8MZgI-E1NVSakpmKvupT_Oer1zO2BtqTYfJUV_p4dVIxC-oXFQFImysBbiZRY_HedZqvVaCfFYRAyqJWimq3xd2H2X6s3eyl9EyH4ogoeVHqUI9aEEzCJ24wnDkd34Hjlquc3Rn1h6trRdt7EqsImHlvFQ5asXMjdqD158z95A.jpg",
           "date": "2026-12-04T08:14:48+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13564",
-          "text": "Давно как-то я вам ничего не показывал. WIP, если что",
-          "image": "https://cdn4.telesco.pe/file/MIJTmQynjVcXZGICrXb1JmSed_cFL1EZK0577T5BFn9UIxjbe1c5zSgJJTb6MsAMEd62biY7RejwF7LejUAqO4p6y2ldJOdrrbM_GwTb5YCumnR38MfbtcYjkFooZnZk3ai9hUU8devAqtWqfj12u7cAJJ0tttHJTl947Db4XG-41Bp-8BxARH27TZaoC3coVlAa1ZTbyvdy1ToRGlEnMxvIo6i2sXOERxZRjTXQ8qJKy64q3QbUVeDAw_5bmqx1gpC_pm35YRJJmXTlE-bf6216Kb-JMDf4IqxMFxczM2wIUajXOCrLXxALPpnn_UNQSSZ78d43VlHXh2bgLw4SrQ.jpg",
-          "date": "2026-12-04T08:11:50+00:00"
         }
       ]
     },
     "dreadshot_game": {
       "username": "dreadshot_game",
       "title": "ZenDev Games",
-      "subscribers": 836,
+      "subscribers": 837,
       "posts": [
         {
           "url": "https://t.me/dreadshot_game/396",
