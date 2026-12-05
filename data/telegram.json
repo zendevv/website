@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-04T21:00:52+00:00",
+  "updated": "2026-12-05T07:30:44+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2031,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13583",
+          "text": "Ебушки воробушки…",
+          "image": "https://cdn4.telesco.pe/file/iMfdQwttLer8AGDRyBPs_GH0cWaZL2b7_MK8JwQTo6Wba6-fOc1_dRT6C2Nqy-pJUC4lngMXPJKpMW8lLkcV0PRixm8Ps70pBghbas9y8-GeF3hp18x0AcIoJVOXH-K4Ui5YhY9DOTdRrnKTNN0tLuZFGPSVJKushcpMdmHSf7SmHwCB4JqjrfnVqOvVdue7KdIzreylBJ8T3fl95S3BQI0WRYgCA0QzXn1zKOeQMAHEIWc9ZQCwFHB8VI2Jpyi7_KWobHkXY0vO_1glehHFKzZ8MmBklbN_Ib8LB5LuRbuU7pzYTkhF8qpmAIpdZc3Z1UTVOJj5z-lUUkfVqQDtBg.jpg",
+          "date": "2026-12-05T07:16:03+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13582",
           "text": "Я отвык от дофаминовых спайков при виде больших циферок на своих постах со времен тиктока. Надо в тикток возвращаться бы, а то я чета пукнул в начале осени, и забил (ушел как…",
@@ -17,12 +23,6 @@
           "text": "Чел притягивает игру за то, что она \"украла физику и механики из Source\" А еще у нас теперь делать игры в PS1 стиле (опустим тот факт, что плохая графика не делает стиль игры…",
           "image": "https://cdn4.telesco.pe/file/RxnjyaLJpMK2J57pS5fUVq8YuCfCNu9gvuZyVvPZhhLvxBTNsES1B9fN1DggqzkSE5xXAJd3l2ZyiFYH_oFsynVjd0s6VCSJNAa60o2YF6iYfQ2Z3Z_SzJrtO40GIdHEKGiDV0jdqwAxjAAPYFHI1dPYO2nw6Y2Rqe5PYVLoJoIZzJ7mGuXXCVcRaGomOsTJB9tfV2BjdMtNOiR2LgaNsmOE_o0qmMZ6ZBfUv-h2UhObgPdC5Q5Qipv5CNBCLYS7XQoWWcvkINZWbV6X-LjeOPseqRh3R2oYzrk2yZY8d3a6Rwy1Zy4AGNyDrF7BuqW1hf9vHNcNvSrWLRgPX_87Cw.jpg",
           "date": "2026-12-04T19:50:16+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13580",
-          "text": "Простите",
-          "image": "https://cdn4.telesco.pe/file/Z5FSf1vswGOe2MqWKiQV4VdQvOo7LBaGj7hWf-XeGcCZwtem2h6Jaq9YTC6FYocFrFWthxYGnsuPYApPvsMscIFbUB5J4BsPYN6HBrFMjtuWRSqe8L3jNsOhS-nNS80EJ-bsaVsa0BGBon2-a3kEmIn-iX_0yVaRqNkVXrhZN_YizCAkbPbluIdlsNesBzAFboHZYgIhj8cRnCFKxeDMC-MNsShJ15oAU9PZ77KkPGokcPwwjkkXJV15J4vfH0XtGt_pbNCBUehoarTeSSRv-H-cr57nZIWylk4SuoJxHtuAqvsfRZLJInnVUVT6z5SBuAU652Ttspl-BUvDnvjmow.jpg",
-          "date": "2026-12-04T19:25:49+00:00"
         }
       ]
     },
@@ -40,7 +40,7 @@
         {
           "url": "https://t.me/dreadshot_game/395",
           "text": "В Dreadshot мы играем за ногу. И точка.",
-          "image": "https://cdn4.telesco.pe/file/V50GsSkeUFNgQB8Ur60wl4X7nYdiD_8z3HQRTfB7LJVd85JqjG8QtDFP_Gi07gbyAIzzqUm4K8XEd6SFvGQoytNIHF4gOlxuZ-Z7EJw3CStMiQxzY6X5qMvB0JSoFX09ayABJ0SzLXVC3q9aVgVJdJhxGZb_ZB7dSuxt8jfYwl8W-tYuF8rKdoHzslKci5SSd8_O2rCPTyfP2XjTs_J9i3VbhpOR7MYawenii8juufRfqnlknPQrNHDQ6N0sqxx9J0WTxiRw-dW1PaRZURRRY3s_-oSD0DNcvhC9Nt_nskfxm2DS2lFp8NNTEzPKyvnUxdzSa-I28l86xh3LTBLZIQ.jpg",
+          "image": "https://cdn4.telesco.pe/file/BpNpaGGjNnyC6Qwdxy8X_fPGoTClPT_l8wQKPIbtTQAA-RmHS45srJqcVD6Lu5XwgoTtOsh1GlmJR28l5SHXqhY4S2cjS9qn3KWLDSrXVKmsjMhyrVaB17jpV5ATy2TLAfB9jjPTzfLVkHiQCUkAASQld3M4ejpLc-EMR_WGd_ZacP9loEvRlYJAgLeVJ8Oi1GJoZ5Ps_0X528TjrbxJkIcDqUg4UH0OyiQJo_RHRHSH-V71cKT-EzGNjmCVZjlZZSkAeGOYEls-T-n6ax4cWPI-ipHmtI0rMNA5yCk1viusTuS8JPnutECbqSmkiNF22jRBaBNdjk_nTJsJoJ5fFQ.jpg",
           "date": "2026-12-04T07:20:38+00:00"
         },
         {
