@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-06T18:00:53+00:00",
+  "updated": "2026-12-06T18:30:45+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
-      "subscribers": 2027,
+      "subscribers": 2028,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13603",
+          "text": "Нотч!",
+          "image": "https://cdn4.telesco.pe/file/gq96T1ENcHFOk2a7cfasdBxfyO1hfXUhpMXPvs3kZu7MpEhJPiXl0cEAbmz7PjWxTmbEdWUBwXxl7rzxgamoZ06RkPRKz5VS8Xtky9a09t4skzfsIpqRmR_T80ia7eQtbO0ug0vdYDZ6XL3mVMnCuypnaCl5mDtUXHiSJ94I9Atf5oxf3wSwI2iiuV2N4PQ505WOReVJMsAEGN2Z4W-zB760Gxq9rqyZWW7ucKstOOLlqAJdj8RooyUpd3A8mejLa3KZjZGJB_MVMW1TkIYubNk5t2cv7WTw3FCjtziuBVN9pzr3M3Ydch-upHUBpcjanqfIWs7ElbSwAvr7ZycvVw.jpg",
+          "date": "2026-12-06T18:23:28+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13602",
           "text": "Где-то в параллельной вселенной.... (практически первый дубль) 👤 gubaminator",
@@ -17,12 +23,6 @@
           "text": "Коллега по цеху игрушечку делает, как минимум одна моя подписчица ему с этим помогает, в общем, вайбик. Подпишитесь там на него в тележку, в вишлистик добавьте, если проектик…",
           "image": null,
           "date": "2026-12-06T14:34:10+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13599",
-          "text": "Пока что я это вижу так",
-          "image": "https://cdn4.telesco.pe/file/cfNPDV7TxQAURK85BAmCR_aTCE0_Z-wLUhTmlzka5p3JLLDGxEJT_uIBkJFT1W65y8xMRIBLgIhm3JYDhiG_RYs4v8wV7c3-GN1Fue65EuaSxFmxn1zTxfXhNAdGtOkUwCVrl0nbaTZXugVpwfwjQJ90AbR9IMFaNrFRRr9GztPpQj0xCg0HZZpn0LDToHzteYUSj_T4MhvRX3iy5FuWtY8ZOAVPEuStpv9PRINyZ3K2OXjBUrp3RNTjw3jF50El0AvUvV3Bjf3_CCKlbBKxa7TLZ2YljPZlBkVIovh-d67drCj9QqIqigPrbK-5X5uXXQp-l85iR0_bX1KTK4r_Ng.jpg",
-          "date": "2026-12-06T11:59:59+00:00"
         }
       ]
     },
