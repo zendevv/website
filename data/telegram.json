@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-06T13:00:52+00:00",
+  "updated": "2026-12-06T15:00:55+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
-      "subscribers": 2025,
+      "subscribers": 2027,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13601",
+          "text": "Коллега по цеху игрушечку делает, как минимум одна моя подписчица ему с этим помогает, в общем, вайбик. Подпишитесь там на него в тележку, в вишлистик добавьте, если проектик…",
+          "image": null,
+          "date": "2026-12-06T14:34:10+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13599",
           "text": "Пока что я это вижу так",
@@ -17,12 +23,6 @@
           "text": "Там в фортнайте новый сезон вышел, и по твиттеру носятся луддиты с криками о том, что это худший сезон, потому что его, мол, навайбкодили. Я вне контекста, фортнайтеры, поясните…",
           "image": "https://cdn4.telesco.pe/file/GbAqm7H5vX7A2c0Kx6mQemfYRR4rGjjpy7yvwTyWs5P94RunDDLPPbbEyPeqgK-qPv-4TnucAAOG6OLMOg6p-rb9glYzV8dvvS8qvGasfKQLXhyd3pOFQYxS3LpWv0Ud4ikvrrat8MSReeQS22h2dt1sJDn4fRUE17cvqqfuj_OjHfPaHfsuSpoAHwBXS4h4uAXFxyJyglNRbZ2zmhmiScgUItkgI2c2J4qmIFO9OeI4-OVDFoPdgoYDiNszGCHHz6ZBR-yFUdiDHvDRUGzsG8QKxuLuIl0B5qJ8ZJhxx39Wab-Bzzn7QIWXXj6CXeodTWnwLkdUHoOS5u4DGV16ZA",
           "date": "2026-12-06T11:58:08+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13597",
-          "text": "Ну штош, время пришло, похоже. Там выпустили форк, который даёт до 30 FPS на 4060 при 16 ГБ оперативки. Я думаю, я со своей 5070ti и 32 ГБ могу расчилиться. Надо будет только ещё…",
-          "image": "https://cdn4.telesco.pe/file/QeMldiioZ9p8yzKX0IoGIPt-H0GrqIVu1j5W_r4wa7AvrY3FwVCKg1m7ZMBtzU4IPXxOOezxKPWgkMmuSUPpoTNziFyBU50jlAuGyCGWGVJw2w6FTwmDLJMp2mpKjNM_l2jiBR8de7tPBj4lKrdNC2CTz7yPB8G7hW5BzSCavcQqJbwen7vmh8bYvsIm5E3mW6bO68pJKo6P6enGBt2GxOfWfCoEH603oHbAMpbjr4kRTpuLmP6iDs3VLH-CTbdBINyC5nmZThi-kF0_fkxb8S7-RUD2-lJtmJkZSM_q2bunAmkwWK0Tpq2rQc_JNpsIepJQSszl0yybgFwhCa0FCg.jpg",
-          "date": "2026-12-06T10:24:01+00:00"
         }
       ]
     },
