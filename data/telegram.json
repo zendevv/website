@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-07T04:30:45+00:00",
+  "updated": "2026-12-07T06:30:46+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13606",
+          "text": "В общем, спустя полчасика геймплея, до момента выпуска в открытый мир, что могу сказать… Это кайнда играбельно. Фреймрейт в районе 25-35 кадров держится в среднем, но при…",
+          "image": null,
+          "date": "2026-12-07T06:26:55+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13605",
           "text": "GTA 6? Скорее... Подожди 6 загрузок и компиляций шейдеров (серьезно, у меня один шейдер полночи загружался...)",
@@ -17,12 +23,6 @@
           "text": "Нотч!",
           "image": "https://cdn4.telesco.pe/file/gq96T1ENcHFOk2a7cfasdBxfyO1hfXUhpMXPvs3kZu7MpEhJPiXl0cEAbmz7PjWxTmbEdWUBwXxl7rzxgamoZ06RkPRKz5VS8Xtky9a09t4skzfsIpqRmR_T80ia7eQtbO0ug0vdYDZ6XL3mVMnCuypnaCl5mDtUXHiSJ94I9Atf5oxf3wSwI2iiuV2N4PQ505WOReVJMsAEGN2Z4W-zB760Gxq9rqyZWW7ucKstOOLlqAJdj8RooyUpd3A8mejLa3KZjZGJB_MVMW1TkIYubNk5t2cv7WTw3FCjtziuBVN9pzr3M3Ydch-upHUBpcjanqfIWs7ElbSwAvr7ZycvVw.jpg",
           "date": "2026-12-06T18:23:28+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13602",
-          "text": "Где-то в параллельной вселенной.... (практически первый дубль) 👤 gubaminator",
-          "image": "https://cdn4.telesco.pe/file/QCu9AN_pItyx7Jmv5kJLJxWi2QqdCGmkIu-Eb8T7ScXKekV_b9Pi_YOCvvl_h1ehkCU9Pbpw5RiH4DjYGmfUCqF_ZalcpVxJ-w5PBYRxfP07teMhaGyLjNXD6JH8U5UX-NsU9YtTEf458iVR62gt-9MWbJ76aLXTRvkTtGSMGZAn9TmssYV8_vxKa6NOEhMoMuxEvPWGD3mN3RViRTqSyyO4L9EuMZ5rsBWpDCdsOxJk2YAxpCzEzXFWufHDUjieKNFz9oLRdWU7khZQswExA1J4iATSB0iR8tRIqxCyIipkp2dGwc0U8GUkRbQ1XI_KisyNRdQSlc9jJjHczkLp6w",
-          "date": "2026-12-06T16:38:27+00:00"
         }
       ]
     },
