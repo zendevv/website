@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-07T08:01:01+00:00",
+  "updated": "2026-12-07T10:00:56+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13607",
+          "text": "Не знаю почему, но, может это от низкого FPS, или от самой медлительности игры, но... Мне больше хочется играть в эту игру как в Red Dead Redemption 2, нежели чем как в GTA V…",
+          "image": "https://cdn4.telesco.pe/file/ZPfPSK4-esReAhe3fGFawoZFZ8Tvj7_ZH4e-njJxMfbs6gBkvG4himnjQ7dBDwW-ETATiVSJ4rs41V-0StvzcFsz-jupfuc95jt3Jr6apPEYN3xbqZlj_x35HmAgNVAvIPVr3YYtVqxFAzmTJBcFjNTdrHUb4e_hNy17SivzJq6q6y2dSdoe1Ky5J6ER3xRRniQkFV5kN9ppvIg7_Y8qEHv8oPbWUXfE5oP9tWo5iQD_bAVFKCJ6TtJ6yhvpkZVrEm_wpLA2o2KHppaLUt5KdI0_PcLkiEp-0Q7V4DVPDx4nhlecCeoYSp4HtWNf1vmVJZ6tM3gMJdkOa-vC0YIxvw.jpg",
+          "date": "2026-12-07T09:40:17+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13606",
           "text": "В общем, спустя полчасика геймплея, до момента выпуска в открытый мир, что могу сказать… Это кайнда играбельно. Фреймрейт в районе 25-35 кадров держится в среднем, но при…",
@@ -17,12 +23,6 @@
           "text": "GTA 6? Скорее... Подожди 6 загрузок и компиляций шейдеров (серьезно, у меня один шейдер полночи загружался...)",
           "image": "https://cdn4.telesco.pe/file/pYoXDQgHtx9DInsQwXeuvF-gU7KufzMNzgSNprzOrbexoLU7GdF6AR6Z3rMC0T_FKJ8GyRp_OPxhf0lSwaYHpus015PjC2dyIKwsdEP3k_TNsPzfuqLlNFvrnsX6k_H-HFbIJQyrj8NSAT9M-OcQCfEhKL9e35lCj2gueoJCtrRWFKh7MKp1zSvZ5MuIinBPFkuX03K3qWG4Ta1v2eu3AJv6TuTPXtHmo-iaBeRUnc08_19t-fXwh78lSJDcbzRn0nPgWrjofUe2_OzBqhferjWEML-x_WbF3E73bxsah6agYgJOR0nINA9RgrvtS7J_yHEzr7jmduy0x0EQDr5mww.jpg",
           "date": "2026-12-07T04:24:44+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13603",
-          "text": "Нотч!",
-          "image": "https://cdn4.telesco.pe/file/gq96T1ENcHFOk2a7cfasdBxfyO1hfXUhpMXPvs3kZu7MpEhJPiXl0cEAbmz7PjWxTmbEdWUBwXxl7rzxgamoZ06RkPRKz5VS8Xtky9a09t4skzfsIpqRmR_T80ia7eQtbO0ug0vdYDZ6XL3mVMnCuypnaCl5mDtUXHiSJ94I9Atf5oxf3wSwI2iiuV2N4PQ505WOReVJMsAEGN2Z4W-zB760Gxq9rqyZWW7ucKstOOLlqAJdj8RooyUpd3A8mejLa3KZjZGJB_MVMW1TkIYubNk5t2cv7WTw3FCjtziuBVN9pzr3M3Ydch-upHUBpcjanqfIWs7ElbSwAvr7ZycvVw.jpg",
-          "date": "2026-12-06T18:23:28+00:00"
         }
       ]
     },
