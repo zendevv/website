@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-07T21:30:45+00:00",
+  "updated": "2026-12-07T22:00:56+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
-      "subscribers": 2028,
+      "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13618",
+          "text": "При всем моем (не)уважении к Тиму Суини, пожелания смерти и физической расправы (к чему я бы отнес химическую кастрацию) - это прям ну такое себе. Да, чел не из приятных, его…",
+          "image": "https://cdn4.telesco.pe/file/kQYoOKCVm233PsfFK0eU7Fj32TIBycMUGYMFgE6lJsc8RVanV5vOu9svwpdruVExig35Izrvyj6zgb89BKR_5nSy850ml7oyxegrP8RjEA0HHgAijCYtNlDFfsvk9vfNLQ3T4CmkZgWpWDe9DnFf7yz6I4Y0AeCCvmsCLaz0pWaNQgc7g8YVRWoMDo6P0T6DWB4qLgfW5pXCrLoCMDOPVDR9wO8p6Mv5k6MABXG6P7mOdXvzR6VS1mO5r_rbDdUUciozCKIpVSKj8yofc8B2uHeUlBGGzjgPayTAzP0eAO34ooDXjmWkQclcG7gM-Pea8bHWpy7ZmQjpNyzcl-apew.jpg",
+          "date": "2026-12-07T21:39:53+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13616",
           "text": "WIP",
@@ -17,19 +23,13 @@
           "text": "Пока что так. Игра фигово работала, потому что я её не перезагружал. Изначально я запускал под пресет Series X, и там прям были графические артефакты и статтеры. Текстурки…",
           "image": "https://cdn4.telesco.pe/file/UUUXF1RRI66AdwVbEzfQSvqJQzTHuSobQlLtqI6ZrfWVK9GTjTTzt_gPCK9vABkqauq5cGgPZoF4bae1VXfEKl3Ifj7AbWoFAklVjo-LmugnLbsZLRz-0Ye0HHGh84wGkD5IJeZXMp-ElzKc2Kq-lZFCe8Z4lb9aJMUEqm_Oi3K7gD0QDXsUE6QzAxLrC62jEgGCSHOdw5Sx64upaJdW5bySohzkJwx94kF-ZIcWS2HDHRGXrBFXC9H-PllhBCqDn9bQvOCvMZZ7uREdbwqdPjUb_L2HIdYEDX9uMKaf0nulqQGGEzpNDjlfI5PNP267st_u1rYYNqukidtx8jc9kQ.jpg",
           "date": "2026-12-07T16:44:32+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13610",
-          "text": "Я не могу с этих кретинов, которые теперь во всем видят ИИ. Случился баг в игре? ИИ виноват, навайбкодили игру. Не понравился дизайн скинчика? Так его ИИ сделал сто пудов…",
-          "image": "https://cdn4.telesco.pe/file/CtMsbkZIifj5DKKg2qCAvAUL8ccEomoTtZRSkfqFrieRS3ZpZCNTYuVJmqCwk5sbVivlMi2CJs-aizL18pv7nvPcPbCOKXX5ZdjUovLVCxe2x7PYkKBCm84Lx080k46masjan8euI2OD-gUPNH1988K7rEfdKxe18g99Hd1AflV8kIGoXB8P9icY3Oh7MyEIRPruCVfplMKhXqe4Vh3MbLP9xyo4r-btgS_FT0fEDJz5r02LQAcLthLZ-t1J6UavaMnSkQK9XTVHKdZhP-tWmdvvUBZ573XU36zsFwCBdysQHtQIeba4LfU28fiw56SpeyNJ-glzLDUrpt21WXLrEg.jpg",
-          "date": "2026-12-07T13:24:19+00:00"
         }
       ]
     },
     "dreadshot_game": {
       "username": "dreadshot_game",
       "title": "ZenDev Games",
-      "subscribers": 835,
+      "subscribers": 837,
       "posts": [
         {
           "url": "https://t.me/dreadshot_game/397",
