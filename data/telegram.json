@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-07T10:00:56+00:00",
+  "updated": "2026-12-07T13:01:04+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13609",
+          "text": "Да, я смотрю научпоп А вы?",
+          "image": "https://cdn4.telesco.pe/file/H4nFVMCFW6fMTyDdNvP_rQj7FjgIu5fts7fyiCzBCfAaTmdOvVfB5zLCwfjtNJQmFHN0xIyKjh8xTGPH6jl_m7JoWe972g0ePlwifbJP1U92ix3GcZ4eVvVf0q9CJUnb1HnQQ2V60BCufD3t1HiqTQGCW-zL59YxnJyq2i6VrNy2alvN48LfqiXHJrk8RsjLHERt9VZatGOdf4B9ng-3iTMOYKJu4Jf2Q4_cpL-1RHy14jDPFGW7VB4-vo5P89lIKXBKa3WwNi-4i7N0UjvaLPWwqfBqEbCirgyKvuUeHifXKOwNiV28YYIkPleA7dxj9dCFvG3UQdPp4CYb9--yhA.jpg",
+          "date": "2026-12-07T12:49:23+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13607",
           "text": "Не знаю почему, но, может это от низкого FPS, или от самой медлительности игры, но... Мне больше хочется играть в эту игру как в Red Dead Redemption 2, нежели чем как в GTA V…",
@@ -17,12 +23,6 @@
           "text": "В общем, спустя полчасика геймплея, до момента выпуска в открытый мир, что могу сказать… Это кайнда играбельно. Фреймрейт в районе 25-35 кадров держится в среднем, но при…",
           "image": null,
           "date": "2026-12-07T06:26:55+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13605",
-          "text": "GTA 6? Скорее... Подожди 6 загрузок и компиляций шейдеров (серьезно, у меня один шейдер полночи загружался...)",
-          "image": "https://cdn4.telesco.pe/file/pYoXDQgHtx9DInsQwXeuvF-gU7KufzMNzgSNprzOrbexoLU7GdF6AR6Z3rMC0T_FKJ8GyRp_OPxhf0lSwaYHpus015PjC2dyIKwsdEP3k_TNsPzfuqLlNFvrnsX6k_H-HFbIJQyrj8NSAT9M-OcQCfEhKL9e35lCj2gueoJCtrRWFKh7MKp1zSvZ5MuIinBPFkuX03K3qWG4Ta1v2eu3AJv6TuTPXtHmo-iaBeRUnc08_19t-fXwh78lSJDcbzRn0nPgWrjofUe2_OzBqhferjWEML-x_WbF3E73bxsah6agYgJOR0nINA9RgrvtS7J_yHEzr7jmduy0x0EQDr5mww.jpg",
-          "date": "2026-12-07T04:24:44+00:00"
         }
       ]
     },
