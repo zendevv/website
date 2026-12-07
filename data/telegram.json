@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-07T13:01:04+00:00",
+  "updated": "2026-12-07T13:30:47+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13610",
+          "text": "Я не могу с этих кретинов, которые теперь во всем видят ИИ. Случился баг в игре? ИИ виноват, навайбкодили игру. Не понравился дизайн скинчика? Так его ИИ сделал сто пудов…",
+          "image": "https://cdn4.telesco.pe/file/CtMsbkZIifj5DKKg2qCAvAUL8ccEomoTtZRSkfqFrieRS3ZpZCNTYuVJmqCwk5sbVivlMi2CJs-aizL18pv7nvPcPbCOKXX5ZdjUovLVCxe2x7PYkKBCm84Lx080k46masjan8euI2OD-gUPNH1988K7rEfdKxe18g99Hd1AflV8kIGoXB8P9icY3Oh7MyEIRPruCVfplMKhXqe4Vh3MbLP9xyo4r-btgS_FT0fEDJz5r02LQAcLthLZ-t1J6UavaMnSkQK9XTVHKdZhP-tWmdvvUBZ573XU36zsFwCBdysQHtQIeba4LfU28fiw56SpeyNJ-glzLDUrpt21WXLrEg.jpg",
+          "date": "2026-12-07T13:24:19+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13609",
           "text": "Да, я смотрю научпоп А вы?",
@@ -17,12 +23,6 @@
           "text": "Не знаю почему, но, может это от низкого FPS, или от самой медлительности игры, но... Мне больше хочется играть в эту игру как в Red Dead Redemption 2, нежели чем как в GTA V…",
           "image": "https://cdn4.telesco.pe/file/ZPfPSK4-esReAhe3fGFawoZFZ8Tvj7_ZH4e-njJxMfbs6gBkvG4himnjQ7dBDwW-ETATiVSJ4rs41V-0StvzcFsz-jupfuc95jt3Jr6apPEYN3xbqZlj_x35HmAgNVAvIPVr3YYtVqxFAzmTJBcFjNTdrHUb4e_hNy17SivzJq6q6y2dSdoe1Ky5J6ER3xRRniQkFV5kN9ppvIg7_Y8qEHv8oPbWUXfE5oP9tWo5iQD_bAVFKCJ6TtJ6yhvpkZVrEm_wpLA2o2KHppaLUt5KdI0_PcLkiEp-0Q7V4DVPDx4nhlecCeoYSp4HtWNf1vmVJZ6tM3gMJdkOa-vC0YIxvw.jpg",
           "date": "2026-12-07T09:40:17+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13606",
-          "text": "В общем, спустя полчасика геймплея, до момента выпуска в открытый мир, что могу сказать… Это кайнда играбельно. Фреймрейт в районе 25-35 кадров держится в среднем, но при…",
-          "image": null,
-          "date": "2026-12-07T06:26:55+00:00"
         }
       ]
     },
