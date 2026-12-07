@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-06T23:00:55+00:00",
+  "updated": "2026-12-07T04:30:45+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13605",
+          "text": "GTA 6? Скорее... Подожди 6 загрузок и компиляций шейдеров (серьезно, у меня один шейдер полночи загружался...)",
+          "image": "https://cdn4.telesco.pe/file/pYoXDQgHtx9DInsQwXeuvF-gU7KufzMNzgSNprzOrbexoLU7GdF6AR6Z3rMC0T_FKJ8GyRp_OPxhf0lSwaYHpus015PjC2dyIKwsdEP3k_TNsPzfuqLlNFvrnsX6k_H-HFbIJQyrj8NSAT9M-OcQCfEhKL9e35lCj2gueoJCtrRWFKh7MKp1zSvZ5MuIinBPFkuX03K3qWG4Ta1v2eu3AJv6TuTPXtHmo-iaBeRUnc08_19t-fXwh78lSJDcbzRn0nPgWrjofUe2_OzBqhferjWEML-x_WbF3E73bxsah6agYgJOR0nINA9RgrvtS7J_yHEzr7jmduy0x0EQDr5mww.jpg",
+          "date": "2026-12-07T04:24:44+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13603",
           "text": "Нотч!",
@@ -17,12 +23,6 @@
           "text": "Где-то в параллельной вселенной.... (практически первый дубль) 👤 gubaminator",
           "image": "https://cdn4.telesco.pe/file/QCu9AN_pItyx7Jmv5kJLJxWi2QqdCGmkIu-Eb8T7ScXKekV_b9Pi_YOCvvl_h1ehkCU9Pbpw5RiH4DjYGmfUCqF_ZalcpVxJ-w5PBYRxfP07teMhaGyLjNXD6JH8U5UX-NsU9YtTEf458iVR62gt-9MWbJ76aLXTRvkTtGSMGZAn9TmssYV8_vxKa6NOEhMoMuxEvPWGD3mN3RViRTqSyyO4L9EuMZ5rsBWpDCdsOxJk2YAxpCzEzXFWufHDUjieKNFz9oLRdWU7khZQswExA1J4iATSB0iR8tRIqxCyIipkp2dGwc0U8GUkRbQ1XI_KisyNRdQSlc9jJjHczkLp6w",
           "date": "2026-12-06T16:38:27+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13601",
-          "text": "Коллега по цеху игрушечку делает, как минимум одна моя подписчица ему с этим помогает, в общем, вайбик. Подпишитесь там на него в тележку, в вишлистик добавьте, если проектик…",
-          "image": null,
-          "date": "2026-12-06T14:34:10+00:00"
         }
       ]
     },
