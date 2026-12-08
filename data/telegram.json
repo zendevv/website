@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-08T10:01:01+00:00",
+  "updated": "2026-12-08T10:30:46+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13621",
+          "text": "Я просто к чему: не так давно видел видос чела, который сделал мод на компаньона-котика Борю в Minecraft. До безумия прикольный мод на бумаге, очень тяжело реализуемый (прям…",
+          "image": "https://cdn4.telesco.pe/file/BDdiXOfooXQywf2jlVcy3FnPC0ul4h30VW874O7a8MEQ8pSAV7Zo5-kzoZr8nxW_KH5YO-mYbIt-8Zfhb6n19Yhzx4H8w4NvtGroI9SJJ-g00fFcvYEaBKeCGTHqo6aiQCOWjayN18yzEy0_ba64BC7KyvWzTo5z8CZczVP_PeHau-9z8RvuaI0Km3wDalUY-5RVSFuQMPuWNUo0RI1MwaU9Pk77kXmhGGjWMsz-vt81NDLt7tlerIkbUXBE1DF0scJgHEI3tcZPWfTXWMLZcmeSOcrdA2m8OpjgQuYXeU0WyRyopYDAQXpyim-9pFn5EghZk3rzyLhFcHHelryOpA.jpg",
+          "date": "2026-12-08T10:13:02+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13620",
           "text": "В GTA 6 всего лишь 18,5% сюжетной кампании приходится на полноценный геймплей. Анализ не учитывает свободное исследование мира и побочные активности. В целом картина такая: 36,4%…",
@@ -17,12 +23,6 @@
           "text": "При всем моем (не)уважении к Тиму Суини, пожелания смерти и физической расправы (к чему я бы отнес химическую кастрацию) - это прям ну такое себе. Да, чел не из приятных, его…",
           "image": "https://cdn4.telesco.pe/file/kQYoOKCVm233PsfFK0eU7Fj32TIBycMUGYMFgE6lJsc8RVanV5vOu9svwpdruVExig35Izrvyj6zgb89BKR_5nSy850ml7oyxegrP8RjEA0HHgAijCYtNlDFfsvk9vfNLQ3T4CmkZgWpWDe9DnFf7yz6I4Y0AeCCvmsCLaz0pWaNQgc7g8YVRWoMDo6P0T6DWB4qLgfW5pXCrLoCMDOPVDR9wO8p6Mv5k6MABXG6P7mOdXvzR6VS1mO5r_rbDdUUciozCKIpVSKj8yofc8B2uHeUlBGGzjgPayTAzP0eAO34ooDXjmWkQclcG7gM-Pea8bHWpy7ZmQjpNyzcl-apew.jpg",
           "date": "2026-12-07T21:39:53+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13616",
-          "text": "WIP",
-          "image": "https://cdn4.telesco.pe/file/l2jjxk58NGn5QDQQwoGJzublTniDXqD_19kiFeyk9JB2rbNeLdZAMxTIefbCnHe4aT0Lg1u33-6GtvP4JEaJU0DDblcbwi4l2md5bi5sucIWU9JdZNk2eLTEn3WrAxPMKVOsBdo16B50d4WI2OKKZCxEWdRiyLkGAi8i-HQQ9e8QQk2ka8yX0Tib2ZutGgY13sbMFUmJAtws6OfvU7aVgjbaXdnm05XNwLv5j0wRUC-0O-_XYyXyFbNYosIEtSSXPkLw_c52u-HAEcf1NhXkNv5freRmFzVaGjsmtxZtObrUrYJ2eABq5y6PA5mYUELc05sIQIOr1gxgS37wBmCwsg.jpg",
-          "date": "2026-12-07T21:19:02+00:00"
         }
       ]
     },
