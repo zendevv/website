@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-08T07:30:46+00:00",
+  "updated": "2026-12-08T10:01:01+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2029,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13620",
+          "text": "В GTA 6 всего лишь 18,5% сюжетной кампании приходится на полноценный геймплей. Анализ не учитывает свободное исследование мира и побочные активности. В целом картина такая: 36,4%…",
+          "image": "https://cdn4.telesco.pe/file/hinXTowNpGHN0vOBNJbfcSHJey7yHWUxgXUmKCsJzMQBmpSRAAJMBfnex9BLzMuBmEF_C_N1SZxiPi1DLg2dbiEk9M3hLTZAaenpFzn3HtJeRtuApwHTOgblGW_Ss9kQy3ANO2rXpeCDaotzOpLgK8a0KEh43E7Q-546JHOQ0a8Lvyo-3xuYblL5ExZP0WFU84uqS0Fbdhtw7IZ7CoZCbCEbXPXhKYOfud2GnwxIBmhChmIBF33K-FJQu1X0LoWXzP30B90xFwlDKISrGG3BL5ebnRoV9JEeIr65YvNQipNdJvfz0XmlLSXbh1plE8QPkOLiJdJsoswBExmR_PSBTA",
+          "date": "2026-12-08T09:43:18+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13618",
           "text": "При всем моем (не)уважении к Тиму Суини, пожелания смерти и физической расправы (к чему я бы отнес химическую кастрацию) - это прям ну такое себе. Да, чел не из приятных, его…",
@@ -17,12 +23,6 @@
           "text": "WIP",
           "image": "https://cdn4.telesco.pe/file/l2jjxk58NGn5QDQQwoGJzublTniDXqD_19kiFeyk9JB2rbNeLdZAMxTIefbCnHe4aT0Lg1u33-6GtvP4JEaJU0DDblcbwi4l2md5bi5sucIWU9JdZNk2eLTEn3WrAxPMKVOsBdo16B50d4WI2OKKZCxEWdRiyLkGAi8i-HQQ9e8QQk2ka8yX0Tib2ZutGgY13sbMFUmJAtws6OfvU7aVgjbaXdnm05XNwLv5j0wRUC-0O-_XYyXyFbNYosIEtSSXPkLw_c52u-HAEcf1NhXkNv5freRmFzVaGjsmtxZtObrUrYJ2eABq5y6PA5mYUELc05sIQIOr1gxgS37wBmCwsg.jpg",
           "date": "2026-12-07T21:19:02+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13615",
-          "text": "Пока что так. Игра фигово работала, потому что я её не перезагружал. Изначально я запускал под пресет Series X, и там прям были графические артефакты и статтеры. Текстурки…",
-          "image": "https://cdn4.telesco.pe/file/UUUXF1RRI66AdwVbEzfQSvqJQzTHuSobQlLtqI6ZrfWVK9GTjTTzt_gPCK9vABkqauq5cGgPZoF4bae1VXfEKl3Ifj7AbWoFAklVjo-LmugnLbsZLRz-0Ye0HHGh84wGkD5IJeZXMp-ElzKc2Kq-lZFCe8Z4lb9aJMUEqm_Oi3K7gD0QDXsUE6QzAxLrC62jEgGCSHOdw5Sx64upaJdW5bySohzkJwx94kF-ZIcWS2HDHRGXrBFXC9H-PllhBCqDn9bQvOCvMZZ7uREdbwqdPjUb_L2HIdYEDX9uMKaf0nulqQGGEzpNDjlfI5PNP267st_u1rYYNqukidtx8jc9kQ.jpg",
-          "date": "2026-12-07T16:44:32+00:00"
         }
       ]
     },
