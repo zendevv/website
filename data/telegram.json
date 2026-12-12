@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-12T14:00:53+00:00",
+  "updated": "2026-12-12T14:30:44+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2023,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13661",
+          "text": "Ну все, доигрались, ИИ теперь может конкурировать с GTA 6 Mindseye",
+          "image": "https://cdn4.telesco.pe/file/uVGqHvT0TyQUgGgxdJo3lPEms90POciLxTcrfAexMmEHFd3tOD6iKWuNKnZDWsHxJWDJoDRbqiT1IAGCQthHkSnru2az9dxmW6b_JCfafebyAS1t5HR8vTZwlFPuALn6IBspRng30b1xUoyjYjrcYBmpQHxxCpXU31VYA0LEK00VWepVoBjb83tegT_COsApbKW_oRYlmCngcsiWRmTsHqLPkGT5lwsjFAWVubbuNRP4J7pqQPljQI-oaCeutGyE2_GrPvomMrahEJm0JBtjx-Nj-Ax9CtBS1tpZ2PjLjcfm1-eRuOf9HPUhufabz9m4sO7kSKIW_AnY1SXeBWdPbA.jpg",
+          "date": "2026-12-12T14:19:44+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13659",
           "text": "Я не знаю, сколько токенов в ClaudeCode потратили эти типы, но прослойка Vodka (форк недавно хайпующей CNF-Larp, aka LarpCity, aka форк слоя совместимости Victory) - работает…",
@@ -17,12 +23,6 @@
           "text": "",
           "image": "https://cdn4.telesco.pe/file/s-Pw10Y4dl_r3-hkcvKT1nZLQofP38QOUuG0ieb43jD0LWjHzOmXRKlvSj_P0UF0b-KIBa9HSYB9-1DtcxeGDip7d1tcC90iNMD0CudDVaePjqsk1dkFOMOnlyLuv-BhbZPep8dA2lnxDg490o0gKtLwhXU-46jTNDEghMYWIyC8cKd96GY1TFEGeXVEMgEvopso3qJuTTLA9-2tGVa8WhrguxUAbTlygpPwf29_wMe3Mmdo2j9p65uooLRtNzd7P-oLi80jkSlnINNr8Ec6Z7gqPVCCLdQQ4CoVLkqGEvLcK_VtbwmClcwIDscskpnRLVZ8d-KILp1evYi4Nnb5xA",
           "date": "2026-12-12T12:07:06+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13657",
-          "text": "Ахахахах",
-          "image": "https://cdn4.telesco.pe/file/HFEZ2DSHRy5uerSNil9KP_eO8gOIXIks2RkxuNq4cX1EnSZCIlCViujhqfuXCIZ6RQdMKinaZrKVV14CZicr3YXJSom5rXRW9SNo_qSEAKb8ILkCUtq-rfP01PqiaKNhi7Z61-QazmYK_eJVw1eh43mYA1MOa7TSbQz49p8QiT2un9YUmPlfkHKqRHT8-TQNZfhi-URNAluq78K-kKcBtUXEyazDDLd62FzNCEIKMZJ-wbUEz-DgPjSaR6jl5WNXwB1Hw5Zoc1qYvU-CFug-rOWdtrCcVUtEVSLzTU3_jsKWjs2-xkuEzKGQNu-pIl3yvXs1N64RqvRs3fTXwgjf9w.jpg",
-          "date": "2026-12-12T11:21:16+00:00"
         }
       ]
     },
