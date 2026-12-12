@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-12T11:30:47+00:00",
+  "updated": "2026-12-12T12:30:46+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2022,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13658",
+          "text": "",
+          "image": "https://cdn4.telesco.pe/file/s-Pw10Y4dl_r3-hkcvKT1nZLQofP38QOUuG0ieb43jD0LWjHzOmXRKlvSj_P0UF0b-KIBa9HSYB9-1DtcxeGDip7d1tcC90iNMD0CudDVaePjqsk1dkFOMOnlyLuv-BhbZPep8dA2lnxDg490o0gKtLwhXU-46jTNDEghMYWIyC8cKd96GY1TFEGeXVEMgEvopso3qJuTTLA9-2tGVa8WhrguxUAbTlygpPwf29_wMe3Mmdo2j9p65uooLRtNzd7P-oLi80jkSlnINNr8Ec6Z7gqPVCCLdQQ4CoVLkqGEvLcK_VtbwmClcwIDscskpnRLVZ8d-KILp1evYi4Nnb5xA",
+          "date": "2026-12-12T12:07:06+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13657",
           "text": "Ахахахах",
@@ -17,12 +23,6 @@
           "text": "Авторитетное мнение вышло",
           "image": "https://cdn4.telesco.pe/file/QzavgG4faVe4p3UGjE4dFWRsr4-cbpSTRTW6S8k-KED7gvxS0L_O_DJMhHhP0dyFD5MfE1HCSLANsRRAtjxgbVzY56i2FjS587mn-L9AU48lUsCIzbZZq1ZNr6fx_IXNQ7WQH-q2HRspi8VBUBO7uNtZnQUykWA0P_Q554gHAlcVzX_U8Weyjz4OAwJA7PXCtbaoaXQA67z9J2UaLjehIs51LLS-V2LidnMm0y7E27vBrBYBdJtuyCYqOX5hDXJRXYw0Bct5sKIdowxRb9SySuyjdjVLBSpVRZhc1bb1yEs_8ePNpMa3anMnwq6xrSIAfLaq6qUR601z9XkFZzLxsA.jpg",
           "date": "2026-12-12T09:55:16+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13655",
-          "text": "Да кста, мне последнее время оч часто эту игру кидают. Я про нее знаю. В ее разработке участвует один мой подписчик. Называется игрушка Vincit, можете добавить ее в вишлист тут…",
-          "image": null,
-          "date": "2026-12-12T09:14:16+00:00"
         }
       ]
     },
