@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T14:30:45+00:00",
+  "updated": "2026-12-14T18:30:46+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
@@ -54,7 +54,7 @@
     "zen_gmdv": {
       "username": "zen_gmdv",
       "title": "gamedev by zendev",
-      "subscribers": 3,
+      "subscribers": 4,
       "posts": [
         {
           "url": "https://t.me/zen_gmdv/5",
