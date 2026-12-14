@@ -61,9 +61,11 @@
   });
 
   /* ---------- Liquid Glass: преломление ----------
-     Для каждого размера стекла рисуется карта смещений (canvas): у кромки фон
-     «загибается» внутрь, как в толстой линзе, а у линзы-переключателя ещё и
-     увеличивается к центру. Карта подаётся в SVG-фильтр: feDisplacementMap
+     Для каждого размера стекла рисуется карта смещений (canvas). Кромка — выпуклый
+     «сквиркл» h(x) = (1 − (1 − x)⁴)^¼: по закону Снеллиуса (n = 1.5) луч у самого края
+     отклоняется сильнее всего, а к середине кромки быстро затухает, поэтому фон
+     заметно «стекает» в стекло тонкой полосой, а центр остаётся чистым и читаемым.
+     У линзы-переключателя фон ещё и увеличивается к центру. Карта подаётся в SVG-фильтр: feDisplacementMap
      трижды, с разной силой для каналов R, G и B, — отсюда цветная дисперсия
      на кромке. SVG-фильтры в backdrop-filter умеет только Chromium; остальные
      браузеры получают обычное размытое стекло из style.css. */
@@ -74,11 +76,21 @@
   document.documentElement.classList.add('lg-js');
 
   const LG = (() => {
+    // SVG-фильтр внутри backdrop-filter есть только в Chromium. Safari и Firefox
+    // отдают url() молча, без ошибки, поэтому проверяем движок, а не CSS.supports.
     const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    const conn = navigator.connection || {};
     const ok = brands.some((b) => /Chromium/i.test(b.brand))
       && !matchMedia('(prefers-reduced-transparency: reduce)').matches
+      && !matchMedia('(prefers-contrast: more)').matches
+      && !matchMedia('(forced-colors: active)').matches
+      && !conn.saveData
       && 'ResizeObserver' in window;
     if (!ok) return { attach() {} };
+    // слабое железо: шапка перерисовывает фильтр на каждом кадре прокрутки, поэтому на
+    // ней преломление выключаем, а у окна и тоста (они не двигаются) оставляем
+    const weak = (navigator.deviceMemory && navigator.deviceMemory < 4)
+      || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
     document.documentElement.classList.add('lg-refract');
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
@@ -92,8 +104,26 @@
 
     // mode 'edge' — загиб у кромки (здесь же расслаивается цвет), 'zoom' — увеличение линзы
     // к центру (одинаково для всех каналов, поэтому в центре цвета не расходятся)
+    // профиль кромки: смещение луча для точки на расстоянии x ∈ [0..1] от края до конца кромки
+    const PROFILE = (() => {
+      const N = 96, n = 1.5, out = new Float32Array(N + 1);
+      const hgt = (x) => Math.pow(1 - Math.pow(1 - x, 4), 0.25);
+      let max = 0;
+      for (let i = 0; i <= N; i++) {
+        const x = Math.min(0.999, Math.max(0.001, i / N));
+        const slope = (hgt(Math.min(1, x + 0.001)) - hgt(x - 0.001)) / 0.002;
+        const a = Math.atan(slope), b = Math.asin(Math.sin(a) / n);
+        out[i] = Math.tan(a - b);
+        if (out[i] > max) max = out[i];
+      }
+      for (let i = 0; i <= N; i++) out[i] /= max;
+      return (x) => { const f = Math.max(0, Math.min(1, x)) * N, i = Math.floor(f), k = f - i; return i >= N ? out[N] : out[i] * (1 - k) + out[i + 1] * k; };
+    })();
+
     const drawMap = (w, h, o, mode) => {
-      const s = 0.5, W = Math.max(2, Math.round(w * s)), H = Math.max(2, Math.round(h * s));
+      // маленькое стекло считаем в полном разрешении (кромка там всего пара десятков
+      // пикселей), большое — в уменьшенном: карту всё равно растягивает фильтр
+      const s = Math.min(1, Math.sqrt(90000 / (w * h))), W = Math.max(2, Math.round(w * s)), H = Math.max(2, Math.round(h * s));
       const c = document.createElement('canvas');
       c.width = W; c.height = H;
       const ctx = c.getContext('2d');
@@ -110,7 +140,7 @@
           if (px < 0) nx = -nx;
           if (py < 0) ny = -ny;
           let dx = 0, dy = 0;
-          if (mode === 'edge' && dist < bez) { const t = 1 - Math.max(dist, 0) / bez, m = t * t * (3 - 2 * t) * t; dx -= nx * m; dy -= ny * m; }
+          if (mode === 'edge' && dist < bez) { const m = PROFILE(Math.max(dist, 0) / bez); dx -= nx * m; dy -= ny * m; }
           if (mode === 'zoom') { dx -= (px / hw) * z; dy -= (py / hh) * z; }
           dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
           const i = (y * W + x) * 4;
@@ -162,10 +192,10 @@
       };
       new ResizeObserver(() => { clearTimeout(t); t = setTimeout(update, last ? 140 : 0); }).observe(el);
     };
-    return { attach };
+    return { attach, weak };
   })();
 
-  LG.attach(document.querySelector('.header-row'), { pill: true, max: 16, blur: 2.5 });
+  if (!LG.weak) LG.attach(document.querySelector('.header-row'), { pill: true, max: 24, blur: 2.5 });
   LG.attach(document.getElementById('toast'), { pill: true, max: 12, blur: 3 });
   LG.attach(document.getElementById('tgSheet'), { r: 32, bezel: 28, max: 26, blur: 6, sat: 1.5 });
 
