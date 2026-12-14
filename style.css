@@ -78,17 +78,24 @@ html{scrollbar-color:var(--line) var(--ink)}
 /* Шапка — плавающая стеклянная капсула. Под ней «мягкий край прокрутки»:
    контент, уходящий под шапку, плавно размывается и притемняется. */
 .site-header{position:sticky;top:0;z-index:20;height:var(--header);padding-top:10px}
-.site-header::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,15,12,.55),rgba(13,15,12,0));-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+/* Прогрессивный блюр (как scroll edge в iOS 26): два слоя с разной силой размытия и
+   сдвинутыми масками. Сверху размыто сильно, к низу плавно сходит на нет — без «ступеньки»,
+   которая бывает у одного слоя blur с маской. */
+.site-header::before,.site-header::after{content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none}
+.site-header::before{background:linear-gradient(rgba(13,15,12,.6),rgba(13,15,12,.18) 70%,rgba(13,15,12,0));-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .site-header::before{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .site-header::before{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+  .site-header::after{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask:linear-gradient(#000 15%,transparent 60%);mask:linear-gradient(#000 15%,transparent 60%)}
 }
 .site-header{padding-inline:max(8px,calc(var(--gutter) - 14px))}
 .header-row{position:relative;display:flex;align-items:center;gap:20px;height:52px;max-width:calc(var(--max) + 28px);padding:0 8px 0 10px;border-radius:999px;background:rgba(22,25,20,.94);box-shadow:var(--rim),var(--lift)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .header-row{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 }
-/* блик по кромке: светлее сверху-слева, гаснет к середине */
-.header-row::before,.sheet::before,.toast::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* блик по кромке (specular rim): свет падает сверху-слева, поэтому ярче всего
+   верхне-левая дуга, слабее противоположная нижне-правая, а боковые кромки почти гаснут —
+   так выглядит толстая кромка стекла, а не обводка. Один conic-gradient, работает везде. */
+.header-row::before,.sheet::before,.toast::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from 225deg,rgba(255,255,255,.08),rgba(255,255,255,.42) 12%,rgba(255,255,255,.1) 26%,rgba(255,255,255,.03) 40%,rgba(255,255,255,.03) 50%,rgba(255,255,255,.18) 62%,rgba(255,255,255,.03) 76%,rgba(255,255,255,.03) 90%,rgba(255,255,255,.08));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border-radius:999px;text-decoration:none;font:700 16px/1 var(--display);letter-spacing:-.01em}
 .brand img{width:32px;height:32px}
 .nav{display:flex;gap:2px;margin-left:auto}
@@ -353,7 +360,7 @@ html.lg-js .sheet[open]{animation:none}
 .support-head h2{font:900 clamp(2.4rem,5.4vw,4.5rem)/.95 var(--display);letter-spacing:-.04em}
 .support-head p{max-width:34ch;font:500 clamp(1.05rem,1.5vw,1.2rem)/1.4 var(--text);color:var(--muted)}
 
-.ways{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ways{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .way a{display:flex;flex-direction:column;height:100%;padding:28px;border-radius:22px;text-decoration:none}
 .way-kind{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
 .way-name{margin-top:10px;font:700 22px/1.2 var(--display);letter-spacing:-.02em}
@@ -432,7 +439,9 @@ html.lg-js .sheet[open]{animation:none}
   --sheen:linear-gradient(180deg,rgba(225,240,215,.055),rgba(225,240,215,.012) 45%,rgba(225,240,215,0) 55%,rgba(225,240,215,.02));
   --glow-c:255,255,255;
   --edge:inset 0 1px .5px rgba(230,245,220,.16),inset 0 -1px .5px rgba(230,245,220,.05),inset 0 0 0 .5px rgba(230,245,220,.09);
-  --disp:inset 2px 0 2px -1.5px rgba(255,92,72,.12),inset -2px 0 2px -1.5px rgba(72,168,255,.14);
+  /* блики толщины: верхне-левая кромка ловит свет, нижне-правая — отражённый.
+     Цветная дисперсия — только настоящая, в преломлении (Chromium), а не нарисованная тенями */
+  --disp:inset 1.5px 1.5px 1px -1px rgba(240,250,232,.16),inset -1.5px -1.5px 1px -1px rgba(240,250,232,.07);
   --inner:inset 0 0 16px rgba(225,240,215,.02);
   --drop:0 10px 24px -12px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.25);
   background:
@@ -456,7 +465,7 @@ html:not(.lg-js) :is(.btn,.log-btn,.log-now,.copy-btn,.sheet-close,.row-link,.wa
   --tone:linear-gradient(180deg,#8eea1c,#70e000 55%,#62d000);
   --sheen:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,.1));
   --edge:inset 0 1.5px 1px rgba(255,255,255,.75),inset 0 -2px 6px rgba(0,72,0,.35),inset 0 0 0 .5px rgba(255,255,255,.4);
-  --disp:inset 3px 0 3px -2px rgba(255,250,150,.55),inset -3px 0 3px -2px rgba(40,200,255,.45);
+  --disp:inset 2px 2px 1.5px -1.5px rgba(255,255,230,.75),inset -2px -2px 1.5px -1.5px rgba(255,255,230,.35);
   --inner:inset 0 0 18px rgba(255,255,255,.12);
   --drop:0 14px 30px -14px rgba(112,224,0,.7),0 1px 2px rgba(0,40,0,.3);
 }
@@ -479,6 +488,21 @@ html:not(.lg-js) :is(.btn,.log-btn,.log-now,.copy-btn,.sheet-close,.row-link,.wa
 .way a{--glow-r:320px;--tone:rgba(238,241,232,.03)}
 .row-link{--glow-r:260px}
 .wishlist,.way a,.row-link{--glow:.06}
+/* карточки донатов: стекло, подкрашенное в цвет сервиса, и его крупный логотип под стеклом.
+   --brand: цвет бренда (RGB), --brand-hi: светлее, для текста на тёмном */
+.way-da{--brand:245,140,7;--brand-hi:#ffb547}
+.way-boosty{--brand:241,95,44;--brand-hi:#ff8f66}
+.way-tribute{--brand:0,122,255;--brand-hi:#5cabff}
+.way[class*="way-"] a{
+  overflow:hidden;
+  --tone:linear-gradient(155deg,rgba(var(--brand),.2),rgba(var(--brand),.07) 55%,rgba(var(--brand),.03));
+  --glow-c:var(--brand);--glow:.16;
+  --edge:inset 0 1px .5px rgba(var(--brand),.45),inset 0 -1px .5px rgba(var(--brand),.12),inset 0 0 0 .5px rgba(var(--brand),.32);
+  --drop:0 14px 30px -16px rgba(var(--brand),.45),0 1px 2px rgba(0,0,0,.25);
+}
+.way-logo{position:absolute;z-index:-2;right:-3%;bottom:-16%;width:min(44%,190px);height:auto;fill:rgb(var(--brand));opacity:.18;filter:blur(1.5px);rotate:-10deg;pointer-events:none;transition:opacity .3s,rotate .7s var(--jelly),scale .7s var(--jelly)}
+.way a:hover .way-logo{opacity:.3;rotate:-5deg;scale:1.05}
+.way[class*="way-"] .way-go{color:var(--brand-hi)}
 /* маленькие стеклянные «шарики» со стрелкой */
 .ch-go,.wishlist-go{--drop:0 4px 10px -4px rgba(0,0,0,.6);--sheen:radial-gradient(circle at 35% 25%,rgba(255,255,255,.32),rgba(255,255,255,.04) 62%)}
 .row-link:hover .ch-go{--tone:var(--green)}
@@ -495,9 +519,9 @@ html:not(.lg-js) :is(.btn,.log-btn,.log-now,.copy-btn,.sheet-close,.row-link,.wa
    поднимается над надписями, вспухает и преломляет их (Chromium), капля тянется в движении */
 .who-thumb{
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.09));
-  box-shadow:inset 0 1px .5px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.18),inset 2.5px 0 2px -1.5px rgba(255,92,72,.25),inset -2.5px 0 2px -1.5px rgba(72,168,255,.28),0 6px 16px -8px rgba(0,0,0,.7);
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.16),inset 2px 2px 1.5px -1.5px rgba(255,255,255,.4),inset -2px -2px 1.5px -1.5px rgba(255,255,255,.18),0 6px 16px -8px rgba(0,0,0,.7);
 }
-.who.lens .who-thumb{scale:1.05 1.12;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),inset 0 0 0 .5px rgba(255,255,255,.25),inset 3px 0 3px -2px rgba(255,92,72,.4),inset -3px 0 3px -2px rgba(72,168,255,.45),0 10px 24px -10px rgba(0,0,0,.8)}
+.who.lens .who-thumb{scale:1.05 1.12;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),inset 0 0 0 .5px rgba(255,255,255,.22),inset 2.5px 2.5px 2px -2px rgba(255,255,255,.6),inset -2.5px -2.5px 2px -2px rgba(255,255,255,.3),0 10px 24px -10px rgba(0,0,0,.8)}
 html.lg-refract .who.lens .who-thumb{z-index:2;-webkit-backdrop-filter:var(--lg-bf,none);backdrop-filter:var(--lg-bf,none)}
 .who.dragging .who-thumb{transition:width .45s var(--spring),scale .18s linear}
 .who.dragging{cursor:grabbing}
@@ -509,21 +533,26 @@ html.lg-refract .who.lens .who-thumb{z-index:2;-webkit-backdrop-filter:var(--lg-
   border:0;border-radius:20px;
   background:
     linear-gradient(180deg,rgba(225,240,215,.05),rgba(225,240,215,.01) 40%,rgba(225,240,215,0) 60%,rgba(225,240,215,.02)),var(--tone);
-  box-shadow:inset 0 1px .5px rgba(230,245,220,.14),inset 0 -1px .5px rgba(230,245,220,.04),inset 0 0 0 .5px rgba(230,245,220,.08),inset 2px 0 2px -1.5px rgba(255,92,72,.1),inset -2px 0 2px -1.5px rgba(72,168,255,.12),0 12px 28px -16px rgba(0,0,0,.7);
+  box-shadow:inset 0 1px .5px rgba(230,245,220,.14),inset 0 -1px .5px rgba(230,245,220,.04),inset 0 0 0 .5px rgba(230,245,220,.08),inset 1.5px 1.5px 1px -1px rgba(240,250,232,.12),inset -1.5px -1.5px 1px -1px rgba(240,250,232,.05),0 12px 28px -16px rgba(0,0,0,.7);
   transition:translate .6s var(--jelly),opacity .5s var(--ease);
 }
 .timeline li>div:hover{transform:none;translate:0 -3px}
 .timeline li::after{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,.04) 60%),#1c2019;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 -1px 1px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.5)}
 .timeline .major::after,.timeline .now::after{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,255,255,.05) 60%),var(--green);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.5),0 0 0 4px rgba(112,224,0,.12)}
 .timeline .paused::after{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,.04) 60%),#3a4036}
-.timeline .now>div{--tone:linear-gradient(180deg,#007a00,#006400 60%,#005a00);--glow-c:200,255,140;box-shadow:inset 0 1.5px 1px rgba(200,255,140,.45),inset 0 -2px 8px rgba(0,30,0,.35),inset 0 0 0 .5px rgba(160,255,90,.35),inset 2px 0 2px -1.5px rgba(255,250,150,.3),inset -2px 0 2px -1.5px rgba(40,200,255,.3),0 16px 34px -16px rgba(0,100,0,.8)}
+.timeline .now>div{--tone:linear-gradient(180deg,#007a00,#006400 60%,#005a00);--glow-c:200,255,140;box-shadow:inset 0 1.5px 1px rgba(200,255,140,.45),inset 0 -2px 8px rgba(0,30,0,.35),inset 0 0 0 .5px rgba(160,255,90,.35),inset 2px 2px 1.5px -1.5px rgba(220,255,180,.4),inset -2px -2px 1.5px -1.5px rgba(220,255,180,.18),0 16px 34px -16px rgba(0,100,0,.8)}
 .timeline .future>div{--tone:transparent;box-shadow:inset 0 0 0 1px rgba(230,245,220,.12);background-image:none;outline:1px dashed rgba(230,245,220,.18);outline-offset:-1px}
 
 /* плавающее стекло с настоящим преломлением (Chromium): шапка, окно, тост */
-html.lg-refract .header-row{background:rgba(26,30,24,.34);-webkit-backdrop-filter:var(--lg-bf,var(--glass-blur));backdrop-filter:var(--lg-bf,var(--glass-blur))}
+html.lg-refract .header-row{background:rgba(26,30,24,.4);-webkit-backdrop-filter:var(--lg-bf,var(--glass-blur));backdrop-filter:var(--lg-bf,var(--glass-blur))}
 html.lg-refract .toast{background:rgba(26,30,24,.4);-webkit-backdrop-filter:var(--lg-bf,var(--glass-blur));backdrop-filter:var(--lg-bf,var(--glass-blur))}
 html.lg-refract .sheet{background:rgba(20,23,18,.62);-webkit-backdrop-filter:var(--lg-bf,var(--glass-blur));backdrop-filter:var(--lg-bf,var(--glass-blur))}
-.header-row,.sheet,.toast{box-shadow:inset 0 1px .5px rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.1),inset 3px 0 3px -2px rgba(255,92,72,.18),inset -3px 0 3px -2px rgba(72,168,255,.2),var(--lift)}
+/* читаемость поверх светлого контента: мягкая тёмная «подложка» у надписей на прозрачном
+   стекле (как vibrancy в системных панелях) — текст не теряется, когда под шапкой белый заголовок */
+.header-row :is(.brand,.nav a,.lang),.toast{text-shadow:0 0 10px rgba(13,15,12,.55),0 0 2px rgba(13,15,12,.35)}
+/* толщина плавающего стекла: еле заметный внутренний отсвет снизу (свет, прошедший сквозь
+   стекло и отражённый от нижней кромки) + мягкая тень, которая отрывает его от страницы */
+.header-row,.sheet,.toast{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 -8px 16px -12px rgba(230,245,220,.12),inset 0 10px 20px -14px rgba(255,255,255,.1),var(--lift)}
 .toast{transform:translate(-50%,24px) scale(.6)}
 .toast.show{transform:translate(-50%,0) scale(1)}
 
@@ -533,6 +562,7 @@ html.lg-refract .sheet{background:rgba(20,23,18,.62);-webkit-backdrop-filter:var
   .header-row,.toast,html.lg-refract .header-row,html.lg-refract .toast{background:#1c2019;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .sheet,html.lg-refract .sheet{background:var(--ink-2);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .site-header::before{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none;bottom:0}
+  .site-header::after{display:none}
   .header-row::before,.sheet::before,.toast::before{display:none}
   .who-thumb,.who.lens .who-thumb{background:var(--ink-3);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .btn,.log-btn,.copy-btn,.sheet-close,.row-link,.way a,.ch-go{--tone:#1f241c}
@@ -545,11 +575,15 @@ html.lg-refract .sheet{background:rgba(20,23,18,.62);-webkit-backdrop-filter:var
   html.lg-refract .header-row,html.lg-refract .toast,html.lg-refract .sheet{background:rgba(18,21,17,.94)}
   .header-row::before,.sheet::before,.toast::before{display:none}
   .header-row,.sheet,.toast{box-shadow:inset 0 0 0 1.5px rgba(238,241,232,.55),var(--lift)}
+  .site-header::before{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none;bottom:0}
+  .site-header::after{display:none}
+  .header-row :is(.brand,.nav a,.lang),.toast{text-shadow:none}
   .who-btn{color:var(--paper)}
   .who{box-shadow:inset 0 0 0 1.5px rgba(238,241,232,.45)}
 }
 /* режим высокой контрастности Windows: прозрачности нет, нужны рамки */
 @media (forced-colors:active){
+  .way-logo{display:none}
   .header-row,.btn,.who,.log-btn,.log-now,.copy-btn,.sheet,.toast,.sheet-close,.row-link,.way a,.wishlist{border:1px solid CanvasText}
   .who-thumb{background:none;border:2px solid Highlight}
 }
