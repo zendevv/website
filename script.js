@@ -9,6 +9,29 @@
     try { localStorage.setItem("lang", a.dataset.lang); } catch {}
   }));
 
+  /* ---------- Ссылка с якорем (#support и т.п.) ----------
+     Браузер прокручивает к якорю сразу, а потом выше дорисовываются свежие посты
+     и грузятся картинки: блок уезжает вниз, и на телефонах страница не долистывает.
+     Пока человек сам не тронул страницу, держим якорь у верхнего края. */
+  const hashTarget = (() => {
+    try { return location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; }
+  })();
+  if (hashTarget) {
+    let done = false;
+    const align = () => { if (!done) hashTarget.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    const stop = () => {
+      if (done) return;
+      done = true;
+      ro.disconnect();
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((t) => removeEventListener(t, stop, true));
+    };
+    const ro = new ResizeObserver(align);
+    ro.observe(document.body);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, stop, { capture: true, passive: true }));
+    addEventListener('load', () => { align(); setTimeout(stop, 3000); });
+    align();
+  }
+
   const toast = document.getElementById('toast');
   let toastTimer;
   const showToast = (msg) => {
