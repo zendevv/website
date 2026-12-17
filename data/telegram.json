@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-17T18:01:01+00:00",
+  "updated": "2026-12-17T19:01:01+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2014,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13701",
+          "text": "Всё таки побочки в гта 6 реально хороши. Я бы даже сказал, что-то на уровне киберпанка. Может на небольшую ступеньку пониже, но всё ещё очень хороши.",
+          "image": "https://cdn4.telesco.pe/file/uQZyCT15yMEoLqLeIj_TXV-rzwdRquZJl9TvkN5xYVymc4MthVvNG-jlcyJNsP1fIN6avOSeIf1-xbzdnND3vzYU4b14QG3S9Ne_w-ikKrH5aqbjWue66B5u-UhJyRFC6C92LmdiW_HmU3_vgi2k-cO6nZKVyUowqKvCbkfPz1DXSQG82RDF6vnp02Dz8450FHXJYIO8yyBcbyiDh2ua9VkUBE9cwvgaGRpnjd4_LB2V_B6JY1VUAkiNAcJU5SUxbQSWzCnQB2_Fw5PR2pjMW_6Gu4GS4hHAqATVesiz6gcfK5CGCVb19tzBkFNKa8x9B6lAnL5X1Lii54RvRdg9qQ.jpg",
+          "date": "2026-12-17T18:43:18+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13698",
           "text": "Лям и 70к зрителей Пиком будет, если Twitch заблокирует этих придурков за накрутку",
@@ -17,12 +23,6 @@
           "text": "Кто-то что-то говорил про коллабу с Енджидевом?",
           "image": "https://cdn4.telesco.pe/file/LwkTsFb8gPgW9A5LRM3XtVUrYCtY6SN4SMYHnt1bWncFGSaRB3pwFXSwpmcgacLCUZGAyv2o8A1iDCFSkVSjPCkulZihavNivHuAmgnSnA_jSkU9XqE9HS3QM9MqmNth8rXu7c9fZPbxHgOFsKWiavPke6z46XE3Qfp3_fTUyQq7QTdnJrirmuggV2G-O23MtshVCWJZURjtsZhg_fKaywZxfHlEYiOFf_DS9V3PqnInhJ_B0C2nVY7aLALEvq12KWBu74GP5Boi3p3SuA7BhJrDIe7PkYZcar5ToQrdhaXwrA7wtmpj-DK_M2gpoK9En6cHqLMIOT7cfYhoHjwylA.jpg",
           "date": "2026-12-16T17:17:52+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13696",
-          "text": "Подписка на ZenDev Eternal Спасибо за интерес к подписке! В этом чате вы найдете: - Эксклюзивный контент от Зена - Технические инсайды о разработке Dreadshot - Записи всех стримов…",
-          "image": "https://cdn4.telesco.pe/file/mkrxqlehOvcRmUTdjcxiBJtJO3SurYo0haCSE_Avkru5MjNMBGQS7MJu3efcsAMjNYYOX4h_KpIvtw5EWKOYoguOxjM_1OHt3DzeoNxAr-yOmXw9vkRcbwNDRSB1qkgYKR_jYI8bAw2lN5nAHWhE7C6p7Sv3sPpyuJlZEHfb6HO9PhW3KGgIM7CBjt38ScSSSr-LAQGUUBABR9uqdgEkycZw2vTWwqWPwoaJVXUncviC5OYVOaSY0wt_cD9b2Hw0Y7PmBdVTWMxHJygRlNf-ewkSi4twsWnCmlIyX-5SvbZ1lYZHaFbnn9hr6coBPSmFNIjwiyrJHugTthc5xY2N7g.jpg",
-          "date": "2026-12-16T17:01:25+00:00"
         }
       ]
     },
