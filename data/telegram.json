@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-18T09:30:48+00:00",
+  "updated": "2026-12-18T10:00:56+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2014,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13713",
+          "text": "Как-то такие показатели не стакаются с ненавистью к Epic и Тиму Суини в Твиттере на почве ИИ в разработке.",
+          "image": "https://cdn4.telesco.pe/file/LwpSfP995RiQnmerm3ouPgsO6VpwiCaD-bCIz8_5NEqkYtwJjFSqV39kiau58pfxGEXANBD_78cjzBSnJu91v7b8-4CF67199ntDa483fPobz2Y78IK2DqQjt6Hkg-FIWg-D7MyTGMSBMSz7DZ1bVXa-v1wqORVz8AwUEz5lYZvkcm7aOSOLjFhkYc7dO2-AjeimqftIVAHWEhYb3rj8zl4T-Z-Vp9VqPjFBCWJ8MGLMb6IskN_dw7BfzErREztqdfchT8u1JoUnWDvzkVn6xKNuQ-6KM6ZyM31-5nTbwqLcQuPslSJnWOCOCGGnf4c47OXCfZ6JDeuFo1kl-f5JpA.jpg",
+          "date": "2026-12-18T09:56:37+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13712",
           "text": "Короче говоря, используйте че душе угодно. На любом движке можно сделать отличную игру, оптимизированную игру. У каждого движка есть свои проблемы, вы выбираете просто тот движок…",
@@ -17,12 +23,6 @@
           "text": "В общем и целом, все движки сосут, просто каждый в разных частях. Unreal сосёт в плане оптимизации: оно и понятно, это швейцарский нож от мира игровых движков, в котором есть…",
           "image": "https://cdn4.telesco.pe/file/Zor2a2PzXZEDm_oQNczZV7fbmr0l1MEIRwzurkYxGt5aQZ4NGEdcgPYHOEMOnn7R0Wb-vSXb7JNxjxGTww-6Nj74wm6kvwewDlGzACs8pORF6a25jfJObmgmbOz1vxljTLYAedL_eb7KgekAzUWrWffeF0-QJAE2-hZPYQcp5CbcdHSySeEgjL1KhXrp4ZNNRUQQpTO63I1csGpNqJMV2-XAAbDBMYtOhKF-niCrAOg0DTxtNcwJOY2h5HizKWwfH5D-0XYW5Ot6cF0L38tnOWcQeHQ52WVEikkvOT5EZnwKnjqLl10Wc7g4m780LMdb1VAqLSzGe0ad84DukPSp6w.jpg",
           "date": "2026-12-18T08:58:01+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13705",
-          "text": "Для тех, кто не знает: этот чел запустил огромнейший тренд на разработку игр и их девлоги, начав разработку Karlson. Помимо этого, он разработал игры Muck и Crab Game, которые…",
-          "image": "https://cdn4.telesco.pe/file/sQt_WR2xT2MNUEVuKcvskU3-Yz-3Cqq_7tSnEQ9xHjEugx9Cg1gbQhRuToDaHprdCtKvzJ3FUckZVlZNQt9VOGe9sTPeDabjCbh6slMSMH8wEXwLfiins1890I40_o99Ouo_AfuZ82Q0rgtLQTQBs46mGvHg42RhUesLChoMHHITQsaN6NEH4_exX5Z3ZzJYlfgl1qTnZdUFt50EwqMpUe8j_eYEAauLIJSSFSXlMgOBtUVlTpX79ZiBwIZv15JNcdXJPIOSl1jDuk9qPFZ2QeZnK5ZubrsxEswnkWQ1K4IK8iKUD-vtlUVRTfqNoTMoVui3aU4KEYqpy2xs6NcDlg.jpg",
-          "date": "2026-12-18T08:26:49+00:00"
         }
       ]
     },
@@ -34,7 +34,7 @@
         {
           "url": "https://t.me/dreadshot_game/399",
           "text": "Короче гайз, в силу некоторых обстоятельств, я остался временно без второго монитора, и уже совсем скоро откинут копыта мои наушники. Я практически ничего не зарабатываю толком…",
-          "image": "https://cdn4.telesco.pe/file/q4cABTaOhck9w0yZ30uOz-w3O9Ec9IqyyA-KVGYN9ySNbRQDlIjAWFWo6V7NaE8dCRqHGFVTk4dch6DKfcdYQD1b6Rn50rp_JgI0tiib0nWEYogxY4RDCcJ8XO7d9ycmXxulFzmTTl2zQwx0jjcCX5EhLXP0WZOWVf9e53Vg7qAz_P6EO-Al1A30WdrKpY39MIlnrkTX_SbmrPyUvSqfJutBWvPeU5M3djBrl6E8o2cwuZEoMK0ts9hzOLEVz5xl8QaoL4B_K8kBNyGu2UgBplxHnguc4zn3cHkDPkIem3CeH-Kdv_Z1SEnAvzFjOruF6nRPuzGbHANMJYg3RDWBDA.jpg",
+          "image": "https://cdn4.telesco.pe/file/f1NDVNtpkxQPTwlWx41jc6-IKBQXjeztwZPwy6smcTnixlz8WOhPbq8krb6Q3wBH57FpNMAsAkae71RWKDDmNHRJmip9XvSwpbTg0f6VT8xinDzwNfOwHA7nz4384fhn3XrohqlGNNysLdOYkdOOj94NS30JnBhLT-YXRsdjT7NFwVaUPZNKzn8-1OlF42a48QO0UvkKbILWfn0nU5yuWLCtFAMsnx-GVxw65mInyqFWipr5_hoXgSx_KhiaGTZOeYsTt4xFeJeA5wguFH85iH8V4P7dHDIyeBTJZR5QWofhMe4aZ9RVeE-Wz-68k6G8hLTBYYaWgcpBXNQEs9791Q.jpg",
           "date": "2026-12-15T10:24:25+00:00"
         },
         {
