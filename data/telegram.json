@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-18T09:00:59+00:00",
+  "updated": "2026-12-18T09:30:48+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2014,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13712",
+          "text": "Короче говоря, используйте че душе угодно. На любом движке можно сделать отличную игру, оптимизированную игру. У каждого движка есть свои проблемы, вы выбираете просто тот движок…",
+          "image": null,
+          "date": "2026-12-18T09:22:34+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13711",
           "text": "В общем и целом, все движки сосут, просто каждый в разных частях. Unreal сосёт в плане оптимизации: оно и понятно, это швейцарский нож от мира игровых движков, в котором есть…",
@@ -17,19 +23,13 @@
           "text": "Для тех, кто не знает: этот чел запустил огромнейший тренд на разработку игр и их девлоги, начав разработку Karlson. Помимо этого, он разработал игры Muck и Crab Game, которые…",
           "image": "https://cdn4.telesco.pe/file/sQt_WR2xT2MNUEVuKcvskU3-Yz-3Cqq_7tSnEQ9xHjEugx9Cg1gbQhRuToDaHprdCtKvzJ3FUckZVlZNQt9VOGe9sTPeDabjCbh6slMSMH8wEXwLfiins1890I40_o99Ouo_AfuZ82Q0rgtLQTQBs46mGvHg42RhUesLChoMHHITQsaN6NEH4_exX5Z3ZzJYlfgl1qTnZdUFt50EwqMpUe8j_eYEAauLIJSSFSXlMgOBtUVlTpX79ZiBwIZv15JNcdXJPIOSl1jDuk9qPFZ2QeZnK5ZubrsxEswnkWQ1K4IK8iKUD-vtlUVRTfqNoTMoVui3aU4KEYqpy2xs6NcDlg.jpg",
           "date": "2026-12-18T08:26:49+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13703",
-          "text": "ПАПОЧКА ВОЗВРАЩАЕТСЯ!!!!!",
-          "image": "https://cdn4.telesco.pe/file/H_hczCFcZK_nSUBx9jFzsShBuV4o0yLuMPb1Ape-SxUiWhmOzw6WWT-C01CsYdQ4YP2PehpUd-hXjRJyf7RXGE5RPTDc4aVwbGcn3LeZtACJT89YloNC3ZpAORiU70dqN-WfyRBXhQEs7hRbDvk_LjI8gfjkse9WKKsmdKUCz0Q2vGQXvaLvN-ijok9DOtd2ixfBqX9YUFH8X-U8Vz2gXLTDXy_2MQ4msCLiwE03LCqEpVp8ev7sE1nvjeBuLDQPXft2ZGWOTNl9ylyscOqvCtVWVxKikf_RPhhW71TEkSG6WtXhqlf8lUxjEzr2ktdH1C9b7PCI8VVngwXWphTQ8Q.jpg",
-          "date": "2026-12-18T08:14:26+00:00"
         }
       ]
     },
     "dreadshot_game": {
       "username": "dreadshot_game",
       "title": "ZenDev Games",
-      "subscribers": 834,
+      "subscribers": 835,
       "posts": [
         {
           "url": "https://t.me/dreadshot_game/399",
