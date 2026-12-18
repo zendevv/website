@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-18T16:01:01+00:00",
+  "updated": "2026-12-18T16:30:50+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2013,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13715",
+          "text": "Дилан Рурк, сыгравший Джейсона в GTA VI, отвечает на все посты исключительно гифками. Не канон, должен быть 👍",
+          "image": "https://cdn4.telesco.pe/file/kLZ5pBhsuu0bAanjt_m8tCPhNf3zs1tfPe8SS-e0hoidWrGd2eP6PrjX90CDoMIboYqSTjVnWI-29XoAp8yDCHOfZkA19D1QOnQ92pNh6ck2oiLnplwtiwML3YMWArKptVLHN-u-GQnBIIWTppTIXgo6wKCBnDKI6rG7aUaGhsGbZLPiXtHFrTk7xPtqzTtFyo5L2DjvBuTdkiBWx1NHxTJKIyGGD6daelc5-PQyR0eKur2hCxsZY6NpWqWeECfb7QztoYOvUb5WTGBpiKRgHKF8eZpwRm6B81HRGNWqV1UqfLH6h4I_XHTm3UcN2vYC7GUxtZnpUE0UrYd65ZGtlw.jpg",
+          "date": "2026-12-18T16:11:02+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13714",
           "text": "Производственный рай на ваших экранах Я так и знал, что это он сделал Megabonk https://www.youtube.com/watch?v=-sGBeJfB8MU",
@@ -17,12 +23,6 @@
           "text": "Как-то такие показатели не стакаются с ненавистью к Epic и Тиму Суини в Твиттере на почве ИИ в разработке.",
           "image": "https://cdn4.telesco.pe/file/LwpSfP995RiQnmerm3ouPgsO6VpwiCaD-bCIz8_5NEqkYtwJjFSqV39kiau58pfxGEXANBD_78cjzBSnJu91v7b8-4CF67199ntDa483fPobz2Y78IK2DqQjt6Hkg-FIWg-D7MyTGMSBMSz7DZ1bVXa-v1wqORVz8AwUEz5lYZvkcm7aOSOLjFhkYc7dO2-AjeimqftIVAHWEhYb3rj8zl4T-Z-Vp9VqPjFBCWJ8MGLMb6IskN_dw7BfzErREztqdfchT8u1JoUnWDvzkVn6xKNuQ-6KM6ZyM31-5nTbwqLcQuPslSJnWOCOCGGnf4c47OXCfZ6JDeuFo1kl-f5JpA.jpg",
           "date": "2026-12-18T09:56:37+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13712",
-          "text": "Короче говоря, используйте че душе угодно. На любом движке можно сделать отличную игру, оптимизированную игру. У каждого движка есть свои проблемы, вы выбираете просто тот движок…",
-          "image": null,
-          "date": "2026-12-18T09:22:34+00:00"
         }
       ]
     },
