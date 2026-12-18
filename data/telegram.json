@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-18T15:01:02+00:00",
+  "updated": "2026-12-18T16:01:01+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2013,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13714",
+          "text": "Производственный рай на ваших экранах Я так и знал, что это он сделал Megabonk https://www.youtube.com/watch?v=-sGBeJfB8MU",
+          "image": "https://cdn4.telesco.pe/file/hA_7ABtLUTXtm761Q36sy1i6Q17f_0TgyzbR993M9gUNKQUdp0EVHoAcIURz6xGKROI9xTTV4r4A5UBieVd9Vu3gYG70D5iDAbAyXLVf8qgTe4LbnIuQoxkDfJQwWazSMOKtRdVO9q0yCcJy5mL6_kgwXZvcvzAEiOErlPUJiPYJAdGMkciZ7COtKyEk-ld_FAwmIRkwg1E2pzd88AL5myX19EIVtQ0UyhQCU3AwSwF0TJd392TFEsjpUwVU9_NZwXKuhqrjFAxSg-JIFtW6ZiDEKtjUeUPsyWr1qWoCwGSkt7rYka1X3i27GCNMVWvl3zbSRUX2-HUEdEx8O1aFdQ.jpg",
+          "date": "2026-12-18T15:41:36+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13713",
           "text": "Как-то такие показатели не стакаются с ненавистью к Epic и Тиму Суини в Твиттере на почве ИИ в разработке.",
@@ -17,12 +23,6 @@
           "text": "Короче говоря, используйте че душе угодно. На любом движке можно сделать отличную игру, оптимизированную игру. У каждого движка есть свои проблемы, вы выбираете просто тот движок…",
           "image": null,
           "date": "2026-12-18T09:22:34+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13711",
-          "text": "В общем и целом, все движки сосут, просто каждый в разных частях. Unreal сосёт в плане оптимизации: оно и понятно, это швейцарский нож от мира игровых движков, в котором есть…",
-          "image": "https://cdn4.telesco.pe/file/Zor2a2PzXZEDm_oQNczZV7fbmr0l1MEIRwzurkYxGt5aQZ4NGEdcgPYHOEMOnn7R0Wb-vSXb7JNxjxGTww-6Nj74wm6kvwewDlGzACs8pORF6a25jfJObmgmbOz1vxljTLYAedL_eb7KgekAzUWrWffeF0-QJAE2-hZPYQcp5CbcdHSySeEgjL1KhXrp4ZNNRUQQpTO63I1csGpNqJMV2-XAAbDBMYtOhKF-niCrAOg0DTxtNcwJOY2h5HizKWwfH5D-0XYW5Ot6cF0L38tnOWcQeHQ52WVEikkvOT5EZnwKnjqLl10Wc7g4m780LMdb1VAqLSzGe0ad84DukPSp6w.jpg",
-          "date": "2026-12-18T08:58:01+00:00"
         }
       ]
     },
