@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-18T08:30:53+00:00",
+  "updated": "2026-12-18T09:00:59+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
-      "subscribers": 2013,
+      "subscribers": 2014,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13711",
+          "text": "В общем и целом, все движки сосут, просто каждый в разных частях. Unreal сосёт в плане оптимизации: оно и понятно, это швейцарский нож от мира игровых движков, в котором есть…",
+          "image": "https://cdn4.telesco.pe/file/Zor2a2PzXZEDm_oQNczZV7fbmr0l1MEIRwzurkYxGt5aQZ4NGEdcgPYHOEMOnn7R0Wb-vSXb7JNxjxGTww-6Nj74wm6kvwewDlGzACs8pORF6a25jfJObmgmbOz1vxljTLYAedL_eb7KgekAzUWrWffeF0-QJAE2-hZPYQcp5CbcdHSySeEgjL1KhXrp4ZNNRUQQpTO63I1csGpNqJMV2-XAAbDBMYtOhKF-niCrAOg0DTxtNcwJOY2h5HizKWwfH5D-0XYW5Ot6cF0L38tnOWcQeHQ52WVEikkvOT5EZnwKnjqLl10Wc7g4m780LMdb1VAqLSzGe0ad84DukPSp6w.jpg",
+          "date": "2026-12-18T08:58:01+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13705",
           "text": "Для тех, кто не знает: этот чел запустил огромнейший тренд на разработку игр и их девлоги, начав разработку Karlson. Помимо этого, он разработал игры Muck и Crab Game, которые…",
@@ -17,12 +23,6 @@
           "text": "ПАПОЧКА ВОЗВРАЩАЕТСЯ!!!!!",
           "image": "https://cdn4.telesco.pe/file/H_hczCFcZK_nSUBx9jFzsShBuV4o0yLuMPb1Ape-SxUiWhmOzw6WWT-C01CsYdQ4YP2PehpUd-hXjRJyf7RXGE5RPTDc4aVwbGcn3LeZtACJT89YloNC3ZpAORiU70dqN-WfyRBXhQEs7hRbDvk_LjI8gfjkse9WKKsmdKUCz0Q2vGQXvaLvN-ijok9DOtd2ixfBqX9YUFH8X-U8Vz2gXLTDXy_2MQ4msCLiwE03LCqEpVp8ev7sE1nvjeBuLDQPXft2ZGWOTNl9ylyscOqvCtVWVxKikf_RPhhW71TEkSG6WtXhqlf8lUxjEzr2ktdH1C9b7PCI8VVngwXWphTQ8Q.jpg",
           "date": "2026-12-18T08:14:26+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13702",
-          "text": "👤 Pitbul",
-          "image": "https://cdn4.telesco.pe/file/DPKHiwDn2SUsSvrqj5CS-ktDfLs9oak9NF8xT4bGPzsy_DuNvn-FuDn_iW5ZvIt1OJN1k4FvJrFnAMT4mEgKQ6KItZcRWle0ORBFwXSAA_qTpw1-bdmF3XaKgGu60ELh1IQ1F29nBPKVtPal_pTE-hxJPgB_md9oFt2eey4gUXii3WeoAIIjHyfJQ6wkfGyn0t9PyV8UkHvQ_abiO8EUmMj9un84CNk7jNXnBron_FTUFJLMNe07NRqQgEfsx3vWkb8n65bl4EVMa8JKY1oE5L5x_Gn7WtSwWzRlxSeKXpCPtTjibSDnQVZgS_ykyDdWPZmss0xC-jXHCQb4HSn5zA",
-          "date": "2026-12-17T21:13:11+00:00"
         }
       ]
     },
