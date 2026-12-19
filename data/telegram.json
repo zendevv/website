@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-19T14:00:58+00:00",
+  "updated": "2026-12-19T15:01:00+00:00",
   "channels": {
     "zen_gd": {
       "username": "zen_gd",
       "title": "ZenDev",
       "subscribers": 2011,
       "posts": [
+        {
+          "url": "https://t.me/zen_gd/13726",
+          "text": "UPD по прошлому посту, сейчас слишком дофига инфы по слитым играм, и везде всё отличается. Я не уверен, что пост выше - правдив. Остаётся только ждать, когда раздача начнётся…",
+          "image": "https://cdn4.telesco.pe/file/K2FyQzHObnI9uDdX0pDtm_OiT6arzTtSpSNYTayNDQEMNBn1kjnDtKyrb1xpIB7AWdwCpKImFS00Oub6F0Dvy1EkeFgDFwwwv-vm_j9g42J8kI8KBhLL3SndAYdxRWalbCwfyMmLGOEqgR3FvbzcQt6B1L46T1DehE_l0uXaArSDG9hn7hTHGWv4pRXd49bwBaBdNFNZ6jLbMq9K0cUb8zG4P48T5Q57H4v9UrVd1dkId-01ZRf4c4wEvDvnDY0q17KqkvcFC8zKrKF3FMh29Xmb34b1nsmTa-v3astRFNW_0zpZmrTPCkqbiiKNRwIiyysUdEgLtBLnmSjMejAvsg.jpg",
+          "date": "2026-12-19T14:52:49+00:00"
+        },
         {
           "url": "https://t.me/zen_gd/13725",
           "text": "Говорят, что это список бесплатных игр на новый год в EGS. Собсна, половина игр и так раздавалась бесплатно. Из всех могу порекомендовать только Ghostrunner 2, Hades, и может быть…",
@@ -17,12 +23,6 @@
           "text": "Появился новый лучший слой совместимости для GTA VI, который набрал 98% играбельности согласно PortWatch, так называемый PengVIn. Некоторые отчитываются о 60-90 FPS на нём без…",
           "image": "https://cdn4.telesco.pe/file/T-Hr8pv7TEdWpYES3IIC1U8j3A8J4oNL-tDapimWdMpo0JJdrOU04CkTnOXol3vSyR_bwlCZu3Aqhqobwx9gOJJvjDeIIuH_YtwL9hdlFDteV2eYjQZxPy42oZdDTvaTN3Thwppujwhv-k4Fld9rlbDBC3LzqZpFROrYXUdoVCLytxJDRqhOY_zHQj8vSxB4rvtCHjqbKokudYdTOq4MNTzNcFr9tYaplKoirAkWnOLEdYY3bKrVODOP55ApQNLeQi-lYzPoYy5qA2ZKzGuQMT86fN3h8CzKLFNQ5BSdRrrlQNxVDSZ6zSuXR07rFcB7jj8O7CpoGIB9yCilUTZA5Q.jpg",
           "date": "2026-12-19T11:42:40+00:00"
-        },
-        {
-          "url": "https://t.me/zen_gd/13722",
-          "text": "Документация, тем временем, продолжает расти. Очень и очень много всяких заметок приходится составлять, чтоб ничего не забывать. Кодовая база проекта разрастается как на дрожжах…",
-          "image": "https://cdn4.telesco.pe/file/nTnEL2dXDkrX-cTKnKudHiuMWFEFp8EtCOCexioNu1drVOWy_ZQ8XgYxOumfr-9T1C137HwiqmvHFhQnTfXc245eBa1ZtpLbI6zsDBzDuCCD_9TI9uZXfm74aCLIAVNanXCBzGPYQBPIQIIX67rtW5vCF2XLVuqhIiQgC6a0R-8w__STSQraHGQOnOyQbhF2SYdsAAkiOqfQunPrE9Ds1r6K0cZZaBDvN-iDqokyO2f-jvuLnVvcUcife7tWkgEdkJkxRTwmOMHzrh_xQ7xySiH_5M6rcL-sSRit3hqcifanrFZL_JuCCqhr7RXjT5Gl9_6VENeKRGSgypBD6uXHfQ.jpg",
-          "date": "2026-12-19T10:23:30+00:00"
         }
       ]
     },
