@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Собирает публичные данные Telegram-каналов ZenDev в data/telegram.json.
 
-Запускается GitHub Action'ом по расписанию (.github/workflows/telegram.yml).
+Запускается GitHub Action'ом перед каждой публикацией сайта (.github/workflows/telegram.yml).
 Берёт только то, что Telegram сам показывает всем на t.me/<канал> и t.me/s/<канал>:
 число подписчиков и последние посты. Никаких токенов и API-ключей не нужно.
 Только стандартная библиотека Python.
@@ -135,7 +135,7 @@ def main():
         print("Everything failed, keeping the old file", file=sys.stderr)
         return 1
 
-    # если, кроме времени обновления, ничего не поменялось, файл не трогаем: не будет лишних коммитов
+    # если, кроме времени обновления, ничего не поменялось, файл не трогаем
     def strip_time(d):
         return {k: v for k, v in d.items() if k != "updated"}
 
